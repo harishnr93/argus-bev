@@ -1,0 +1,22 @@
+# Environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Datasets, caches, weights (never committed; see README "Datasets")
+data/*
+!data/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+*.pth
+*.pt
+*.ckpt
+*.onnx
+cache/
+
+# Large generated artifacts (small plots/metrics under results/ are committed)
+results/**/*.npy
+results/**/*.npz
+results/**/*.mp4

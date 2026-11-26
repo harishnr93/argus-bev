@@ -1,0 +1,139 @@
+{
+  "device": "cuda",
+  "bev_shape_hw": [
+    248,
+    216
+  ],
+  "vram_budget_mb": 3200,
+  "probe_description": "4x (conv3x3+BN+ReLU) fwd+bwd on 1xCxHxW BEV tensor; sizing reference only",
+  "probe": [
+    {
+      "device": "cuda:0",
+      "iterations": 5,
+      "latency_ms_mean": 30.572403335571288,
+      "latency_ms_min": 27.11961555480957,
+      "peak_allocated_mb": 69.6513671875,
+      "peak_reserved_mb": 82.0,
+      "status": "ok",
+      "error": null,
+      "channels": 32,
+      "amp": true,
+      "input_shape": [
+        1,
+        32,
+        248,
+        216
+      ]
+    },
+    {
+      "device": "cuda:0",
+      "iterations": 5,
+      "latency_ms_mean": 72.5835189819336,
+      "latency_ms_min": 72.35485076904297,
+      "peak_allocated_mb": 146.8583984375,
+      "peak_reserved_mb": 164.0,
+      "status": "ok",
+      "error": null,
+      "channels": 64,
+      "amp": true,
+      "input_shape": [
+        1,
+        64,
+        248,
+        216
+      ]
+    },
+    {
+      "device": "cuda:0",
+      "iterations": 5,
+      "latency_ms_mean": 300.1979919433594,
+      "latency_ms_min": 300.0142517089844,
+      "peak_allocated_mb": 279.8740234375,
+      "peak_reserved_mb": 346.0,
+      "status": "ok",
+      "error": null,
+      "channels": 128,
+      "amp": true,
+      "input_shape": [
+        1,
+        128,
+        248,
+        216
+      ]
+    },
+    {
+      "device": "cuda:0",
+      "iterations": 5,
+      "latency_ms_mean": 1054.5032470703125,
+      "latency_ms_min": 1054.359375,
+      "peak_allocated_mb": 565.2138671875,
+      "peak_reserved_mb": 674.0,
+      "status": "ok",
+      "error": null,
+      "channels": 256,
+      "amp": true,
+      "input_shape": [
+        1,
+        256,
+        248,
+        216
+      ]
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-11-26T14:45:32+00:00",
+    "git": {
+      "commit": "8f54bd5789bc06cb35be5aa7642516db180073fb",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3278.8,
+      "bf16_supported": true
+    },
+    "config": {
+      "experiment": {
+        "name": "base",
+        "seed": 42,
+        "deterministic": true,
+        "output_dir": "results"
+      },
+      "runtime": {
+        "device": "auto",
+        "amp": true,
+        "amp_dtype": "float16",
+        "batch_size": 1,
+        "num_workers": 2,
+        "vram_budget_mb": 3200
+      },
+      "bev": {
+        "x_range": [
+          0.0,
+          69.12
+        ],
+        "y_range": [
+          -39.68,
+          39.68
+        ],
+        "z_range": [
+          -3.0,
+          1.0
+        ],
+        "resolution": 0.32,
+        "channels": 64
+      },
+      "paths": {
+        "data_root": "data",
+        "checkpoint_dir": "checkpoints"
+      }
+    }
+  }
+}

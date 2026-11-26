@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argus-bev"
+version = "0.0.1"
+description = "Uncertainty-aware multimodal transformer fusion for robust 3D object detection in Bird's-Eye-View."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+# torch / torchvision are installed separately from the CUDA wheel index (see README).
+dependencies = [
+    "numpy>=1.26,<2.3",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+    "pillow>=10",
+    "imageio>=2.34",
+    "opencv-python-headless>=4.9",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "cuda: requires a CUDA-capable GPU (skipped automatically otherwise)",
+]

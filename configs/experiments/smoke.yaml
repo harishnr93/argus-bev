@@ -1,0 +1,7 @@
+_base_: ../base.yaml
+
+experiment:
+  name: smoke
+
+runtime:
+  num_workers: 0

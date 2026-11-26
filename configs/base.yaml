@@ -1,0 +1,26 @@
+# ARGUS-BEV base configuration. Every experiment config inherits from this via `_base_`.
+experiment:
+  name: base
+  seed: 42
+  deterministic: true        # deterministic algorithms where PyTorch supports them (warn_only)
+  output_dir: results
+
+runtime:
+  device: auto               # auto | cuda | cpu   (auto falls back to CPU with a warning)
+  amp: true                  # mixed precision on CUDA; ignored on CPU
+  amp_dtype: float16         # GTX 1650 Ti (Turing) has no native bfloat16
+  batch_size: 1
+  num_workers: 2             # host has ~7.4 GB RAM under WSL2; keep this small
+  vram_budget_mb: 3200       # usable budget; the GPU also drives the display
+
+# BEV grid in the LiDAR frame (x forward, y left, z up). Half-open ranges [min, max).
+bev:
+  x_range: [0.0, 69.12]
+  y_range: [-39.68, 39.68]
+  z_range: [-3.0, 1.0]
+  resolution: 0.32           # metres per cell -> 216 (x) x 248 (y)
+  channels: 64
+
+paths:
+  data_root: data
+  checkpoint_dir: checkpoints
