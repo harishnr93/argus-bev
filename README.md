@@ -62,7 +62,7 @@ calibration. KITTI frames are never paired with thermal frames from a different 
 
 ## Installation
 
-The virtual environment lives **inside the repository** at `.venv/` and is git-ignored.
+The virtual environment lives **inside the repository** at `.venv/` and is git-ignored
 
 ```bash
 cd argus-bev
