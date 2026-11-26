@@ -21,7 +21,7 @@ import torch  # noqa: E402
 from matplotlib.patches import Polygon, Rectangle  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO_ROOT / "src"))
+sys.path.insert(0, str(REPO_ROOT))
 
 from argus_bev.geometry.bev_grid import BEVGrid  # noqa: E402
 from argus_bev.geometry.frames import box_corners_lidar  # noqa: E402
@@ -31,7 +31,7 @@ from argus_bev.utils.config import load_config  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default=str(REPO_ROOT / "configs/base.yaml"))
-    ap.add_argument("--output", default=str(REPO_ROOT / "results/visualizations/phase_00/coordinate_conventions.png"))
+    ap.add_argument("--output", default=str(REPO_ROOT / "results/visualizations/phase_01/coordinate_conventions.png"))
     args = ap.parse_args()
 
     grid = BEVGrid.from_config(load_config(args.config)["bev"])

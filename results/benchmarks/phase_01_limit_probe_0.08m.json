@@ -1,0 +1,456 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3290.8,
+    "bf16_supported": true,
+    "vram_total_mb": 4095.6875,
+    "vram_free_mb_before_benchmark": 3288.75,
+    "per_process_memory_fraction": 0.7813096091925958
+  },
+  "config": {
+    "experiment": {
+      "name": "gpu_benchmark",
+      "seed": 42,
+      "deterministic": false,
+      "output_dir": "results"
+    },
+    "runtime": {
+      "device": "auto",
+      "amp": false,
+      "amp_dtype": "float16",
+      "batch_size": 1,
+      "num_workers": 2,
+      "pin_memory": false,
+      "vram_budget_mb": 3200,
+      "cudnn_benchmark": false
+    },
+    "training": {
+      "grad_accumulation_steps": 4,
+      "grad_clip_norm": 10.0,
+      "activation_checkpointing": false
+    },
+    "bev": {
+      "x_range": [
+        0.0,
+        69.12
+      ],
+      "y_range": [
+        -39.68,
+        39.68
+      ],
+      "z_range": [
+        -3.0,
+        1.0
+      ],
+      "resolution": 0.32,
+      "channels": 64
+    },
+    "fusion": {
+      "window_size": 8,
+      "num_heads": 4
+    },
+    "paths": {
+      "data_root": "data",
+      "checkpoint_dir": "checkpoints"
+    },
+    "benchmark": {
+      "warmup": 3,
+      "iterations": 10,
+      "resolutions": [
+        0.08
+      ],
+      "channels": 64,
+      "batch_size": 1,
+      "window_size": 8,
+      "num_heads": 4,
+      "window_sizes": [
+        8
+      ],
+      "batch_sizes": [
+        1
+      ],
+      "cnn_channels": [
+        64
+      ],
+      "stability_steps": 2,
+      "stability_lr": 0.001,
+      "sweep_precisions": [
+        "fp32",
+        "amp_fp16"
+      ],
+      "headroom_fraction": 0.5,
+      "max_train_step_ms": 150
+    }
+  },
+  "precision": [
+    {
+      "channels": 64,
+      "mode": "fp32",
+      "cudnn_benchmark": false,
+      "input_shape": [
+        1,
+        64,
+        248,
+        216
+      ],
+      "supported": true,
+      "grads_finite": true,
+      "device": "cuda:0",
+      "iterations": 10,
+      "latency_ms_mean": 20.598240089416503,
+      "latency_ms_min": 18.2227840423584,
+      "peak_allocated_mb": 200.7177734375,
+      "peak_reserved_mb": 244.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "channels": 64,
+      "mode": "fp32",
+      "cudnn_benchmark": true,
+      "input_shape": [
+        1,
+        64,
+        248,
+        216
+      ],
+      "supported": true,
+      "grads_finite": true,
+      "device": "cuda:0",
+      "iterations": 10,
+      "latency_ms_mean": 19.43074550628662,
+      "latency_ms_min": 18.116607666015625,
+      "peak_allocated_mb": 200.7177734375,
+      "peak_reserved_mb": 244.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "channels": 64,
+      "mode": "fp16",
+      "cudnn_benchmark": false,
+      "input_shape": [
+        1,
+        64,
+        248,
+        216
+      ],
+      "supported": true,
+      "grads_finite": true,
+      "device": "cuda:0",
+      "iterations": 10,
+      "latency_ms_mean": 77.66882247924805,
+      "latency_ms_min": 77.00991821289062,
+      "peak_allocated_mb": 132.2958984375,
+      "peak_reserved_mb": 150.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "channels": 64,
+      "mode": "fp16",
+      "cudnn_benchmark": true,
+      "input_shape": [
+        1,
+        64,
+        248,
+        216
+      ],
+      "supported": true,
+      "grads_finite": true,
+      "device": "cuda:0",
+      "iterations": 10,
+      "latency_ms_mean": 77.13519058227538,
+      "latency_ms_min": 75.53024291992188,
+      "peak_allocated_mb": 132.2958984375,
+      "peak_reserved_mb": 150.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "channels": 64,
+      "mode": "amp_fp16",
+      "cudnn_benchmark": false,
+      "input_shape": [
+        1,
+        64,
+        248,
+        216
+      ],
+      "supported": true,
+      "grads_finite": true,
+      "device": "cuda:0",
+      "iterations": 10,
+      "latency_ms_mean": 77.06475219726562,
+      "latency_ms_min": 75.23737335205078,
+      "peak_allocated_mb": 146.8583984375,
+      "peak_reserved_mb": 164.0,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "channels": 64,
+      "mode": "amp_fp16",
+      "cudnn_benchmark": true,
+      "input_shape": [
+        1,
+        64,
+        248,
+        216
+      ],
+      "supported": true,
+      "grads_finite": true,
+      "device": "cuda:0",
+      "iterations": 10,
+      "latency_ms_mean": 76.78351135253907,
+      "latency_ms_min": 75.25440216064453,
+      "peak_allocated_mb": 146.8583984375,
+      "peak_reserved_mb": 164.0,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "amp_stability": {
+    "status": "stable",
+    "criteria": "all losses finite AND |L_amp-L_fp32|/L_fp32 < 0.10 at the last step AND forward rel. error < 1e-2",
+    "workload": {
+      "resolution": 0.64,
+      "channels": 64,
+      "batch_size": 1,
+      "window_size": 8,
+      "num_heads": 4,
+      "conv_layers": 2,
+      "head_channels": 10
+    },
+    "steps": 2,
+    "lr": 0.001,
+    "forward_relative_error": 0.0007211265619844198,
+    "all_losses_finite": true,
+    "skipped_steps_overflow": 0,
+    "final_loss_fp32": 0.15375567972660065,
+    "final_loss_amp": 0.15376706421375275,
+    "initial_loss_fp32": 0.21409931778907776,
+    "final_relative_difference": 7.40427096569235e-05,
+    "loss_fp32": [
+      0.21409931778907776,
+      0.15375567972660065
+    ],
+    "loss_amp": [
+      0.21410882472991943,
+      0.15376706421375275
+    ],
+    "grad_scale": [
+      65536.0,
+      65536.0
+    ]
+  },
+  "resolution_sweep": [
+    {
+      "resolution": 0.08,
+      "channels": 64,
+      "batch_size": 1,
+      "window_size": 8,
+      "num_heads": 4,
+      "conv_layers": 2,
+      "head_channels": 10,
+      "precision": "fp32",
+      "grid_hw": [
+        992,
+        864
+      ],
+      "cells": 857088,
+      "parameters": 108106,
+      "train": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": null,
+        "latency_ms_min": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null,
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 210.00 MiB. GPU 0 has a total capacity of 4.00 GiB of which 146.75 MiB is free. 3.12 GiB allowed; Of the allocated memory 2.98 GiB is allocated by PyTorch, and 7.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "inference": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 251.80709228515624,
+        "latency_ms_min": 250.35162353515625,
+        "peak_allocated_mb": 2829.94775390625,
+        "peak_reserved_mb": 2854.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "resolution": 0.08,
+      "channels": 64,
+      "batch_size": 1,
+      "window_size": 8,
+      "num_heads": 4,
+      "conv_layers": 2,
+      "head_channels": 10,
+      "precision": "amp_fp16",
+      "grid_hw": [
+        992,
+        864
+      ],
+      "cells": 857088,
+      "parameters": 108106,
+      "train": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": null,
+        "latency_ms_min": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null,
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 838.00 MiB. GPU 0 has a total capacity of 4.00 GiB of which 664.75 MiB is free. 3.12 GiB allowed; Of the allocated memory 2.39 GiB is allocated by PyTorch, and 95.68 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+      },
+      "inference": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 588.1858093261719,
+        "latency_ms_min": 544.8564453125,
+        "peak_allocated_mb": 2095.55419921875,
+        "peak_reserved_mb": 2102.0,
+        "status": "ok",
+        "error": null
+      }
+    }
+  ],
+  "window_sweep": [
+    {
+      "resolution": 0.32,
+      "channels": 64,
+      "batch_size": 1,
+      "window_size": 8,
+      "num_heads": 4,
+      "conv_layers": 2,
+      "head_channels": 10,
+      "precision": "fp32",
+      "grid_hw": [
+        248,
+        216
+      ],
+      "cells": 53568,
+      "parameters": 108106,
+      "train": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 41.77139854431152,
+        "latency_ms_min": 38.67647933959961,
+        "peak_allocated_mb": 360.994140625,
+        "peak_reserved_mb": 498.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 14.884332752227783,
+        "latency_ms_min": 14.798848152160645,
+        "peak_allocated_mb": 248.15234375,
+        "peak_reserved_mb": 284.0,
+        "status": "ok",
+        "error": null
+      }
+    }
+  ],
+  "batch_sweep": [
+    {
+      "resolution": 0.32,
+      "channels": 64,
+      "batch_size": 1,
+      "window_size": 8,
+      "num_heads": 4,
+      "conv_layers": 2,
+      "head_channels": 10,
+      "precision": "fp32",
+      "grid_hw": [
+        248,
+        216
+      ],
+      "cells": 53568,
+      "parameters": 108106,
+      "train": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 39.7376895904541,
+        "latency_ms_min": 36.44825744628906,
+        "peak_allocated_mb": 360.994140625,
+        "peak_reserved_mb": 498.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 15.28962574005127,
+        "latency_ms_min": 14.771039962768555,
+        "peak_allocated_mb": 248.15234375,
+        "peak_reserved_mb": 284.0,
+        "status": "ok",
+        "error": null
+      }
+    }
+  ],
+  "recommendation": {
+    "precision": "fp32",
+    "precision_reason": "AMP is stable but 3.7x slower than FP32 at C=64 (77.1 vs 20.6 ms)",
+    "vram_budget_mb": 3200.0,
+    "headroom_fraction": 0.5,
+    "max_train_step_ms": 150.0,
+    "rule": "finest resolution whose synthetic-workload training step (precision=fp32) has peak_reserved <= 50% of the VRAM budget AND latency <= 150 ms",
+    "cudnn_benchmark_speedup_c64": 1.0600849093902318,
+    "cudnn_benchmark": false,
+    "batch_size": 1,
+    "channels": 64,
+    "window_size": 8,
+    "grad_accumulation_steps": 4
+  },
+  "summary": {
+    "oom_cases": [
+      {
+        "resolution": 0.08,
+        "window": 8,
+        "batch": 1,
+        "precision": "fp32"
+      },
+      {
+        "resolution": 0.08,
+        "window": 8,
+        "batch": 1,
+        "precision": "amp_fp16"
+      }
+    ],
+    "completed_without_oom": false
+  },
+  "metadata": {
+    "timestamp_utc": "2026-11-26T21:06:41+00:00",
+    "git": {
+      "commit": "311bc31883b44e8a25114445fbe129638a86a9a8",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3144.8,
+      "bf16_supported": true
+    }
+  }
+}

@@ -30,3 +30,22 @@ def test_cuda_profiling_reports_memory() -> None:
     x = torch.randn(1024, 1024, device=dev)
     res = profile_callable(lambda: x @ x, dev, warmup=1, iterations=3)
     assert res.status == "ok" and res.peak_allocated_mb is not None and res.peak_allocated_mb >= 4.0
+
+
+@pytest.mark.cuda
+def test_vram_budget_turns_overallocation_into_oom() -> None:
+    from argus_bev.utils.device import apply_vram_budget
+    from argus_bev.utils.profiling import release_cuda_memory
+    dev = torch.device("cuda")
+    try:
+        apply_vram_budget(dev, 256)
+        res = profile_callable(lambda: torch.empty(512 * 2**20, dtype=torch.uint8, device=dev), dev, warmup=0, iterations=1)
+        assert res.status == "oom"
+    finally:
+        torch.cuda.set_per_process_memory_fraction(1.0, torch.cuda.current_device())
+        release_cuda_memory()
+
+
+def test_vram_budget_noop_on_cpu() -> None:
+    from argus_bev.utils.device import apply_vram_budget
+    assert apply_vram_budget(torch.device("cpu"), 1000) is None

@@ -8,4 +8,6 @@ pillow>=10
 imageio>=2.34
 opencv-python-headless>=4.9
 tqdm>=4.66
+psutil>=5.9
+open3d>=0.19
 pytest>=8

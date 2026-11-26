@@ -1,0 +1,104 @@
+{
+  "system": {
+    "os": "Ubuntu 22.04.5 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "wsl": true,
+    "python": "3.10.12",
+    "python_executable": "/mnt/e/project_ws/argus-bev/.venv/bin/python",
+    "in_virtualenv": true,
+    "pythonpath_contains_ros": false,
+    "cpu_logical_cores": 16,
+    "ram_total_gb": 7.44,
+    "ram_available_gb": 4.59,
+    "disk_path": "/mnt/e/project_ws/argus-bev",
+    "disk_total_gb": 4657.5,
+    "disk_free_gb": 3027.8
+  },
+  "nvidia_smi": {
+    "available": true,
+    "driver_version": "591.74",
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "memory_total_mb": 4096.0,
+    "driver_max_cuda": "13.1"
+  },
+  "packages": {
+    "torch": {
+      "ok": true,
+      "version": "2.10.0+cu128"
+    },
+    "torchvision": {
+      "ok": true,
+      "version": "0.25.0+cu128"
+    },
+    "numpy": {
+      "ok": true,
+      "version": "2.2.6"
+    },
+    "opencv-python-headless": {
+      "ok": true,
+      "version": "5.1.0"
+    },
+    "open3d": {
+      "ok": true,
+      "version": "0.20.0"
+    },
+    "pyyaml": {
+      "ok": true,
+      "version": "6.0.4"
+    },
+    "matplotlib": {
+      "ok": true,
+      "version": "3.10.9"
+    },
+    "pytest": {
+      "ok": true,
+      "version": "9.2.0"
+    },
+    "tqdm": {
+      "ok": true,
+      "version": "4.70.1"
+    },
+    "pillow": {
+      "ok": true,
+      "version": "12.3.0"
+    },
+    "imageio": {
+      "ok": true,
+      "version": "2.38.0"
+    },
+    "psutil": {
+      "ok": true,
+      "version": "7.2.2"
+    },
+    "scipy": {
+      "ok": true,
+      "version": "1.15.3"
+    }
+  },
+  "torch": {
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "device_count": 1,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "compute_capability": "7.5",
+    "multiprocessors": 16,
+    "vram_total_mb": 4095.7,
+    "vram_free_mb": 3290.8,
+    "tensor_cores_expected": false,
+    "cuda_kernel_ok": true
+  },
+  "argus_bev": {
+    "version": "0.0.1",
+    "path": "/mnt/e/project_ws/argus-bev/argus_bev",
+    "git": {
+      "commit": "311bc31883b44e8a25114445fbe129638a86a9a8",
+      "dirty": true
+    }
+  },
+  "status": {
+    "missing_packages": [],
+    "cuda_usable": true
+  }
+}

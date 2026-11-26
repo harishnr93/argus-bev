@@ -1,4 +1,5 @@
-# ARGUS-BEV base configuration. Every experiment config inherits from this via `_base_`.
+# ARGUS-BEV base configuration: conservative defaults for a 4 GB GPU (GTX 1650 Ti).
+# Every experiment config inherits from this via `_base_`.
 experiment:
   name: base
   seed: 42
@@ -7,11 +8,18 @@ experiment:
 
 runtime:
   device: auto               # auto | cuda | cpu   (auto falls back to CPU with a warning)
-  amp: true                  # mixed precision on CUDA; ignored on CPU
-  amp_dtype: float16         # GTX 1650 Ti (Turing) has no native bfloat16
+  amp: false                 # MEASURED: FP16/AMP is ~4x slower than FP32 on GTX 1650 Ti (Phase 1 benchmark)
+  amp_dtype: float16         # used only if amp is enabled; Turing has no native bfloat16
   batch_size: 1
   num_workers: 2             # host has ~7.4 GB RAM under WSL2; keep this small
-  vram_budget_mb: 3200       # usable budget; the GPU also drives the display
+  pin_memory: false          # pinned host buffers cost scarce RAM
+  vram_budget_mb: 3200       # hard cap via set_per_process_memory_fraction; GPU also drives the display
+  cudnn_benchmark: false     # autotuning conflicts with deterministic mode; see Phase 1 benchmark
+
+training:
+  grad_accumulation_steps: 4 # effective batch 4 at batch_size 1
+  grad_clip_norm: 10.0
+  activation_checkpointing: false
 
 # BEV grid in the LiDAR frame (x forward, y left, z up). Half-open ranges [min, max).
 bev:
@@ -20,6 +28,10 @@ bev:
   z_range: [-3.0, 1.0]
   resolution: 0.32           # metres per cell -> 216 (x) x 248 (y)
   channels: 64
+
+fusion:
+  window_size: 8             # attention only inside 8x8-cell (2.56 m) windows; never global
+  num_heads: 4
 
 paths:
   data_root: data

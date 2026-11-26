@@ -121,6 +121,19 @@ def validate_config(cfg: Mapping[str, Any]) -> None:
     if amp_dtype not in {"float16", "bfloat16"}:
         raise ConfigError(f"runtime.amp_dtype must be float16|bfloat16, got {amp_dtype!r}")
 
+    budget = get_by_path(cfg, "runtime.vram_budget_mb", None)
+    if budget is not None and float(budget) <= 0:
+        raise ConfigError("runtime.vram_budget_mb must be positive")
+    accum = get_by_path(cfg, "training.grad_accumulation_steps", 1)
+    if int(accum) < 1:
+        raise ConfigError("training.grad_accumulation_steps must be >= 1")
+    window = get_by_path(cfg, "fusion.window_size", None)
+    if window is not None and int(window) < 1:
+        raise ConfigError("fusion.window_size must be >= 1")
+    heads = get_by_path(cfg, "fusion.num_heads", None)
+    if heads is not None and int(get_by_path(cfg, "bev.channels")) % int(heads):
+        raise ConfigError("bev.channels must be divisible by fusion.num_heads")
+
     res = float(get_by_path(cfg, "bev.resolution"))
     if res <= 0:
         raise ConfigError("bev.resolution must be positive")

@@ -1,0 +1,29 @@
+_base_: ../base.yaml
+
+experiment:
+  name: gpu_benchmark
+  deterministic: false       # cudnn_benchmark is swept explicitly; determinism would override it
+
+benchmark:
+  warmup: 3
+  iterations: 10
+  # synthetic BEV workload (same metric extent as bev.*), swept over resolution
+  # must divide both spans (69.12 m, 79.36 m): valid values are 2.56/k -> 1.28, 0.64, 0.32, 0.16, 0.08
+  resolutions: [1.28, 0.64, 0.32, 0.16]
+  channels: 64
+  batch_size: 1
+  window_size: 8
+  num_heads: 4
+  window_sizes: [4, 8, 16]   # extra sweep at bev.resolution
+  batch_sizes: [1, 2]        # extra sweep at bev.resolution
+  # small-CNN precision comparison
+  cnn_channels: [32, 64, 128]
+  # mixed-precision stability run
+  stability_steps: 60
+  stability_lr: 0.001
+  # the resolution sweep is run in each precision; window/batch sweeps use the faster stable one
+  sweep_precisions: [fp32, amp_fp16]
+  # recommendation rule: finest resolution with training peak_reserved <= headroom_fraction * budget
+  # AND proxy training step <= max_train_step_ms (keeps epochs on KITTI-sized data practical)
+  headroom_fraction: 0.5
+  max_train_step_ms: 150

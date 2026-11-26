@@ -20,17 +20,21 @@ dependencies = [
     "imageio>=2.34",
     "opencv-python-headless>=4.9",
     "tqdm>=4.66",
+    "psutil>=5.9",
+    "open3d>=0.19",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["argus_bev*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+# dash (pulled in by open3d) auto-registers a pytest plugin we do not use
+addopts = "-ra -p no:dash"
 markers = [
     "cuda: requires a CUDA-capable GPU (skipped automatically otherwise)",
 ]

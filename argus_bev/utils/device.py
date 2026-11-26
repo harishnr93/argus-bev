@@ -52,3 +52,18 @@ def describe_environment() -> dict[str, Any]:
             bf16_supported=torch.cuda.is_bf16_supported(),
         )
     return info
+
+
+def apply_vram_budget(device: torch.device, budget_mb: float) -> float | None:
+    """Cap this process's CUDA allocations at ``budget_mb`` (no-op on CPU).
+
+    Exceeding the cap raises a normal CUDA OOM, which callers handle, instead of starving
+    the display or other processes. Returns the fraction applied, or ``None`` on CPU.
+    """
+    if device.type != "cuda":
+        return None
+    index = device.index if device.index is not None else torch.cuda.current_device()
+    total = torch.cuda.get_device_properties(index).total_memory
+    fraction = min(1.0, budget_mb * 2**20 / total)
+    torch.cuda.set_per_process_memory_fraction(fraction, index)
+    return fraction

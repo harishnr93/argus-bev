@@ -64,3 +64,28 @@ def test_save_roundtrip(repo_root: Path, tmp_path: Path) -> None:
     cfg = load_config(repo_root / "configs/base.yaml")
     out = save_config(cfg, tmp_path / "resolved.yaml")
     assert yaml.safe_load(out.read_text()) == cfg
+
+
+@pytest.mark.parametrize("override, match", [
+    ("runtime.vram_budget_mb=0", "vram_budget_mb"),
+    ("training.grad_accumulation_steps=0", "grad_accumulation_steps"),
+    ("fusion.num_heads=5", "divisible"),
+])
+def test_validation_of_4gb_defaults(repo_root: Path, override: str, match: str) -> None:
+    with pytest.raises(ConfigError, match=match):
+        load_config(repo_root / "configs/base.yaml", overrides=[override])
+
+
+def test_conservative_defaults(repo_root: Path) -> None:
+    cfg = load_config(repo_root / "configs/base.yaml")
+    assert cfg["runtime"]["batch_size"] == 1
+    assert cfg["runtime"]["vram_budget_mb"] <= 3300
+    assert cfg["runtime"]["amp"] is False            # measured: FP16 slower than FP32 on this GPU
+    assert cfg["runtime"]["pin_memory"] is False
+
+
+def test_benchmark_config_resolutions_are_valid(repo_root: Path) -> None:
+    from argus_bev.geometry.bev_grid import BEVGrid
+    cfg = load_config(repo_root / "configs/benchmark/gpu.yaml")
+    for res in cfg["benchmark"]["resolutions"]:
+        BEVGrid.from_config({**cfg["bev"], "resolution": res})   # raises if not a divisor
