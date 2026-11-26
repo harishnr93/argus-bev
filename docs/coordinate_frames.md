@@ -1,77 +1,174 @@
-# Coordinate frames and conventions
+# Coordinate frames and transformation equations
 
-These are the conventions **implemented** in `src/argus_bev/geometry/` and checked by
-`tests/unit/test_frames.py` and `tests/unit/test_bev_grid.py`. If the code and this document
-disagree, the tests decide, and this document must be corrected.
+These are the conventions **implemented** in `argus_bev/geometry/` and `argus_bev/calibration/`.
+They are checked by `tests/unit/test_transforms.py`, `test_projection.py`, `test_boxes.py`,
+`test_calibration_kitti.py` and `test_bev_grid.py`, and validated on real data by
+`scripts/validate_kitti.py`. If this document and the tests disagree, the tests decide, and this
+document must be corrected.
 
-## Frames
+## 1. Frames
 
 | Frame | Axes | Units | Origin |
 |---|---|---|---|
-| **LiDAR / BEV** (`lidar`) | x forward, y left, z up (right-handed) | m | Velodyne sensor centre |
-| **Rectified camera** (`rect`) | x right, y down, z forward | m | cam0 after `R0_rect` (KITTI) |
-| **Image** (`img`) | u right, v down | px | top-left pixel corner |
-| **Thermal camera** (`thermal`) | x right, y down, z forward | m | defined per thermal dataset (Phase 5) |
+| **LiDAR / BEV** (`lidar`) | x forward, y left, z up (right-handed) | m | Velodyne HDL-64E centre |
+| **Rectified camera** (`rect`) | x right, y down, z forward | m | camera 0 after `R0_rect` |
+| **Camera i** (i = 0…3) | same axes as `rect` | m | `rect` origin shifted by the offset t_i |
+| **Image** (`img`) | u right (columns), v down (rows) | px | integer (u, v) is a pixel **centre** |
+| **Thermal camera** | x right, y down, z forward | m | defined per thermal dataset (later phase) |
 
-All models operate in the LiDAR/BEV frame. The other modalities are brought into it only
-through calibration (Phase 1 for KITTI, Phase 5 for thermal). Calibration is validated before use.
+KITTI has four rectified cameras that share one orientation: 0 and 1 are greyscale left and
+right, 2 and 3 are colour left and right. An image of size H × W covers
+−0.5 ≤ u < W − 0.5 and −0.5 ≤ v < H − 0.5.
 
-## Transform naming
+All models work in the LiDAR/BEV frame. Every other modality enters it only through validated
+calibration.
 
-A 4x4 homogeneous matrix `T_a_from_b` maps points from frame `b` to frame `a`:
+## 2. Homogeneous transforms
 
-$$\mathbf{p}_a = T_{a \leftarrow b} \mathbf{p}_b,\qquad T_{a\leftarrow c} = T_{a\leftarrow b} T_{b\leftarrow c}.$$
+A 4 × 4 matrix `T_a_from_b` maps points from frame `b` to frame `a`. Transforms compose right to
+left (`compose(A, B) = A @ B` applies B first):
 
-A rigid inverse is computed in closed form, and the function raises if the matrix is not rigid
-(orthonormal rotation, det = +1, bottom row `[0 0 0 1]`):
+$$
+\mathbf{p}_{a} = T_{a \leftarrow b} \mathbf{p}_{b}, \qquad T_{a \leftarrow c} = T_{a \leftarrow b} T_{b \leftarrow c}
+$$
 
-$$T^{-1} = \begin{bmatrix} R^\top & -R^\top t \cr 0 & 1 \end{bmatrix}.$$
+A transform is **rigid** if its rotation block R satisfies R Rᵀ = I and det R = +1 (tolerance
+1e-4) and its bottom row is [0 0 0 1]. `invert_rigid` checks this, then returns the **exact**
+inverse:
 
-### KITTI chain
+$$
+T^{-1} = \begin{bmatrix} R^{-1} & -R^{-1} t \cr 0 & 1 \end{bmatrix}
+$$
 
-KITTI stores `Tr_velo_to_cam` (3x4), `R0_rect` (3x3) and `P2` (3x4, left colour camera). Both
-matrices are padded to 4x4:
+R⁻¹ is used rather than Rᵀ because KITTI stores rotations to about 7 significant digits, so the
+two differ by about 1e-7. With R⁻¹, LiDAR → pixel → LiDAR round trips are exact to machine
+precision (tested).
 
-$$T_{rect\leftarrow lidar} = R0_{rect}\enspace Tr_{velo\to cam},\qquad
-\tilde{\mathbf{u}} = P_2 T_{rect\leftarrow lidar} \tilde{\mathbf{p}}_{lidar},\qquad
-(u, v) = (\tilde u_1/\tilde u_3,\enspace \tilde u_2/\tilde u_3).$$
+## 3. KITTI calibration
 
-A point is valid for projection only if `ũ₃ > min_depth` (0.1 m by default). Points behind
-the camera are never projected.
+Each `calib/NNNNNN.txt` holds `P0..P3` (3 × 4), `R0_rect` (3 × 3), `Tr_velo_to_cam` (3 × 4) and
+`Tr_imu_to_velo` (3 × 4). Each is padded to 4 × 4 by adding the row [0 0 0 1], and to the
+identity block for `R0_rect`.
 
-## 3D boxes
+**LiDAR to rectified camera:**
 
-**Canonical box (LiDAR frame):** `(x, y, z, l, w, h, yaw)`
+$$
+T_{rect \leftarrow lidar} = R0_{rect} \cdot Tr_{velo \to cam}
+$$
+
+**Projection matrices.** Each camera's matrix has the form P_i = K [I | t_i] with a shared
+intrinsic matrix K. The offset t_i is recovered as:
+
+$$
+P_{i} = \left[ K \mid p_{4} \right], \qquad t_{i} = K^{-1} p_{4}
+$$
+
+The centre of camera i in the LiDAR frame is T_lidar←rect applied to −t_i.
+
+| Quantity (frame 000000) | Value |
+|---|---|
+| f_x = f_y | 707.0493 px |
+| (c_x, c_y) | (604.08, 180.51) px |
+| t₂ (x) | +0.0605 m |
+| t₃ (x) | −0.4753 m |
+| Baseline 2 → 3 | 0.5357 m |
+| Camera 0 relative to the LiDAR | 0.27 m ahead, 0.08 m below |
+
+## 4. LiDAR → image projection
+
+$$
+\mathbf{p}_{rect} = T_{rect \leftarrow lidar} \mathbf{p}_{lidar}, \qquad
+w \begin{bmatrix} u \cr v \cr 1 \end{bmatrix} = P_{i} \begin{bmatrix} \mathbf{p}_{rect} \cr 1 \end{bmatrix} = K \mathbf{p}_{rect} + p_{4}
+$$
+
+Because K's third row is [0 0 1], the depth is w = Z_rect + p₄,z, and p₄,z is about 5 mm for P₂.
+A point is in front of the camera if w > 0.1 m. It is in view if it is in front **and**
+(u, v) lies inside the image. Points behind the camera are never in view, even if their divided
+coordinates happen to fall inside the image (tested).
+
+## 5. Camera → LiDAR and back-projection
+
+Camera to LiDAR:
+
+$$
+\mathbf{p}_{lidar} = T_{rect \leftarrow lidar}^{-1} \mathbf{p}_{rect}
+$$
+
+Pixel (u, v) with depth w back to the rectified frame, the exact inverse of §4:
+
+$$
+\mathbf{p}_{rect} = K^{-1} \left( w \begin{bmatrix} u \cr v \cr 1 \end{bmatrix} - p_{4} \right)
+$$
+
+## 6. Stereo depth
+
+Cameras 2 and 3 are rectified with identical K (validated). Their offsets differ almost only
+along x (|Δt_y|, |Δt_z| < 1 cm, validated). For a point at depth Z:
+
+$$
+b = t_{2,x} - t_{3,x}, \qquad d = u_{2} - u_{3} = \frac{f_{x} b}{Z}, \qquad Z = \frac{f_{x} b}{d}
+$$
+
+The disparity d comes from OpenCV semi-global matching on the left (camera 2) image. Pixels with
+d ≤ 0.5 px are invalid. Stereo points are back-projected with §5 using w = Z, which ignores the
+~5 mm p₄,z and the ~2 mm Δt_z, and then moved into the LiDAR frame with §5.
+
+## 7. 3D boxes
+
+**KITTI label** (rectified camera frame): `(x, y, z, h, w, l, r_y)`
+- `(x, y, z)` is the **bottom** centre.
+- `r_y` is the rotation about camera +y, which points down.
+- `r_y = 0` means the object's length axis points along camera +x.
+
+**Canonical box** (LiDAR frame): `(x, y, z, l, w, h, yaw)`
 - `(x, y, z)` is the geometric centre.
-- `l` lies along the heading, `w` across it, and `h` is vertical.
-- `yaw` is the rotation about +z, counter-clockwise from +x, wrapped to [-π, π).
-
-**KITTI label box (rect camera):** `(x, y, z, h, w, l, ry)`
-- `(x, y, z)` is the bottom centre.
-- `ry` is the rotation about camera +y (pointing down). `ry = 0` means the object faces camera +x.
+- `yaw` is the rotation about +z, counter-clockwise from +x, wrapped to [−π, π).
 
 Conversion (`kitti_camera_boxes_to_lidar`):
 
-$$\mathbf{c}_{rect} = (x,\enspace  y - h/2,\enspace  z),\qquad
-\mathbf{c}_{lidar} = T_{rect\leftarrow lidar}^{-1} \mathbf{c}_{rect},\qquad
-\text{yaw} = \mathrm{wrap}(-r_y - \pi/2).$$
+$$
+\mathbf{c}_{rect} = \left( x, \enspace y - \frac{h}{2}, \enspace z \right), \qquad
+\mathbf{c}_{lidar} = T_{rect \leftarrow lidar}^{-1} \mathbf{c}_{rect}, \qquad
+\mathrm{yaw} = \mathrm{wrap}_{[-\pi, \pi)} \left( -r_{y} - \frac{\pi}{2} \right)
+$$
 
-The centre is converted exactly. The yaw formula assumes the camera y axis is anti-parallel to
-LiDAR z. On KITTI the real rig is tilted slightly from this, and that small error is a
-documented approximation (the same one used by common KITTI toolkits).
+and (l, w, h) are reordered from the label's (h, w, l). The centre conversion is exact. The yaw
+formula assumes camera y is exactly anti-parallel to LiDAR z. KITTI's rig is 0.6–0.9° away from
+that nominal orientation (measured on all 7,481 calibrations), which moves box corners by
+**< 5 cm** (tested on frame 000000).
 
-**Corner order** (`box_corners_lidar`, shape `(N, 8, 3)`): indices 0-3 are the bottom face and
-4-7 the top face. Each face goes front-left → front-right → rear-right → rear-left, which is
-clockwise seen from above. Edge 0→1 is the front edge.
+**Corners, KITTI devkit definition** (camera frame, `kitti_box_corners_camera`), with local
+coordinates rotated by R_y(r_y) and translated by (x, y, z):
 
-## BEV grid
+$$
+x_{k} = \pm \frac{l}{2}, \qquad y_{k} \in \lbrace 0, -h \rbrace, \qquad z_{k} = \pm \frac{w}{2}
+$$
 
-- Ranges are half-open: `[x_min, x_max) × [y_min, y_max) × [z_min, z_max)`. Defaults are
-  `[0, 69.12) × [-39.68, 39.68) × [-3, 1)` m at 0.32 m, which gives **nx = 216, ny = 248**.
-- Cell indices: `ix = ⌊(x − x_min)/res⌋`, `iy = ⌊(y − y_min)/res⌋`.
-- **Tensor layout:** `feat[b, c, iy, ix]`, so H = ny runs along +y and W = nx along +x. Row 0 is
-  the most negative y (to the vehicle's right).
-- To plot: `imshow(feat[c], origin="lower", extent=(x_min, x_max, y_min, y_max))`.
+**Corners, LiDAR frame** (`box_corners_lidar`): local (±l/2, ±w/2, ±h/2), rotated by R_z(yaw) and
+translated by the centre. Indices 0–3 are the bottom face, in the order front-left, front-right,
+rear-right, rear-left (clockwise seen from above). Indices 4–7 are the top face in the same
+order. The two corner definitions agree index by index (tested exactly for an ideal rig).
 
-Figure: `results/visualizations/phase_01/coordinate_conventions.png`, generated by
-`scripts/visualize_conventions.py` from the library functions themselves.
+**Point in box** (`points_in_boxes_lidar`). Express the point in the box's local frame, then test
+each axis against half the box size:
+
+$$
+\begin{bmatrix} \ell_{x} \cr \ell_{y} \end{bmatrix} = R_{z}(-\mathrm{yaw}) \begin{bmatrix} p_{x} - x \cr p_{y} - y \end{bmatrix}, \qquad
+|\ell_{x}| \le \frac{l}{2}, \quad |\ell_{y}| \le \frac{w}{2}, \quad |p_{z} - z| \le \frac{h}{2}
+$$
+
+## 8. BEV grid
+
+- **Ranges** are half-open: [0, 69.12) × [−39.68, 39.68) × [−3, 1) m at r = 0.32 m, giving
+  **216 (x) × 248 (y)** cells.
+- **Cell indices:** i_x = ⌊(x − x_min) / r⌋ and i_y = ⌊(y − y_min) / r⌋. Points outside any range
+  are dropped.
+- **Tensor layout:** `feat[b, c, iy, ix]`, so H runs along +y and W along +x. Row 0 is the most
+  negative y, which is to the vehicle's right.
+- **Rasterisation** (`rasterize_points`): the point count per cell and the maximum z per cell.
+- **Plotting:** the Phase 2 figures draw BEV as seen from above, with x pointing up and y pointing
+  left. The library function `imshow(feat[c], origin="lower", extent=(x_min, x_max, y_min, y_max))`
+  instead draws x to the right and y up.
+
+Figures: `results/visualizations/phase_01/coordinate_conventions.png` (the conventions) and
+`results/visualizations/phase_02/sensor_frames_*.png` (a real KITTI rig).

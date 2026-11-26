@@ -24,7 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from argus_bev.geometry.bev_grid import BEVGrid  # noqa: E402
-from argus_bev.geometry.frames import box_corners_lidar  # noqa: E402
+from argus_bev.geometry.boxes import box_corners_lidar  # noqa: E402
 from argus_bev.utils.config import load_config  # noqa: E402
 
 

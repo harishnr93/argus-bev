@@ -1,0 +1,419 @@
+{
+  "discovery": {
+    "files_per_modality": {
+      "velodyne": 200,
+      "image_2": 200,
+      "image_3": 200,
+      "calib": 7481,
+      "label_2": 7481
+    },
+    "frames_with_all_modalities": 200,
+    "frames_validated": 200,
+    "frames_with_errors": 0,
+    "errors": [],
+    "points_per_frame": {
+      "min": 100923,
+      "median": 120693.0,
+      "max": 126891
+    },
+    "dropped_nonfinite_points": 0,
+    "image_sizes": [
+      [
+        370,
+        1224
+      ],
+      [
+        374,
+        1238
+      ],
+      [
+        375,
+        1242
+      ],
+      [
+        376,
+        1241
+      ]
+    ],
+    "pass": true
+  },
+  "calibration": {
+    "files": 7481,
+    "parsed": 7481,
+    "failed": 0,
+    "failures": {},
+    "stats": {
+      "axis_angle_deg": {
+        "min": 0.621,
+        "median": 0.852,
+        "max": 0.852
+      },
+      "baseline_m": {
+        "min": 0.5324,
+        "median": 0.5327,
+        "max": 0.5357
+      },
+      "fx_px": {
+        "min": 707.0493,
+        "median": 721.5377,
+        "max": 721.5377
+      },
+      "translation_m": {
+        "min": 0.2745,
+        "median": 0.2823,
+        "max": 0.3386
+      }
+    },
+    "pass": true
+  },
+  "label_2d3d": {
+    "filter": "occluded == 0, truncated <= 0.1, z > 2 m",
+    "classes": {
+      "Car": {
+        "n": 11219,
+        "median_iou": 0.9899630128809067,
+        "p10_iou": 0.9838785699119397,
+        "control_P3_median_iou": 0.6300166537035035
+      },
+      "Pedestrian": {
+        "n": 2476,
+        "median_iou": 0.6984419626449896,
+        "p10_iou": 0.5576281640053891,
+        "control_P3_median_iou": 0.2192779383973306
+      },
+      "Cyclist": {
+        "n": 932,
+        "median_iou": 0.9788232755788486,
+        "p10_iou": 0.9652932593527056,
+        "control_P3_median_iou": 0.3456921746035594
+      }
+    },
+    "rule": "Car median IoU >= 0.80 and control (P3) median IoU at least 0.15 lower",
+    "pass": true
+  },
+  "lidar_in_box": {
+    "filter": "Car, occluded <= 1, truncated <= 0.3, z < 40 m",
+    "n_boxes": 367,
+    "min_points": 5,
+    "fraction_with_min_points": 0.9945504087193461,
+    "median_points": 179.0,
+    "control_shifted_fraction_with_min_points": 0.7193460490463215,
+    "control_shifted_median_points": 19.0,
+    "rule": ">= 95% of boxes contain >= 5 points; shifted control has a lower median",
+    "pass": true
+  },
+  "stereo_lidar": {
+    "frames": 20,
+    "rel_tol": 0.1,
+    "depth_range_m": [
+      3.0,
+      40.0
+    ],
+    "angles_deg": [
+      -1.0,
+      -0.9,
+      -0.8,
+      -0.7,
+      -0.6,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      -0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "outlier_rate_vs_angle": {
+      "x": [
+        0.15918284764448015,
+        0.15051760605208156,
+        0.14181109376817624,
+        0.13392785195794385,
+        0.12583374215102636,
+        0.11899152912735557,
+        0.11307224509535548,
+        0.10898639893173731,
+        0.10556142945926891,
+        0.10221172619418523,
+        0.10038998723839915,
+        0.09949385676550085,
+        0.10018871299021197,
+        0.10174792624167422,
+        0.10439301244582448,
+        0.10855388482578723,
+        0.11337018238317154,
+        0.11819932275372935,
+        0.12372038244394151,
+        0.13007252474569228,
+        0.1379900858918829
+      ],
+      "y": [
+        0.5039882786682498,
+        0.4619198579858307,
+        0.4166931783901497,
+        0.3644204721075209,
+        0.3130017962806041,
+        0.2634730990192417,
+        0.2146220205630054,
+        0.16923047793167684,
+        0.13237707024836795,
+        0.10971821794934979,
+        0.10038998723839915,
+        0.0989554945925224,
+        0.1026920128326391,
+        0.11289020292560109,
+        0.1337288873098722,
+        0.1686079629787506,
+        0.21581709415193756,
+        0.2735060688896976,
+        0.3346515050915686,
+        0.3895106863620624,
+        0.44101552950327105
+      ],
+      "z": [
+        0.15185528308068036,
+        0.14602543516104985,
+        0.13999516337599888,
+        0.13425983552423498,
+        0.12834873055004398,
+        0.12259024597478872,
+        0.11680367932423577,
+        0.111561656940672,
+        0.10680569068003395,
+        0.10282484546508981,
+        0.10038998723839915,
+        0.09894743959163224,
+        0.09896580366317191,
+        0.10114104382827674,
+        0.1041472146306498,
+        0.10849318799752541,
+        0.11310841224634646,
+        0.1184385413051383,
+        0.12366341027412066,
+        0.12891645854346592,
+        0.13433499158445705
+      ]
+    },
+    "argmin_deg": {
+      "x": 0.1,
+      "y": 0.1,
+      "z": 0.1
+    },
+    "parabola_min_deg": {
+      "x": 0.11388552361550104,
+      "y": 0.094146111906879,
+      "z": 0.13144252408742851
+    },
+    "outlier_rate_at_zero": {
+      "x": 0.10038998723839915,
+      "y": 0.10038998723839915,
+      "z": 0.10038998723839915
+    },
+    "outlier_rate_at_min": {
+      "x": 0.09949385676550085,
+      "y": 0.0989554945925224,
+      "z": 0.09894743959163224
+    },
+    "identity": {
+      "median_outlier_rate": 0.09032064939663265,
+      "median_rel_error": 0.012839944216230888,
+      "per_frame": [
+        {
+          "frame": "000000",
+          "outlier_rate": 0.10778236914600552,
+          "median_rel_error": 0.012737069623619583,
+          "n_points": 17424,
+          "disparity_valid_fraction": 0.8320018547959724
+        },
+        {
+          "frame": "000001",
+          "outlier_rate": 0.06005436500410898,
+          "median_rel_error": 0.012939955683577082,
+          "n_points": 15819,
+          "disparity_valid_fraction": 0.829569511540526
+        },
+        {
+          "frame": "000002",
+          "outlier_rate": 0.06102844226784705,
+          "median_rel_error": 0.009489349314148549,
+          "n_points": 15927,
+          "disparity_valid_fraction": 0.7714482018250134
+        },
+        {
+          "frame": "000003",
+          "outlier_rate": 0.09550078807852128,
+          "median_rel_error": 0.012993503794970586,
+          "n_points": 13958,
+          "disparity_valid_fraction": 0.718756843800322
+        },
+        {
+          "frame": "000004",
+          "outlier_rate": 0.07393248234303117,
+          "median_rel_error": 0.011262861045333826,
+          "n_points": 15433,
+          "disparity_valid_fraction": 0.804191089640365
+        },
+        {
+          "frame": "000005",
+          "outlier_rate": 0.08286802030456852,
+          "median_rel_error": 0.013830235126407568,
+          "n_points": 15760,
+          "disparity_valid_fraction": 0.8044594739667204
+        },
+        {
+          "frame": "000006",
+          "outlier_rate": 0.06126017080223253,
+          "median_rel_error": 0.012499143903841806,
+          "n_points": 14871,
+          "disparity_valid_fraction": 0.7550063497274369
+        },
+        {
+          "frame": "000007",
+          "outlier_rate": 0.061229964455770905,
+          "median_rel_error": 0.01261532134661159,
+          "n_points": 14911,
+          "disparity_valid_fraction": 0.7937133655394525
+        },
+        {
+          "frame": "000008",
+          "outlier_rate": 0.16153169014084506,
+          "median_rel_error": 0.01729211174876703,
+          "n_points": 13632,
+          "disparity_valid_fraction": 0.7712592592592593
+        },
+        {
+          "frame": "000009",
+          "outlier_rate": 0.085140510714744,
+          "median_rel_error": 0.012275184819848718,
+          "n_points": 15586,
+          "disparity_valid_fraction": 0.8584219001610306
+        },
+        {
+          "frame": "000010",
+          "outlier_rate": 0.09923664122137404,
+          "median_rel_error": 0.012466129437878427,
+          "n_points": 13493,
+          "disparity_valid_fraction": 0.8210026838432636
+        },
+        {
+          "frame": "000011",
+          "outlier_rate": 0.1547371160853722,
+          "median_rel_error": 0.020837662495244554,
+          "n_points": 15368,
+          "disparity_valid_fraction": 0.8030789049919485
+        },
+        {
+          "frame": "000012",
+          "outlier_rate": 0.11130076097005903,
+          "median_rel_error": 0.010506577190036464,
+          "n_points": 14061,
+          "disparity_valid_fraction": 0.8143682232957595
+        },
+        {
+          "frame": "000013",
+          "outlier_rate": 0.15930599369085174,
+          "median_rel_error": 0.02236747021457673,
+          "n_points": 15216,
+          "disparity_valid_fraction": 0.7954159957058508
+        },
+        {
+          "frame": "000014",
+          "outlier_rate": 0.13711140301494965,
+          "median_rel_error": 0.015417372268082832,
+          "n_points": 15987,
+          "disparity_valid_fraction": 0.7933183038110574
+        },
+        {
+          "frame": "000015",
+          "outlier_rate": 0.13699293922192995,
+          "median_rel_error": 0.014154682013251478,
+          "n_points": 14446,
+          "disparity_valid_fraction": 0.7454817585721321
+        },
+        {
+          "frame": "000016",
+          "outlier_rate": 0.08449762684671436,
+          "median_rel_error": 0.013377979083433623,
+          "n_points": 14959,
+          "disparity_valid_fraction": 0.8177691894793344
+        },
+        {
+          "frame": "000017",
+          "outlier_rate": 0.08495951148280897,
+          "median_rel_error": 0.011199694137771466,
+          "n_points": 15066,
+          "disparity_valid_fraction": 0.7949951690821256
+        },
+        {
+          "frame": "000018",
+          "outlier_rate": 0.12597053914810247,
+          "median_rel_error": 0.015254582647208597,
+          "n_points": 13781,
+          "disparity_valid_fraction": 0.7840085882984433
+        },
+        {
+          "frame": "000019",
+          "outlier_rate": 0.06335840982814549,
+          "median_rel_error": 0.012739932748884695,
+          "n_points": 14489,
+          "disparity_valid_fraction": 0.7455780998389694
+        }
+      ]
+    },
+    "rule": "for every axis the outlier rate is minimal within +-0.2 deg of zero perturbation",
+    "pass": true
+  },
+  "splits": {
+    "seed": 42,
+    "val_fraction_requested": 0.5,
+    "n_train": 3667,
+    "n_val": 3814,
+    "drives_train": 55,
+    "drives_val": 86,
+    "drives_in_both": 0,
+    "deterministic": true,
+    "files": [
+      "configs/splits/kitti_drive_seed42_train.txt",
+      "configs/splits/kitti_drive_seed42_val.txt"
+    ],
+    "pass": true
+  },
+  "gates": {
+    "discovery": true,
+    "calibration": true,
+    "label_2d3d": true,
+    "lidar_in_box": true,
+    "stereo_lidar": true,
+    "splits": true
+  },
+  "all_passed": true,
+  "metadata": {
+    "timestamp_utc": "2026-11-26T22:28:24+00:00",
+    "git": {
+      "commit": "87b6b15349c332401fea6275008d5d8a8d676eb9",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3290.8,
+      "bf16_supported": true
+    }
+  }
+}

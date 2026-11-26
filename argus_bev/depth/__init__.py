@@ -1,0 +1,1 @@
+"""Depth estimation (classical stereo)."""

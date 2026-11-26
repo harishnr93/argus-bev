@@ -90,3 +90,19 @@ class BEVGrid:
         """``(x_min, x_max, y_min, y_max)``: ``imshow(feat[iy, ix], origin="lower", extent=...)``
         draws x horizontally and y vertically in metres."""
         return (self.x_range[0], self.x_range[1], self.y_range[0], self.y_range[1])
+
+
+def rasterize_points(points: Tensor, grid: BEVGrid) -> tuple[Tensor, Tensor]:
+    """BEV occupancy of LiDAR points: per-cell point count and maximum z, each ``(H, W)``.
+
+    Cells without points have count 0 and max_z = ``grid.z_range[0]``. Points outside the grid's
+    x/y/z ranges are ignored. Works for empty inputs.
+    """
+    ix, iy, valid = grid.points_to_indices(points)
+    H, W = grid.shape_hw
+    flat = (iy * W + ix)[valid]
+    count = torch.zeros(H * W, dtype=torch.int64, device=points.device)
+    count.index_add_(0, flat, torch.ones_like(flat))
+    max_z = torch.full((H * W,), grid.z_range[0], dtype=points.dtype, device=points.device)
+    max_z.scatter_reduce_(0, flat, points[valid, 2], reduce="amax", include_self=True)
+    return count.view(H, W), max_z.view(H, W)

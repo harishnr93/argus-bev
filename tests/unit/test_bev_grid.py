@@ -43,3 +43,15 @@ def test_cell_centers_roundtrip(grid: BEVGrid) -> None:
 def test_rejects_bad_grid() -> None:
     with pytest.raises(ValueError):
         BEVGrid((0.0, 10.0), (-5.0, 5.0), (-3.0, 1.0), 0.3)
+
+
+def test_rasterize_points(grid: BEVGrid) -> None:
+    from argus_bev.geometry.bev_grid import rasterize_points
+    pts = torch.tensor([[0.1, -39.6, -1.0], [0.2, -39.5, 0.5], [10.0, 0.0, -2.0], [80.0, 0.0, 0.0], [10.0, 0.0, 5.0]])
+    count, max_z = rasterize_points(pts, grid)
+    assert count.shape == (248, 216) and count.sum() == 3        # two points outside x/z ranges ignored
+    assert count[0, 0] == 2 and max_z[0, 0].item() == pytest.approx(0.5)
+    ix, iy, _ = grid.points_to_indices(pts[2:3])
+    assert count[iy, ix] == 1 and max_z[iy, ix].item() == pytest.approx(-2.0)
+    empty_count, empty_z = rasterize_points(torch.zeros(0, 3), grid)
+    assert empty_count.sum() == 0 and (empty_z == grid.z_range[0]).all()
