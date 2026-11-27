@@ -7,8 +7,9 @@ It fuses LiDAR, RGB, stereo-derived depth and thermal IR, and a reliability esti
 how much each modality contributes. It is designed to train and run on a **4 GB GPU**
 (GTX 1650 Ti) at batch size 1.
 
-> **Status: Phase 2 (validated KITTI pipeline with LiDAR–camera geometry) complete.** No model
-> has been trained. Every number in this README was measured on the hardware and data listed
+> **Status: Phase 4 (LiDAR-only PointPillars-inspired Car detector) complete.** One model has been
+> trained: a reduced-range LiDAR-only baseline, evaluated with our KITTI-style protocol (not the
+> official devkit). Every number in this README was measured on the hardware and data listed
 > below with the scripts in this repository. Phase 1 benchmark numbers come from a **synthetic
 > proxy workload**, not from the detector.
 
@@ -20,9 +21,9 @@ how much each modality contributes. It is designed to train and run on a **4 GB 
 |---|---|---|
 | 1 | Environment, skeleton, config system, geometry, GPU benchmark | ✅ **complete**: 78/78 tests pass on CUDA; 76 pass + 2 skipped with the GPU hidden |
 | 2 | KITTI dataset pipeline, calibration, LiDAR–camera geometry, stereo back-projection | ✅ **complete**: 122/122 tests pass; all 6 real-data validation gates pass |
-| 3 | Stereo depth (SGBM) and depth-BEV, checked against LiDAR | ⏳ |
-| 4 | Pillar encoder, center head, LiDAR-only baseline, KITTI AP\|R40 | ⏳ |
-| 5 | Frozen ResNet-18, feature cache, image→BEV with visibility masks | ⏳ |
+| 3 | Stereo rectification check, SGBM + LR-consistency depth, frozen ResNet-18, depth CNN, feature cache | ✅ **complete**: 154/154 tests pass on CUDA; 152 pass + 2 skipped with the GPU hidden; 200/200 frames pass rectification |
+| 4 | Pillarization, pillar encoder, BEV backbone, center head, rotated IoU/NMS, training, KITTI-style AP\|R40; LiDAR-only Car baseline | ✅ **complete**: 185/185 tests pass on CUDA; 182 pass + 3 skipped with the GPU hidden; **3D AP\|R40 (moderate, IoU 0.7) = 55.6 %** on the full drive-aware val split, reduced range |
+| 5 | Image→BEV and depth→BEV lifting with visibility masks | ⏳ |
 | 6 | Thermal dataset adapter, calibration validation, thermal encoder | ⏳ (dataset not chosen) |
 | 7 | Reliability net, windowed cross-modal attention, residual fusion | ⏳ |
 | 8 | Uncertainty head and calibration metrics | ⏳ |
@@ -130,6 +131,13 @@ source scripts/activate_env.sh
 python scripts/download_kitti.py --subset 200
 # Full benchmark (~53 GB of zips, ~110 GB with extraction); asks for confirmation
 python scripts/download_kitti.py --full
+# The 3 preceding stereo pairs of selected frames (consecutive sequences; used for the Phase 3 GIF)
+python scripts/download_kitti.py --prev-frames 3 8 21 41 58 68
+# LiDAR only, all 7,481 training frames (Phase 4; ~13.8 GB, ~23 min with 12 connections)
+python scripts/download_kitti.py --subset 7481 --components velodyne --workers 12
+# Fast-storage copy for training (camera-FOV points + calib + labels on the native WSL disk, ~2.1 GB)
+python scripts/prepare_lidar_cache.py --dst ~/argus_data/kitti/object
+ln -s ~/argus_data/kitti data/kitti_native
 ```
 
 | Archive | Size | Subset mode |
@@ -137,9 +145,10 @@ python scripts/download_kitti.py --full
 | `data_object_calib.zip` | 0.03 GB | all 7,481 training + 7,518 testing files |
 | `data_object_label_2.zip` | 0.01 GB | all 7,481 training labels |
 | `devkit_object.zip` | 64 KB | `mapping/train_mapping.txt`, `train_rand.txt` only |
-| `data_object_velodyne.zip` | 28.75 GB | 200 frames, 379 MB transferred |
+| `data_object_velodyne.zip` | 28.75 GB | 200 frames (379 MB); Phase 4: **all 7,481 training frames** (13.8 GB, `--components velodyne`) |
 | `data_object_image_2.zip` | 12.57 GB | 200 frames, 166 MB transferred |
 | `data_object_image_3.zip` | 12.00 GB | 200 frames, 159 MB transferred |
+| `data_object_prev_2.zip` / `prev_3.zip` | 37.6 / 35.9 GB | the 3 preceding stereo pairs of 6 val frames (`--prev-frames`), 41 MB transferred |
 
 Only archive members whose names match the expected KITTI paths are extracted (`argus_bev/utils/remote_zip.py`).
 
@@ -151,6 +160,7 @@ data/kitti/object/
     image_3/NNNNNN.png     right colour camera (cam3)
     calib/NNNNNN.txt       P0..P3, R0_rect, Tr_velo_to_cam, Tr_imu_to_velo
     label_2/NNNNNN.txt     type trunc occl alpha  bbox(4)  h w l  x y z  r_y   (camera frame)
+    prev_2/, prev_3/       NNNNNN_01..03.png: left/right images at t-1..t-3 (same calibration)
   testing/                 same without label_2
   devkit/mapping/          train_mapping.txt (raw drive per line), train_rand.txt (permutation)
 configs/splits/
@@ -486,6 +496,490 @@ pytest -q                                       # 122 tests, ~4 min
 
 ---
 
+## Phase 3: RGB and stereo-depth feature extraction
+
+### Completed features
+
+| Component | Location | What it does |
+|---|---|---|
+| Stereo depth | [argus_bev/depth/stereo.py](argus_bev/depth/stereo.py) | SGBM disparity; right-image disparity from the mirrored pair; left-right consistency check; Z = f_x b / d with f_x and b from the (resized) P2/P3; range clipping; validity mask with a **reason code** per pixel; heuristic confidence; border padding option; rectification validation |
+| Resizing with intrinsics | [geometry/projection.py](argus_bev/geometry/projection.py) `resize_projection`, [features/preprocess.py](argus_bev/features/preprocess.py) | Every resize updates P with P′ = S P; depth and masks are resampled with pixel-centre nearest neighbour, never blended across edges |
+| RGB encoder | [models/encoders/rgb.py](argus_bev/models/encoders/rgb.py) | torchvision ResNet-18, ImageNet weights (46.8 MB, hash-checked, in `checkpoints/pretrained/`), multi-scale output (layer2 stride 8, layer3 stride 16), **frozen by default**: no gradients, and BatchNorm stays in eval mode even if `.train()` is called |
+| Depth encoder | [models/encoders/depth.py](argus_bev/models/encoders/depth.py) | Trainable 4-block CNN, 16/32/32 channels, stride 8 (aligned with RGB layer2), 23,696 parameters. Inputs: min_depth / Z, validity, confidence |
+| Feature cache | [features/cache.py](argus_bev/features/cache.py), [features/pipeline.py](argus_bev/features/pipeline.py) | One `.npz` per frame (atomic writes); the manifest pins a hash of the config, encoder weights and library versions; stale or inconsistent caches are refused |
+| Scripts | `cache_features.py`, `evaluate_stereo.py`, `benchmark_features.py`, `visualize_features.py` | Caching; rectification and stereo-vs-LiDAR evaluation; timing and memory; figures and GIF |
+
+### Algorithms
+
+**Rectification validation.** The calibration must give identical K for cameras 2 and 3, and their
+offsets must differ only along x (Phase 2 checks). On the images, ORB features are matched between
+left and right with a ratio test (0.75). Three conditions must hold:
+- The median vertical offset |v_L − v_R| is below 0.5 px, i.e. epipolar lines are image rows.
+- The median disparity u_L − u_R is positive.
+- Fewer than 5% of matches have a disparity below −1 px.
+
+A first version required 95% of matches to have *positive* disparity. On real data it failed 23
+frames even though their median |dv| was 0.0 px: distant points have disparity ≈ 0, and keypoint
+quantisation scatters them on both sides of zero. With the cameras swapped, 80–96% of matches are
+below −1 px, so the corrected rule still catches a swap (covered by a test).
+
+**Stereo depth.** For each pixel u of the left image:
+
+$$
+d_{L}(u) = \mathrm{SGBM}(I_{L}, I_{R}), \qquad
+r(u) = \left| d_{L}(u) - d_{R}\big(u - d_{L}(u)\big) \right|, \qquad
+Z(u) = \frac{f_{x} b}{d_{L}(u)}, \qquad b = t_{2,x} - t_{3,x}
+$$
+
+- **SGBM settings:** semi-global matching, 3-way mode, 128 disparities, block size 5, uniqueness
+  ratio 10, speckle filter 100 px / 2. These are fixed in `configs/features/kitti.yaml` and were
+  never tuned against LiDAR.
+- **Right disparity d_R:** computed by running SGBM on the horizontally mirrored pair (right image
+  as the "left" input), so no opencv-contrib dependency is needed.
+- **Validity:** a pixel is valid only if all of the following hold:
+  1. SGBM found a match (d > 0).
+  2. The left-right residual r(u) ≤ 1 px.
+  3. 2 m ≤ Z ≤ 80 m. Out-of-range depths are invalidated, not clamped.
+- **Reason codes:** every invalid pixel keeps one: no match, LR-inconsistent or out of range.
+- **Confidence:** 1 − 0.5 · r/1 px on valid pixels, 0 elsewhere. It's a heuristic, not a
+  calibrated probability.
+
+**Border padding.** OpenCV's SGBM returns nothing for the first 128 columns of its input. In the
+mirrored right pass, that dead band lands on the right edge of the image. Without a fix, the
+LR check then rejects valid left pixels near the right border, because it finds no partner value.
+I found this as an orange LR-rejected band in the validity mask. `border_padding` prepends 128
+black columns before SGBM and crops them afterwards:
+
+| Setting | Behaviour | Val coverage | Median AbsRel | Mean AbsRel |
+|---|---|---|---|---|
+| `none` | no padding | 77.8 % | 1.32 % | 4.61 % |
+| **`right`** (default) | pad the right pass only: fixes the LR artifact | **81.1 %** | **1.38 %** | **4.95 %** |
+| `both` | also pad the left pass: recovers the left border band | 85.2 % | 1.44 % | 5.14 % |
+
+The left pass is padded only together with the LR check. Pixels whose true match lies outside the
+right image match into the black band, and only the LR check reliably rejects them (tested: for
+u < d the valid fraction is < 5%). Over 40 val frames, padding leaves the error on interior
+pixels unchanged (median 1.31% vs 1.32%). The higher overall error comes entirely from the
+recovered border pixels, which are harder to match: median 3.1–3.6% vs 1.3%.
+
+**Resizing and intrinsics.** Integer pixel coordinates are pixel *centres*, so resizing
+W → W′ (s_x = W′/W) maps u′ + ½ = s_x(u + ½). The projection matrix is updated as:
+
+$$
+S = \begin{bmatrix} s_{x} & 0 & \frac{s_{x}-1}{2} \cr 0 & s_{y} & \frac{s_{y}-1}{2} \cr 0 & 0 & 1 \end{bmatrix}, \qquad P' = S P
+$$
+
+This updates f_x, f_y, c_x, c_y and p₄ together, and leaves the camera offsets and the baseline
+unchanged. Disparities scale with s_x exactly as f_x does, so Z = f_x b / d holds at any
+resolution. Tested two ways:
+- A Gaussian blob resized with `cv2.resize` lands within 0.05 px of S·(u, v), for shrinking and
+  for enlarging.
+- Half-resolution matching reproduces the full-resolution depth to within 3%.
+
+**Depth encoder input** (B × 3 × H × W): [min_depth / Z, valid, confidence], all zero on invalid
+pixels. Inverse depth matches stereo's roughly uniform error in disparity (∝ 1/Z) and needs no
+maximum-depth normaliser.
+
+**What is cached, and why.** Per frame (192 × 624 network input):
+- frozen ResNet-18 features: layer2 (128 × 24 × 78, fp16) and layer3 (256 × 12 × 39, fp16);
+- stereo depth (fp16), confidence (fp16) and reason codes (uint8), where validity is
+  `invalid_reason == 0`;
+- the resized P2 and the original image size.
+
+The **depth CNN's outputs are not cached**. The network is trainable and starts from random
+weights, so cached outputs would be meaningless now and stale after the first training step. The
+expensive part of the depth path is SGBM, at about 100 ms per frame, and its output is cached.
+
+### Leakage controls and terminology
+
+- **Stereo depth is an estimate, not ground truth.** LiDAR projected into camera 2 is a separate
+  *sparse reference* (about 5% of pixels). It isn't ground truth either: it comes from a different
+  viewpoint and time, and carries the ~0.1° calibration residual from Phase 2.
+- **LiDAR is used only by `evaluate_stereo.py`, for measurement.** It never enters the cache or
+  any model input, and no stereo parameter was fitted to it.
+- **Metrics are reported per split** (train / val). Their agreement (val median AbsRel 1.38% vs
+  train 1.40%) is consistent with nothing having been tuned on either split.
+- **Split membership is stored per cached frame** in the manifest, so later training code can
+  enforce the split.
+
+### Measured results
+
+**Rectification** (`results/features/phase_03_stereo_eval.json`): **200/200 frames pass**.
+- Median |dv| is 0.0 px on every frame, with a mean signed dv of −0.006 px.
+- The median disparity is at least +2.5 px on every frame.
+- Matches below −1 px: at most 3.5% on any frame (limit 5%).
+
+**Stereo vs LiDAR reference.** All 200 frames, depth range 2–80 m, metrics on LiDAR points that
+have a valid stereo depth:
+
+| Variant | Split | Coverage | AbsRel median | AbsRel mean | RMSE | Within 5 % | Within 10 % | CPU time |
+|---|---|---|---|---|---|---|---|---|
+| **full res, LR check, right padding (default)** | val | **81.1 %** | **1.38 %** | **4.95 %** | **3.56 m** | **81.9 %** | **90.9 %** | 108 ms |
+| | train | 81.7 % | 1.40 % | 4.85 % | 3.73 m | 81.1 % | 90.7 % | |
+| full res, no LR check | val | 85.3 % | 1.45 % | 5.95 % | 3.99 m | 80.1 % | 89.3 % | 40 ms |
+| half res, LR check, right padding | val | 76.3 % | 1.91 % | 5.98 % | 3.83 m | 76.8 % | 88.5 % | 24 ms |
+
+Effect of each choice:
+- **LR check:** lowers the mean error (5.95% → 4.95%) and the RMSE (3.99 → 3.56 m), for 4 points
+  of coverage.
+- **Half resolution:** 4.5× faster, at the cost of accuracy.
+
+**Error grows with distance** (default, val):
+
+| Distance | Coverage | Median AbsRel |
+|---|---|---|
+| 2–10 m | 78.9 % | 0.78 % |
+| 10–20 m | 82.6 % | 1.50 % |
+| 20–40 m | 82.5 % | 3.93 % |
+| 40–80 m | 81.8 % | 8.18 % |
+
+This is expected. A fixed disparity error δd gives a relative depth error δZ/Z = Z δd / (f_x b),
+so the relative error grows linearly with Z.
+
+**Mean pixel fractions (default, val):** 69.4% valid, 20.6% no SGBM match (including the left
+128-column band), 5.4% LR-inconsistent, 4.6% outside 2–80 m (mostly sky).
+
+**Timings and memory** (`results/benchmarks/phase_03_feature_benchmark.json`, GTX 1650 Ti; CPU
+timings exclude the first frame):
+
+| Stage | Time | Peak GPU memory |
+|---|---|---|
+| Stereo, full res, LR check (SGBM 42 + LR pass 78 + conversion 3 ms) | 124 ms | — |
+| Stereo, full res, no LR check | 42 ms | — |
+| Stereo, half res, LR check / no LR check | 24 / 10 ms | — |
+| ResNet-18, 192 × 624, FP32 (incl. copy to CPU) | **5.7 ms** | **27.7 MB** allocated / 48 MB reserved |
+| ResNet-18, 384 × 1248, FP32 | 13.8 ms | 77.5 MB / 104 MB |
+| ResNet-18, AMP FP16 (192 × 624 / 384 × 1248) | 16.2 / 57.7 ms | 21.3 / 53.2 MB |
+| Depth CNN forward + backward (192 × 624 / 384 × 1248) | 4.3 / 7.2 ms | — |
+
+- **AMP is again 3–4× slower than FP32** on this GPU, consistent with Phase 1, so the encoder runs
+  in FP32.
+- **Inside the caching loop** the RGB step measures a 24 ms median (p95 99 ms). That figure also
+  includes the host-to-device copy and competes with the multithreaded SGBM for CPU time. The
+  first frame takes 3.9 s (cuDNN start-up).
+- **Whole caching run:** 200 frames in 61.6 s (≈ 0.31 s per frame: reading 113 ms, stereo 100 ms,
+  RGB 24 ms, writing 34 ms; medians). Peak GPU memory was 27.7 MB allocated / 48 MB reserved.
+- **Disk:** 1.26 MB per frame. By array: layer2 468 KB, layer3 234 KB, depth 234 KB, confidence
+  234 KB, reason codes 117 KB. That's 252 MB for the 200 frames, **projected 9.2 GB for all 7,481
+  training frames**.
+
+### Visualizations (`results/visualizations/phase_03/`)
+
+| File | Shows |
+|---|---|
+| `stereo_pair_000008.png` | Left and right images, image rows as epipolar lines, and the 40 best ORB matches (median \|dv\| = 0.00 px) |
+| `stereo_maps_000008.png` | Disparity; depth (black = invalid); validity mask coloured by reason, with percentages; confidence |
+| `stereo_pointcloud_000008.png` | Stereo depth back-projected to 3D in the LiDAR frame, coloured by depth; top view with LiDAR overlaid as a reference |
+| `rgb_activations_000008.png` | Frozen ResNet-18 layer2 and layer3: L2-norm heat map over the image, and the three highest-variance channels |
+| `depth_sequence.gif` | 24 frames: 6 sequences × 4 **consecutive** stereo pairs (t−3 … t, from `prev_2`/`prev_3`); image, depth and invalid-reason mask |
+| `stereo_error_vs_distance.png` | Median AbsRel and coverage vs distance for every variant, train and val |
+| `rectification_vertical_residual.png` | Median \|v_L − v_R\| for all 200 frames |
+| `feature_benchmark.png` | Stereo stage timings, RGB encoder latency and peak memory |
+
+### Commands
+
+```bash
+source scripts/activate_env.sh
+python scripts/download_kitti.py --prev-frames 3 8 21 41 58 68   # consecutive pairs for the GIF (~41 MB)
+python scripts/cache_features.py --split all       # ~62 s for 200 frames; downloads ResNet-18 weights once (46.8 MB)
+python scripts/evaluate_stereo.py                  # ~5 min; rectification + stereo vs LiDAR, per split; exits 1 if a frame fails rectification
+python scripts/benchmark_features.py               # ~1 min; timings, peak GPU memory, disk usage
+python scripts/visualize_features.py --frame 000008
+pytest -q                                          # 154 tests, ~3.5 min
+# Options:
+python scripts/cache_features.py --set features.image_hw=[384,1248] features.cache_dir=data/cache/features/kitti_384x1248   # full resolution
+python scripts/cache_features.py --set stereo.scale=0.5        # half-resolution matching (4.5x faster, less accurate)
+python scripts/cache_features.py --device cpu --no-pretrained --limit 2   # CPU / offline smoke run
+```
+
+### Output files
+
+| File | Content |
+|---|---|
+| `data/cache/features/kitti_rgb_stereo_192x624/` | `manifest.json` (spec, hash, layout, per-frame split) and one `NNNNNN.npz` per frame (git-ignored) |
+| `results/features/phase_03_cache_run.json` | Caching run: per-stage timings, peak GPU memory, disk usage |
+| `results/features/phase_03_stereo_eval.json` | Rectification per frame; stereo metrics per variant, split and distance bin |
+| `results/benchmarks/phase_03_feature_benchmark.json` | Stereo, RGB and depth-CNN timings, peak memory, cache disk usage per array |
+| `checkpoints/pretrained/resnet18-f37072fd.pth` | ImageNet weights (git-ignored) |
+
+### Tests
+
+| File | Covers |
+|---|---|
+| `tests/unit/test_stereo.py` | Z = f_x b / d numerics; invalid, zero, negative and NaN disparities; SGBM recovers a known disparity (± 0.25 px); right disparity; LR residual; end-to-end depth; **half resolution with a scaled f_x gives the same depth**; range clipping; LR rejection; border-padding artifact and out-of-view rejection; rectification check catches a 3-row shift and swapped cameras |
+| `tests/unit/test_resize_intrinsics.py` | **S matches `cv2.resize` pixel positions** (3 size pairs); P′ = S P equals projecting then resizing; offsets, baseline and f_x/f_y after a resize; nearest-neighbour depth never blends across edges; network-size checks |
+| `tests/unit/test_encoders.py` | ResNet-18 output shapes and strides; frozen encoder (no grads, BatchNorm statistics unchanged after `.train()`); uint8 and float inputs agree; pretrained weights load (skipped if not downloaded); depth-input encoding; depth-CNN shape, gradients and size limit |
+| `tests/unit/test_feature_cache.py` | Round trip, dtypes, atomic writes; stale spec refused and overwrite rebuilds; layout mismatch detected on save and on load; **cache equals recomputation** (CPU pipeline) |
+| `tests/integration/test_feature_scripts_cpu.py` | `cache_features.py` on CPU with random weights on a synthetic KITTI tree; manifest records the split |
+
+### Known limitations
+
+- **Subset data:** results use the 200-frame subset. The six `prev` sequences are 4 frames long,
+  which is all KITTI's object benchmark provides.
+- **Stereo coverage:** SGBM fails on textureless, reflective and occluded regions (20% no match),
+  and the left 128-column band is unsearched by default (`border_padding: both` recovers 58% of it
+  at about 2.5× the error).
+- **Confidence is a heuristic** derived from the LR residual, not a calibrated probability.
+- **Depth-map resizing:** the stereo depth is computed at full resolution and resampled to
+  192 × 624 with nearest neighbour, so thin structures can disappear at the lower resolution.
+- **ResNet-18 is ImageNet-trained and frozen,** so no KITTI-specific image features are learned.
+  Unfreezing is a config switch, but costs memory.
+- **Disk:** the full-dataset cache is projected at 9.2 GB. It needs the `--full` KITTI download
+  first.
+
+---
+
+## Phase 4: LiDAR-only 3D Car detector (PointPillars-inspired)
+
+> This model is **inspired by** PointPillars (Lang et al., CVPR 2019): the same pillar encoding and
+> scatter, a smaller backbone, and an anchor-free **center-based head** (CenterPoint-style) in place
+> of the paper's SSD anchors. It is not a reproduction. The evaluation also differs (our KITTI-style
+> AP, our drive-aware val split, reduced range), so **none of these numbers are comparable with the
+> PointPillars paper or the KITTI leaderboard.**
+
+### Architecture (`configs/detection/pillars_car.yaml`)
+
+```
+LiDAR points (N x 4)  camera-FOV points inside x in [0, 46.08), y in [-23.04, 23.04), z in [-3, 1) m
+ -> pillarize            0.16 m pillars -> 288 x 288 grid; <= 100 points per pillar; <= 12,000 pillars   (CPU, data loader)
+ -> PillarFeatureNet     9 features per point -> Linear(9, 32) -> BatchNorm over real points -> ReLU -> max over points
+ -> scatter              (P, 32) -> pseudo-image (1, 32, 288, 288)
+ -> BEVBackbone          3 blocks, stride 2/2/2, 64/128/128 ch, 3/5/5 convs; upsampled to stride 2 and concatenated (192 ch, 144 x 144)
+ -> CenterHead           shared 3x3 conv (64) -> heatmap (1 class: Car) and regression (8) on 144 x 144 cells of 0.32 m
+ -> decode + NMS         3x3 peaks, top 100, score > 0.1, class-aware rotated NMS (BEV IoU 0.1), <= 50 boxes
+```
+
+2,182,313 parameters. There are no custom CUDA ops: rotated IoU and NMS are vectorised PyTorch
+and run on the GPU.
+
+### Algorithms
+
+**Pillarization** (`models/lidar/pillar_encoder.py::pillarize`). Points outside the range are
+dropped, and each remaining point goes to pillar (⌊(x − x₀)/s⌋, ⌊(y − y₀)/s⌋).
+- **Points-per-pillar cap:** in training a seeded random subset is kept; in evaluation, the first
+  points in scan order. Measured on 30 frames: a cap of 32 drops 4.5% of points (25% on the worst
+  frame), and 100 drops 0.9% (7% at most), so the cap is 100.
+- **Pillar cap:** if there are more than 12,000 pillars, those with the most points are kept. Never
+  reached: the maximum seen was 7,593 pillars in range and FOV.
+- **Reporting:** every frame reports how much each cap dropped.
+
+**Pillar features.** Each point (x, y, z, r) is extended with its offset to the pillar's point mean
+(x_c, y_c, z_c) and to the pillar centre (x_p, y_p), giving 9 features. A linear layer, BatchNorm
+computed only over real points (padded slots would otherwise skew its statistics) and ReLU follow,
+then max-pooling over the pillar's points. The scatter is a single indexed write into the
+B × C × n_y × n_x canvas.
+
+**Targets** (on the 0.32 m head grid). For each Car with centre (x, y):
+- the cell is (i_x, i_y) = (⌊f_x⌋, ⌊f_y⌋), with f = (x − x₀)/r;
+- a Gaussian of radius ρ = max(2, ρ_CenterNet(l/r, w/r; overlap 0.1)) is max-blended into the
+  heatmap;
+- the regression targets are (f_x − i_x, f_y − i_y, z, ln l, ln w, ln h, sin yaw, cos yaw).
+
+**Losses** (`losses/detection.py`, always computed in FP32):
+
+$$
+L = L_{hm} + 2 L_{reg}, \qquad
+L_{hm} = -\frac{1}{N_{pos}} \sum \begin{cases} (1-p)^{2} \log p & y = 1 \cr (1-y)^{4} p^{2} \log(1-p) & y < 1 \end{cases}, \qquad
+L_{reg} = \frac{1}{N_{obj}} \sum_{k \in \mathrm{objects}} \left\lVert \hat{r}_{k} - r_{k} \right\rVert_{1}
+$$
+
+Here p is the sigmoid of the heatmap logit, clamped to [1e-4, 1 − 1e-4]. The regression loss is
+**masked**: only cells holding an object centre contribute.
+
+**Decoding.**
+
+$$
+x = (i_{x} + \hat{d}_{x}) r + x_{0}, \qquad y = (i_{y} + \hat{d}_{y}) r + y_{0}, \qquad
+(l, w, h) = \exp(\cdot), \qquad \mathrm{yaw} = \mathrm{atan2}(\hat{s}, \hat{c})
+$$
+
+**Rotated IoU** (`geometry/rotated_iou.py`). For each box pair, the candidate vertices are:
+- corners of A inside B, and corners of B inside A;
+- all 16 edge–edge intersections.
+
+The valid ones are sorted by angle around their centroid, and the area comes from the shoelace
+formula. 3D IoU multiplies the BEV intersection by the vertical overlap. It's checked against an
+independent Sutherland–Hodgman reference on 3,600 random pairs (max error < 1e-9), and GPU results
+match CPU.
+
+**NMS.** Greedy and class-aware: per class, sort by score and suppress boxes with BEV IoU above the
+threshold.
+
+### Training (`argus_bev/training/train_detector.py`)
+
+**Optimisation:** batch size 1, gradient accumulation 4 (effective batch 4), AdamW (lr 2e-3,
+weight decay 0.01) with OneCycle (30% warm-up, cosine decay), gradient clipping at 10, 20 epochs,
+FP32. Mixed precision is a config switch but stays off: Phases 1 and 3 measured FP16 as 3–4× slower
+on this GPU, so the "numerically stable" condition is moot.
+
+**Augmentation:** a random flip of y, a global rotation of ±45° and global scaling of 0.95–1.05,
+applied to points and boxes together. It's reproducible per (seed, epoch, frame). There is no
+ground-truth sampling (pasting extra cars into scenes).
+
+**Camera-FOV points only.** KITTI labels exist only inside the camera image, so points outside it
+would teach the detector that real, unlabelled cars are background. All frames use the smallest
+KITTI image (370 × 1224), which drops at most 18 border columns on larger images.
+
+**Each epoch:**
+- **Validation** on a fixed subset of 1,000 val frames (loss plus AP), used for choosing the best
+  checkpoint.
+- **Checkpoints:** `latest.pt` every epoch, and `best.pt` when the 3D moderate AP improves. Each
+  holds model, optimiser, scheduler, scaler and RNG states, epoch, step, history and config.
+  `--resume` continues exactly; a test checks that the result is bit-identical on CPU.
+- **Out-of-memory handling:** a step that runs out of memory is skipped and counted, and the run
+  continues. None were skipped.
+
+**Two data-pipeline bottlenecks** were found and fixed, both measured:
+1. **Worker threads.** Data-loader workers inherited PyTorch's multi-threaded default and
+   oversubscribed the CPU: 6.3 frames/s with 2 workers, against 32.5 when each worker runs
+   single-threaded (now the default in `worker_init_fn`).
+2. **Slow storage.** The repo sits on a Windows drive reached through WSL's 9p bridge, where cold
+   reads managed 8 files/s (15 MB/s). That capped training at about 5 frames/s.
+   `prepare_lidar_cache.py` stores the camera-FOV points (15.5% of each scan, 2.1 GB in total),
+   calibration and labels on the native ext4 disk. This is exact: the FOV filter is deterministic
+   and runs before augmentation, and a test checks that cached and uncached samples are identical.
+
+### Evaluation protocol (`argus_bev/evaluation/kitti_eval.py`, our implementation)
+
+- **Measure:** AP|R40 for Car, at IoU 0.7 and 0.5, in BEV (rotated IoU) and 3D.
+- **Difficulty:** easy, moderate and hard by 2D box height (≥ 40 / 25 / 25 px), occlusion
+  (≤ 0 / 1 / 2) and truncation (≤ 0.15 / 0.30 / 0.50). Cars outside a difficulty, and Vans, are
+  *ignored*: matching one is neither a TP nor an FP.
+- **Detection filters:** a detection's 2D height comes from projecting its 3D box with P2;
+  detections below the minimum height are dropped. An unmatched detection lying more than 50%
+  inside a DontCare region is ignored.
+- **Matching:** greedy by score, each detection to the highest-IoU unmatched ground truth. This is
+  VOC-style and can differ slightly from the devkit's per-threshold matching.
+- **Range:** ground truth and detections are restricted to the detection range by box centre, so
+  cars beyond 46 m count as neither TP nor FN.
+
+### Results: full drive-aware val split (3,814 frames from 86 drives, none seen in training)
+
+Final epoch (19), `results/detection/pillars_car_r46/eval_latest.json`:
+
+| AP\|R40 (Car) | Easy | Moderate | Hard |
+|---|---|---|---|
+| **3D, IoU 0.7** | **67.67** | **55.62** | **50.80** |
+| BEV, IoU 0.7 | 91.12 | 84.13 | 78.61 |
+| 3D, IoU 0.5 | 94.36 | 90.83 | 85.65 |
+| BEV, IoU 0.5 | 94.67 | 93.78 | 90.50 |
+| Ground-truth cars counted | 2,363 | 6,082 | 8,081 |
+
+- **Best checkpoint vs final epoch:** the best checkpoint (epoch 18, chosen on the 1,000-frame
+  subset) scores 55.57 / 83.95 (3D / BEV moderate), within 0.2 points of the final epoch.
+  Reporting the final epoch avoids any selection bias.
+- **Training curve:** the AP rose steadily as the learning rate annealed, then levelled off over the
+  last three epochs (52.7 / 53.1 / 53.0 on the subset) as the rate reached zero. Whether a longer
+  schedule would help is untested.
+
+**What limits 3D AP** (`error_analysis_latest.json`). On 600 val frames *not* used for model
+selection, 1,276 detections were matched to ground truth (BEV IoU > 0.5):
+
+| Quantity | Mean | Std |
+|---|---|---|
+| Centre error in BEV | 0.17 m | — |
+| z error | −0.007 m | 0.10 m |
+| Height error | −0.02 m | 0.13 m |
+| Length error | −0.02 m | 0.35 m |
+| Width error | −0.03 m | 0.09 m |
+
+- **The vertical errors are unbiased**, so there's no convention error; they're imprecise.
+- **IoU outcomes:** 92% of matched detections reach BEV IoU ≥ 0.7, but only 70.8% reach 3D IoU ≥
+  0.7. With the ground-truth z and height substituted, 92% would.
+- **So the whole gap between BEV and 3D AP comes from vertical (z / height) regression error.**
+  Reducing it is the most direct way to raise 3D AP: higher z/h loss weights, longer training,
+  ground-truth sampling.
+
+### GPU and runtime measurements (GTX 1650 Ti, FP32, batch size 1)
+
+| Quantity | Value |
+|---|---|
+| Training throughput | **17.6 frames/s** (69.6 min for 20 × 3,667 frames; whole run 90.1 min including about 1 min of validation per epoch) |
+| Training peak GPU memory | **274 MB allocated / 716 MB reserved**; 0 out-of-memory skips |
+| Inference, per frame (median of 49 val frames) | **33.1 ms**: CPU preprocessing 13.5 + GPU forward 13.4 + decode/NMS 6.5 |
+| Inference peak GPU memory | 185 MB allocated |
+| Full val evaluation (3,814 frames incl. AP) | 191 s |
+
+**Range profile** (`results/benchmarks/phase_04_detector_profile.json`, worst of 20 frames,
+synchronised, after warm-up):
+
+| Range | Pillar grid | Training step | Training peak (reserved) | Inference | Inference peak |
+|---|---|---|---|---|---|
+| **Reduced 46 m (trained)** | 288 × 288 | 49.3 ms | 362 MB | 27.9 ms | 260 MB |
+| Full KITTI 69 m | 496 × 432 | 96.7 ms | 782 MB | 34.2 ms | 272 MB |
+
+**Larger range.** With memory profiled and the reduced model's detection quality measured,
+`configs/detection/pillars_car_full.yaml` adds the standard KITTI range. It fits easily in 4 GB, and
+a training step takes about 2× longer. **It hasn't been trained, and no metrics are claimed for it.**
+
+### Visualizations (`results/visualizations/phase_04/`)
+
+| File | Shows |
+|---|---|
+| `pillar_occupancy_000008.png` | Points per pillar (log scale) on the 288 × 288 grid, pillars at the cap, drop statistics, ground-truth boxes |
+| `bev_features_000008.png` | Pseudo-image after the scatter (L2 norm), backbone output (L2 norm) and its two highest-variance channels |
+| `heatmap_000008.png` | Target vs predicted Car centre heatmap on the 144 × 144 head grid |
+| `detections_000008.png` | Ground truth (green) vs predictions (red, with scores) projected into the image and in BEV |
+| `training_curves.png` | Per-step training losses, train/val loss per epoch, validation AP per epoch |
+| `pr_curves_latest.png`, `pr_curves_best.png` | Interpolated precision vs recall: BEV and 3D, 3 difficulties, IoU 0.7 / 0.5 |
+| `detections.gif` | 30 val frames: image with projected ground truth and predictions, alongside BEV |
+
+### Commands
+
+```bash
+source scripts/activate_env.sh
+python scripts/download_kitti.py --subset 7481 --components velodyne --workers 12   # ~23 min, 13.8 GB
+python scripts/prepare_lidar_cache.py --dst ~/argus_data/kitti/object && ln -s ~/argus_data/kitti data/kitti_native   # ~25 min
+python scripts/profile_detector.py                                                    # range profile
+python -m argus_bev.training.train_detector --root data/kitti_native/object           # ~1.5 h, 20 epochs
+python -m argus_bev.training.train_detector --root data/kitti_native/object --resume checkpoints/pillars_car_r46/latest.pt
+python scripts/evaluate_detector.py --checkpoint checkpoints/pillars_car_r46/latest.pt --root data/kitti_native/object   # ~3.5 min
+python scripts/visualize_detector.py --checkpoint checkpoints/pillars_car_r46/latest.pt
+python -m argus_bev.training.train_detector --config configs/detection/pillars_car_full.yaml --root data/kitti_native/object   # larger range (untrained)
+pytest -q                                                                             # 185 tests, ~3.5 min
+```
+
+### Output files
+
+| File | Content |
+|---|---|
+| `checkpoints/pillars_car_r46/{latest,best}.pt` | Resumable checkpoints, 26 MB each (git-ignored) |
+| `results/detection/pillars_car_r46/eval_{latest,best}.json` | Every AP (3D/BEV × difficulty × IoU) with per-recall-level precision, latency stages, peak memory |
+| `results/detection/pillars_car_r46/history.json`, `train_log.jsonl`, `train_stdout.log`, `config.yaml` | Per-epoch metrics (train/val loss, AP, throughput, peak memory), per-step losses, the exact config |
+| `results/detection/pillars_car_r46/error_analysis_latest.json` | z / h / l / w / centre error statistics and the IoU decomposition |
+| `results/detection/pillars_car_r46/predictions_*.npz` | All val predictions (git-ignored) |
+| `results/benchmarks/phase_04_detector_profile.json` | Reduced- vs full-range training/inference profile |
+
+### Tests
+
+| File | Covers |
+|---|---|
+| `tests/unit/test_rotated_iou.py` | Analytic cases (identical, disjoint, shifted, 45° octagon, touching); **matches a Sutherland–Hodgman reference** on random pairs; symmetry; rigid invariance; 3D IoU; empty inputs; GPU equals CPU |
+| `tests/unit/test_pillars.py` | Pillar indexing and padding; point and pillar caps; seeded random subset; empty clouds; feature net ignores padding; **BEV scatter placement**; backbone output stride |
+| `tests/unit/test_center_head.py` | **Target generation** (cell, sub-cell offset, log dims, sin/cos); Gaussian clipping; **decoding inverts the targets exactly**; **angle wrapping**; focal and masked regression losses (**finite** for extreme logits, no positives); **NMS** (suppression, score order, class awareness, rotated overlap thresholds) |
+| `tests/unit/test_kitti_eval.py` | Perfect / empty / FP-first AP; ignored Van and difficulty filters; small-detection and DontCare handling; IoU threshold; R40 interpolation |
+| `tests/unit/test_lidar_dataset.py` | FOV filtering; **FOV cache gives identical samples** and a stale cache is ignored; augmentation keeps points and boxes consistent; per-epoch reproducible augmentation; batching |
+| `tests/integration/test_train_resume.py` | Two-epoch CPU training on a synthetic KITTI tree: finite losses, checkpoints and history written; **resuming from `latest.pt` is bit-identical to uninterrupted training** |
+
+### Known limitations
+
+- **Reduced range (≤ 46 m forward, ±23 m)** and the **Car class only.** Cars beyond range are
+  excluded from both ground truth and predictions.
+- **No ground-truth sampling, 20 epochs, small backbone.** PointPillars-style models are usually
+  trained for 80–160 epochs with ground-truth sampling. This run's AP levelled off as its one-cycle
+  schedule ended, and longer schedules are untested.
+- **3D AP is limited by z/height precision** (see above). BEV AP is 28 points higher.
+- **The evaluator is not the official devkit** (greedy matching, range restriction, our split), so
+  the numbers aren't comparable with published results.
+- **The FOV filter uses the smallest KITTI image size,** dropping up to 18 border columns on larger
+  images. Predictions near the image edge in those frames therefore see slightly fewer points.
+- **Model selection is on a val subset,** so the best checkpoint is mildly optimistic. The final
+  epoch is reported, and differs by ≤ 0.2 points.
+- **Storage:** training needs the native-disk FOV cache. Reading directly from the Windows drive
+  caps throughput at about 5 frames/s.
+
+---
+
 ## Coordinate conventions (summary)
 
 | Frame | Axes |
@@ -539,23 +1033,35 @@ specification: [docs/coordinate_frames.md](docs/coordinate_frames.md).
 argus_bev/
   benchmark/        synthetic BEV workload (sizing proxy)
   calibration/      KITTI calibration parsing + validation
-  datasets/         KITTI object dataset (lazy frames, labels, splits)
-  depth/            SGBM stereo disparity
-  geometry/         frames, transforms, projection, boxes, BEV grid + rasterisation
+  datasets/         KITTI object dataset (lazy frames, labels, splits, consecutive stereo sequences)
+  depth/            SGBM stereo depth, LR check, masks, rectification validation
+  features/         image/depth preprocessing (intrinsics-consistent resizing), extraction pipeline, cache
+  geometry/         frames, transforms, projection, boxes, rotated BEV/3D IoU, BEV grid + rasterisation
+  evaluation/       decoding, class-aware rotated NMS, KITTI-style AP|R40
+  losses/           focal heatmap loss, masked box regression
+  models/encoders/  frozen ResNet-18 RGB encoder, trainable depth CNN
+  models/lidar/     pillarization, pillar feature net, scatter, BEV backbone, detector
+  models/heads/     center head and target assignment
   ops/              window partitioning + windowed cross-attention
+  training/         detector training loop (accumulation, OOM handling, checkpoints, resume)
   utils/            config, seed, device/VRAM cap, logging, profiling, metadata, remote zip
   visualization/    KITTI plots and GIF panels
 configs/
   base.yaml         conservative 4 GB defaults (every config inherits from it)
   benchmark/gpu.yaml
   experiments/smoke.yaml
+  features/kitti.yaml  feature extraction + stereo settings
+  detection/        pillars_car.yaml (reduced range, trained), pillars_car_full.yaml (KITTI range, profiled)
   splits/           deterministic KITTI train/val frame lists
 scripts/            activate_env.sh, check_environment.py, benchmark_gpu.py, visualize_conventions.py,
-                    download_kitti.py, validate_kitti.py, visualize_kitti.py
+                    download_kitti.py, validate_kitti.py, visualize_kitti.py,
+                    cache_features.py, evaluate_stereo.py, benchmark_features.py, visualize_features.py,
+                    prepare_lidar_cache.py, profile_detector.py, evaluate_detector.py, visualize_detector.py
 tests/              unit/ + integration/ + fixtures/ (two verbatim KITTI text files)
 docs/               coordinate_frames.md
-results/            environment/, benchmarks/, kitti/, visualizations/phase_XX/
-data/, checkpoints/ git-ignored (datasets and weights are never committed)
+results/            environment/, benchmarks/, kitti/, features/, detection/, visualizations/phase_XX/
+data/, checkpoints/ git-ignored (datasets, feature caches, checkpoints and weights are never committed)
+                    data/kitti_native -> ~/argus_data/kitti (native-disk LiDAR training cache)
 ```
 
 ## License

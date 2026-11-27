@@ -1,0 +1,117 @@
+experiment:
+  name: pillars_car_r46
+  seed: 42
+  deterministic: false
+  output_dir: results
+runtime:
+  device: auto
+  amp: false
+  amp_dtype: float16
+  batch_size: 1
+  num_workers: 3
+  pin_memory: false
+  vram_budget_mb: 3200
+  cudnn_benchmark: false
+training:
+  grad_accumulation_steps: 4
+  grad_clip_norm: 10.0
+  activation_checkpointing: false
+bev:
+  x_range:
+  - 0.0
+  - 69.12
+  y_range:
+  - -39.68
+  - 39.68
+  z_range:
+  - -3.0
+  - 1.0
+  resolution: 0.32
+  channels: 64
+fusion:
+  window_size: 8
+  num_heads: 4
+paths:
+  data_root: data
+  checkpoint_dir: checkpoints
+  split_dir: configs/splits
+  split_name: kitti_drive_seed42
+  output_dir: checkpoints/pillars_car_r46
+detection:
+  classes:
+  - Car
+  point_range:
+  - 0.0
+  - -23.04
+  - -3.0
+  - 46.08
+  - 23.04
+  - 1.0
+  pillar_size: 0.16
+  max_points_per_pillar: 100
+  max_pillars: 12000
+  fov_only: true
+  max_objects: 64
+  gaussian_overlap: 0.1
+  min_radius: 2
+model:
+  pillar_channels: 32
+  backbone:
+    layers:
+    - 3
+    - 5
+    - 5
+    strides:
+    - 2
+    - 2
+    - 2
+    channels:
+    - 64
+    - 128
+    - 128
+    up_channels:
+    - 64
+    - 64
+    - 64
+  head_channels: 64
+loss:
+  heatmap_weight: 1.0
+  reg_weight: 2.0
+  code_weights:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+decode:
+  score_threshold: 0.1
+  top_k: 100
+  nms_iou: 0.1
+  max_detections: 50
+train:
+  epochs: 20
+  lr: 0.002
+  weight_decay: 0.01
+  grad_accumulation_steps: 4
+  grad_clip_norm: 10.0
+  warmup_fraction: 0.3
+  log_every: 50
+  val_every: 1
+  val_limit: 1000
+  augment:
+    flip_y: true
+    rotation:
+    - -0.7854
+    - 0.7854
+    scaling:
+    - 0.95
+    - 1.05
+evaluation:
+  iou_thresholds:
+  - 0.7
+  - 0.5
+  recall_points: 40
+  best_metric: 3d_moderate_iou0.7

@@ -1,0 +1,16 @@
+# Larger-range variant of pillars_car.yaml: the standard KITTI range x in [0, 69.12) m, y in [-39.68, 39.68) m.
+# Added after profiling (results/benchmarks/phase_04_detector_profile.json, GTX 1650 Ti, worst of 20 frames):
+#   reduced 46 m: 288x288 pillars, train step 49 ms / 362 MB reserved, inference 28 ms
+#   full    69 m: 432x496 pillars, train step 97 ms / 782 MB reserved, inference 34 ms
+# and after the reduced-range baseline was trained and evaluated (README, Phase 4).
+# Status: memory-feasible on 4 GB; NOT yet trained (no metrics claimed for this configuration).
+_base_: pillars_car.yaml
+
+experiment:
+  name: pillars_car_r69
+
+detection:
+  point_range: [0.0, -39.68, -3.0, 69.12, 39.68, 1.0]
+
+paths:
+  output_dir: checkpoints/pillars_car_r69

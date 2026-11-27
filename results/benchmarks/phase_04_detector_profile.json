@@ -1,0 +1,157 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3290.8,
+    "bf16_supported": true
+  },
+  "frames_considered": [
+    "000000",
+    "000001",
+    "000002",
+    "000003",
+    "000004",
+    "000005",
+    "000006",
+    "000007",
+    "000008",
+    "000009",
+    "000010",
+    "000011",
+    "000012",
+    "000013",
+    "000014",
+    "000015",
+    "000016",
+    "000017",
+    "000018",
+    "000019"
+  ],
+  "ranges": {
+    "reduced_46m": {
+      "point_range": [
+        0.0,
+        -23.04,
+        -3.0,
+        46.08,
+        23.04,
+        1.0
+      ],
+      "pillar_grid_hw": [
+        288,
+        288
+      ],
+      "head_grid_hw": [
+        144,
+        144
+      ],
+      "parameters": 2182313,
+      "worst_frame": "000014",
+      "worst_frame_pillars": 7682,
+      "pillar_stats": {
+        "points_in_range": 18087,
+        "points_kept": 18082,
+        "points_dropped_by_pillar_cap": 5,
+        "pillars_total": 7682,
+        "pillars_kept": 7682,
+        "pillars_dropped": 0
+      },
+      "train_step": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 49.269989776611325,
+        "latency_ms_min": 45.30294418334961,
+        "peak_allocated_mb": 311.76953125,
+        "peak_reserved_mb": 362.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 27.887017440795898,
+        "latency_ms_min": 24.453407287597656,
+        "peak_allocated_mb": 235.9560546875,
+        "peak_reserved_mb": 260.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    "full_69m": {
+      "point_range": [
+        0.0,
+        -39.68,
+        -3.0,
+        69.12,
+        39.68,
+        1.0
+      ],
+      "pillar_grid_hw": [
+        496,
+        432
+      ],
+      "head_grid_hw": [
+        248,
+        216
+      ],
+      "parameters": 2182313,
+      "worst_frame": "000005",
+      "worst_frame_pillars": 8417,
+      "pillar_stats": {
+        "points_in_range": 18532,
+        "points_kept": 18532,
+        "points_dropped_by_pillar_cap": 0,
+        "pillars_total": 8417,
+        "pillars_kept": 8417,
+        "pillars_dropped": 0
+      },
+      "train_step": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 96.72724761962891,
+        "latency_ms_min": 95.77471923828125,
+        "peak_allocated_mb": 643.72998046875,
+        "peak_reserved_mb": 782.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda:0",
+        "iterations": 10,
+        "latency_ms_mean": 34.1777702331543,
+        "latency_ms_min": 32.90150451660156,
+        "peak_allocated_mb": 248.90576171875,
+        "peak_reserved_mb": 272.0,
+        "status": "ok",
+        "error": null
+      }
+    }
+  },
+  "metadata": {
+    "timestamp_utc": "2026-11-27T09:44:51+00:00",
+    "git": {
+      "commit": "1944d1263f643684bc035105c072c9651dcd56c7",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3132.8,
+      "bf16_supported": true
+    }
+  }
+}

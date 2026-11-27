@@ -1,0 +1,182 @@
+{
+  "device": "cuda:0",
+  "frames_requested": 200,
+  "frames_computed": 200,
+  "frames_skipped_existing": 0,
+  "cache_dir": "/mnt/e/project_ws/argus-bev/data/cache/features/kitti_rgb_stereo_192x624",
+  "spec_hash": "ef03da870557dcc6",
+  "spec": {
+    "image_hw": [
+      192,
+      624
+    ],
+    "rgb_layers": [
+      "layer2",
+      "layer3"
+    ],
+    "rgb_weights": {
+      "name": "ResNet18_Weights.IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+    },
+    "rgb_frozen": true,
+    "stereo": {
+      "sgbm": {
+        "num_disparities": 128,
+        "block_size": 5,
+        "uniqueness_ratio": 10,
+        "speckle_window": 100,
+        "speckle_range": 2,
+        "disp12_max_diff": 1
+      },
+      "scale": 1.0,
+      "lr_check": true,
+      "lr_max_diff": 1.0,
+      "border_padding": "right",
+      "min_depth": 2.0,
+      "max_depth": 80.0
+    },
+    "cache_dtype": "float16",
+    "versions": {
+      "argus_bev": "0.0.1",
+      "torch": "2.10.0+cu128",
+      "opencv": "5.1.0"
+    }
+  },
+  "layout": {
+    "rgb_layer2": [
+      [
+        128,
+        24,
+        78
+      ],
+      "float16"
+    ],
+    "rgb_layer3": [
+      [
+        256,
+        12,
+        39
+      ],
+      "float16"
+    ],
+    "depth": [
+      [
+        192,
+        624
+      ],
+      "float16"
+    ],
+    "confidence": [
+      [
+        192,
+        624
+      ],
+      "float16"
+    ],
+    "invalid_reason": [
+      [
+        192,
+        624
+      ],
+      "uint8"
+    ],
+    "P2": [
+      [
+        3,
+        4
+      ],
+      "float64"
+    ],
+    "src_hw": [
+      [
+        2
+      ],
+      "int32"
+    ]
+  },
+  "timings_ms": {
+    "io": {
+      "mean": 115.77317610501268,
+      "median": 113.43130899990683,
+      "p95": 128.112259500017,
+      "max": 543.5753159999877
+    },
+    "stereo_resize": {
+      "mean": 1.0549818850040538,
+      "median": 0.283581000076083,
+      "p95": 0.3895767000585692,
+      "max": 150.6274769999436
+    },
+    "stereo_sgbm_left": {
+      "mean": 36.21671757999138,
+      "median": 34.506117999853814,
+      "p95": 47.51854434973661,
+      "max": 91.03781000021627
+    },
+    "stereo_lr_check": {
+      "mean": 63.44620742999268,
+      "median": 61.04131699999016,
+      "p95": 82.39176455017514,
+      "max": 127.38172299987127
+    },
+    "stereo_to_depth_and_masks": {
+      "mean": 3.0204697550198034,
+      "median": 2.959883499897842,
+      "p95": 3.7132364999933998,
+      "max": 4.492727000069863
+    },
+    "stereo_total": {
+      "mean": 103.73837665000792,
+      "median": 99.95930600007341,
+      "p95": 126.66621055013819,
+      "max": 371.38413200000286
+    },
+    "preprocess": {
+      "mean": 3.2447199299986096,
+      "median": 2.4250074998235505,
+      "p95": 3.2327090501212297,
+      "max": 158.13003499988554
+    },
+    "rgb_encoder": {
+      "mean": 43.46479585999077,
+      "median": 24.060782500100686,
+      "p95": 99.05636889998274,
+      "max": 3870.8318310000323
+    },
+    "save": {
+      "mean": 38.215439684984176,
+      "median": 34.27065100004256,
+      "p95": 40.344733099777834,
+      "max": 441.9946940001864
+    }
+  },
+  "wall_time_s": 61.56310540599998,
+  "peak_gpu_allocated_mb": 27.68408203125,
+  "peak_gpu_reserved_mb": 48.0,
+  "disk": {
+    "files": 200,
+    "bytes": 263950400,
+    "mb_per_frame": 1.2586135864257812,
+    "projected_gb_for_7481_frames": 9.195008046925068
+  },
+  "metadata": {
+    "timestamp_utc": "2026-11-27T09:09:21+00:00",
+    "git": {
+      "commit": "1944d1263f643684bc035105c072c9651dcd56c7",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3232.8,
+      "bf16_supported": true
+    }
+  }
+}

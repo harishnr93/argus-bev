@@ -125,3 +125,27 @@ def disparity_to_depth(disparity: Tensor, fx: float, baseline: float, min_dispar
     valid = torch.isfinite(disparity) & (disparity > min_disparity)
     depth = torch.where(valid, fx * baseline / disparity.clamp(min=min_disparity), torch.zeros_like(disparity))
     return depth, valid
+
+
+def image_resize_matrix(src_hw: tuple[int, int], dst_hw: tuple[int, int], dtype: torch.dtype = torch.float64) -> Tensor:
+    """3x3 pixel-coordinate map for resizing an image from ``src_hw`` to ``dst_hw``.
+
+    With integer pixel coordinates at pixel *centres* (OpenCV/KITTI, and ``cv2.resize``), a
+    resize by ``s = W'/W`` maps ``u' + 1/2 = s (u + 1/2)``, i.e. ``u' = s u + (s - 1)/2``.
+    """
+    (H, W), (H2, W2) = src_hw, dst_hw
+    if min(H, W, H2, W2) <= 0:
+        raise ValueError(f"image sizes must be positive, got {src_hw} -> {dst_hw}")
+    sx, sy = W2 / W, H2 / H
+    return torch.tensor([[sx, 0.0, (sx - 1) / 2], [0.0, sy, (sy - 1) / 2], [0.0, 0.0, 1.0]], dtype=dtype)
+
+
+def resize_projection(P: Tensor, src_hw: tuple[int, int], dst_hw: tuple[int, int]) -> Tensor:
+    """Projection matrix for the resized image: ``P' = S P`` (updates fx, fy, cx, cy *and* p4).
+
+    The camera pose and the stereo baseline are unchanged: ``split_projection(P')`` returns the
+    same offset t, while disparities scale by ``sx`` together with ``fx``, so Z = fx b / d holds.
+    """
+    if P.shape != (3, 4):
+        raise ValueError(f"projection matrix must be 3x4, got {tuple(P.shape)}")
+    return image_resize_matrix(src_hw, dst_hw, P.dtype).to(P.device) @ P

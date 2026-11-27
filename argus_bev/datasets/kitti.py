@@ -321,3 +321,23 @@ class KittiObjectDataset(torch.utils.data.Dataset):
         if frame_id not in set(self.frame_ids):
             raise KeyError(frame_id)
         return KittiFrame(frame_id, self.root, self.split)
+
+
+# --------------------------------------------------------------------------- temporal sequences
+def stereo_sequence(frame: KittiFrame) -> list[tuple[str, np.ndarray, np.ndarray]]:
+    """Consecutive stereo pairs ending at ``frame``, in temporal order: t-3, t-2, t-1, t.
+
+    Uses KITTI's ``prev_2``/``prev_3`` images (``NNNNNN_01`` = t-1 ... ``_03`` = t-3; the order was
+    verified on real data: image difference to frame t grows from _01 to _03). The preceding frames
+    share the object frame's calibration. Raises FileNotFoundError if they were not downloaded
+    (``scripts/download_kitti.py --prev-frames``).
+    """
+    base = frame.root / frame.split
+    seq = []
+    for k in (3, 2, 1):
+        left, right = base / "prev_2" / f"{frame.frame_id}_{k:02d}.png", base / "prev_3" / f"{frame.frame_id}_{k:02d}.png"
+        if not (left.is_file() and right.is_file()):
+            raise FileNotFoundError(f"missing preceding stereo pair {left.name} for frame {frame.frame_id}")
+        seq.append((f"t-{k}", load_image(left), load_image(right)))
+    seq.append(("t", frame.image_left, frame.image_right))
+    return seq

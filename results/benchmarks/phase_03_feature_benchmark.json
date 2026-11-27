@@ -1,0 +1,241 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3290.8,
+    "bf16_supported": true
+  },
+  "frames": [
+    "000000",
+    "000001",
+    "000002",
+    "000003",
+    "000004",
+    "000005",
+    "000006",
+    "000008",
+    "000011",
+    "000012",
+    "000013"
+  ],
+  "stereo_ms": {
+    "full_lr": {
+      "resize": 0.5842545999712456,
+      "sgbm_left": 42.32380630000989,
+      "lr_check": 77.64313930001663,
+      "to_depth_and_masks": 3.211905699890849,
+      "total": 123.76310589988861
+    },
+    "full_no_lr": {
+      "resize": 0.47057459996722173,
+      "sgbm_left": 37.82737129995439,
+      "lr_check": 0.7180719000189129,
+      "to_depth_and_masks": 3.2559269999637763,
+      "total": 42.271944799904304
+    },
+    "half_lr": {
+      "resize": 2.5172079000185477,
+      "sgbm_left": 7.365889699985928,
+      "lr_check": 13.403368599983878,
+      "to_depth_and_masks": 0.6486635000783281,
+      "total": 23.935129700066682
+    },
+    "half_no_lr": {
+      "resize": 2.2926870999526727,
+      "sgbm_left": 7.266494499981491,
+      "lr_check": 0.16389279994655226,
+      "to_depth_and_masks": 0.6842140000571817,
+      "total": 10.407288399937897
+    }
+  },
+  "rgb_encoder": {
+    "reduced_192x624/fp32": {
+      "device": "cuda:0",
+      "iterations": 20,
+      "latency_ms_mean": 5.680614376068116,
+      "latency_ms_min": 4.611904144287109,
+      "peak_allocated_mb": 27.68408203125,
+      "peak_reserved_mb": 48.0,
+      "status": "ok",
+      "error": null
+    },
+    "reduced_192x624/amp_fp16": {
+      "device": "cuda:0",
+      "iterations": 20,
+      "latency_ms_mean": 16.243561601638795,
+      "latency_ms_min": 15.267040252685547,
+      "peak_allocated_mb": 21.314453125,
+      "peak_reserved_mb": 48.0,
+      "status": "ok",
+      "error": null
+    },
+    "full_384x1248/fp32": {
+      "device": "cuda:0",
+      "iterations": 20,
+      "latency_ms_mean": 13.811569595336914,
+      "latency_ms_min": 12.377856254577637,
+      "peak_allocated_mb": 77.50146484375,
+      "peak_reserved_mb": 104.0,
+      "status": "ok",
+      "error": null
+    },
+    "full_384x1248/amp_fp16": {
+      "device": "cuda:0",
+      "iterations": 20,
+      "latency_ms_mean": 57.73103199005127,
+      "latency_ms_min": 55.69126510620117,
+      "peak_allocated_mb": 53.1923828125,
+      "peak_reserved_mb": 84.0,
+      "status": "ok",
+      "error": null
+    }
+  },
+  "depth_encoder": {
+    "parameters": 23696,
+    "reduced_192x624/train_fwd_bwd": {
+      "device": "cuda:0",
+      "iterations": 20,
+      "latency_ms_mean": 4.275047957897186,
+      "latency_ms_min": 3.147775888442993,
+      "peak_allocated_mb": 9.67578125,
+      "peak_reserved_mb": 26.0,
+      "status": "ok",
+      "error": null
+    },
+    "full_384x1248/train_fwd_bwd": {
+      "device": "cuda:0",
+      "iterations": 20,
+      "latency_ms_mean": 7.20183675289154,
+      "latency_ms_min": 4.968671798706055,
+      "peak_allocated_mb": 37.7568359375,
+      "peak_reserved_mb": 68.0,
+      "status": "ok",
+      "error": null
+    }
+  },
+  "cache_disk": {
+    "files": 200,
+    "bytes": 263950400,
+    "mb_per_frame": 1.2586135864257812,
+    "bytes_per_array": {
+      "rgb_layer2": 479232,
+      "rgb_layer3": 239616,
+      "depth": 239616,
+      "confidence": 239616,
+      "invalid_reason": 119808,
+      "P2": 96,
+      "src_hw": 8
+    },
+    "projected_gb_7481_frames": 9.195008046925068,
+    "cache_dir": "data/cache/features/kitti_rgb_stereo_192x624"
+  },
+  "metadata": {
+    "timestamp_utc": "2026-11-27T09:10:23+00:00",
+    "git": {
+      "commit": "1944d1263f643684bc035105c072c9651dcd56c7",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3256.8,
+      "bf16_supported": true
+    },
+    "config": {
+      "experiment": {
+        "name": "kitti_features",
+        "seed": 42,
+        "deterministic": true,
+        "output_dir": "results"
+      },
+      "runtime": {
+        "device": "auto",
+        "amp": false,
+        "amp_dtype": "float16",
+        "batch_size": 1,
+        "num_workers": 2,
+        "pin_memory": false,
+        "vram_budget_mb": 3200,
+        "cudnn_benchmark": false
+      },
+      "training": {
+        "grad_accumulation_steps": 4,
+        "grad_clip_norm": 10.0,
+        "activation_checkpointing": false
+      },
+      "bev": {
+        "x_range": [
+          0.0,
+          69.12
+        ],
+        "y_range": [
+          -39.68,
+          39.68
+        ],
+        "z_range": [
+          -3.0,
+          1.0
+        ],
+        "resolution": 0.32,
+        "channels": 64
+      },
+      "fusion": {
+        "window_size": 8,
+        "num_heads": 4
+      },
+      "paths": {
+        "data_root": "data",
+        "checkpoint_dir": "checkpoints"
+      },
+      "features": {
+        "image_hw": [
+          192,
+          624
+        ],
+        "rgb_layers": [
+          "layer2",
+          "layer3"
+        ],
+        "rgb_pretrained": true,
+        "rgb_frozen": true,
+        "depth_channels": [
+          16,
+          32,
+          32
+        ],
+        "cache_dtype": "float16",
+        "cache_dir": "data/cache/features/kitti_rgb_stereo_192x624"
+      },
+      "stereo": {
+        "scale": 1.0,
+        "lr_check": true,
+        "lr_max_diff": 1.0,
+        "border_padding": "right",
+        "min_depth": 2.0,
+        "max_depth": 80.0,
+        "sgbm": {
+          "num_disparities": 128,
+          "block_size": 5,
+          "uniqueness_ratio": 10,
+          "speckle_window": 100,
+          "speckle_range": 2,
+          "disp12_max_diff": 1
+        }
+      }
+    }
+  }
+}

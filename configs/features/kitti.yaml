@@ -1,0 +1,30 @@
+_base_: ../base.yaml
+
+experiment:
+  name: kitti_features
+
+features:
+  # network input size (H, W); must be multiples of 16. Reduced default (~0.5x of 375 x 1242);
+  # full resolution: [384, 1248]. P2 is rescaled with every resize (resize_projection).
+  image_hw: [192, 624]
+  rgb_layers: [layer2, layer3]     # stride 8 (128 ch) and stride 16 (256 ch)
+  rgb_pretrained: true             # torchvision ResNet18_Weights.IMAGENET1K_V1 (46.8 MB)
+  rgb_frozen: true
+  depth_channels: [16, 32, 32]     # trainable; not cached (see README)
+  cache_dtype: float16
+  cache_dir: data/cache/features/kitti_rgb_stereo_192x624
+
+stereo:
+  scale: 1.0                       # matching resolution relative to the original image
+  lr_check: true
+  lr_max_diff: 1.0                 # px
+  border_padding: right            # none | right | both  (see argus_bev/depth/stereo.py)
+  min_depth: 2.0                   # m
+  max_depth: 80.0                  # m
+  sgbm:
+    num_disparities: 128
+    block_size: 5
+    uniqueness_ratio: 10
+    speckle_window: 100
+    speckle_range: 2
+    disp12_max_diff: 1

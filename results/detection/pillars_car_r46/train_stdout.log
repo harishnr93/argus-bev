@@ -1,0 +1,22 @@
+11:29:50 | INFO    | train_detector | device=cuda:0 train=3667 val=1000 out=/mnt/e/project_ws/argus-bev/checkpoints/pillars_car_r46
+11:34:41 | INFO    | train_detector | epoch 0: train loss 7.1593 (17.6 fr/s, peak 274 MB) | val loss 4.2982 | 3d_moderate_iou0.7 0.97
+11:39:11 | INFO    | train_detector | epoch 1: train loss 3.8464 (17.6 fr/s, peak 274 MB) | val loss 3.0962 | 3d_moderate_iou0.7 3.14
+11:43:43 | INFO    | train_detector | epoch 2: train loss 3.3373 (17.7 fr/s, peak 273 MB) | val loss 2.8332 | 3d_moderate_iou0.7 12.97
+11:48:15 | INFO    | train_detector | epoch 3: train loss 3.0541 (17.4 fr/s, peak 274 MB) | val loss 3.0410 | 3d_moderate_iou0.7 15.16
+11:52:44 | INFO    | train_detector | epoch 4: train loss 2.8176 (17.6 fr/s, peak 274 MB) | val loss 2.7248 | 3d_moderate_iou0.7 15.32
+11:57:09 | INFO    | train_detector | epoch 5: train loss 2.6394 (17.9 fr/s, peak 274 MB) | val loss 2.6617 | 3d_moderate_iou0.7 15.86
+12:01:44 | INFO    | train_detector | epoch 6: train loss 2.4823 (17.6 fr/s, peak 273 MB) | val loss 4.7482 | 3d_moderate_iou0.7 22.49
+12:06:09 | INFO    | train_detector | epoch 7: train loss 2.3259 (17.9 fr/s, peak 274 MB) | val loss 2.5325 | 3d_moderate_iou0.7 22.15
+12:10:40 | INFO    | train_detector | epoch 8: train loss 2.2215 (17.3 fr/s, peak 274 MB) | val loss 2.3458 | 3d_moderate_iou0.7 31.64
+12:15:06 | INFO    | train_detector | epoch 9: train loss 2.0971 (17.8 fr/s, peak 274 MB) | val loss 2.3026 | 3d_moderate_iou0.7 29.81
+12:19:36 | INFO    | train_detector | epoch 10: train loss 1.9915 (17.7 fr/s, peak 274 MB) | val loss 2.3061 | 3d_moderate_iou0.7 28.08
+12:24:00 | INFO    | train_detector | epoch 11: train loss 1.8906 (17.8 fr/s, peak 274 MB) | val loss 2.1363 | 3d_moderate_iou0.7 33.99
+12:28:28 | INFO    | train_detector | epoch 12: train loss 1.7912 (17.7 fr/s, peak 274 MB) | val loss 2.0039 | 3d_moderate_iou0.7 39.44
+12:32:55 | INFO    | train_detector | epoch 13: train loss 1.7179 (17.6 fr/s, peak 273 MB) | val loss 2.0376 | 3d_moderate_iou0.7 36.15
+12:37:25 | INFO    | train_detector | epoch 14: train loss 1.6212 (17.2 fr/s, peak 273 MB) | val loss 2.0115 | 3d_moderate_iou0.7 44.04
+12:41:57 | INFO    | train_detector | epoch 15: train loss 1.5412 (17.1 fr/s, peak 273 MB) | val loss 1.9086 | 3d_moderate_iou0.7 48.78
+12:46:24 | INFO    | train_detector | epoch 16: train loss 1.4736 (17.6 fr/s, peak 274 MB) | val loss 1.8365 | 3d_moderate_iou0.7 49.10
+12:50:53 | INFO    | train_detector | epoch 17: train loss 1.4275 (17.5 fr/s, peak 273 MB) | val loss 1.8305 | 3d_moderate_iou0.7 52.67
+12:55:22 | INFO    | train_detector | epoch 18: train loss 1.3863 (17.4 fr/s, peak 273 MB) | val loss 1.8252 | 3d_moderate_iou0.7 53.12
+12:59:53 | INFO    | train_detector | epoch 19: train loss 1.3813 (17.4 fr/s, peak 274 MB) | val loss 1.8262 | 3d_moderate_iou0.7 53.01
+12:59:54 | INFO    | train_detector | done: best 3d_moderate_iou0.7 = 53.12 at epoch 18
