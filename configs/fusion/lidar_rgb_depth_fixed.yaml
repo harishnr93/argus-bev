@@ -1,0 +1,8 @@
+_base_: base.yaml
+experiment:
+  name: fusion_lidar_rgb_depth_fixed
+fusion:
+  type: fixed_weight
+  modalities: [lidar, rgb, depth]
+paths:
+  output_dir: checkpoints/fusion_lidar_rgb_depth_fixed

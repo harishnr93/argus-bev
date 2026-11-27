@@ -28,6 +28,7 @@ from argus_bev.models.lidar.detector import grids_from_config
 from argus_bev.models.lidar.pillar_encoder import pillarize
 
 FOV_IMAGE_HW = (370, 1224)
+CAMERA_KEYS = ("rgb_feat", "depth", "valid", "confidence", "P", "T_lidar_from_rect", "presence")
 FOV_CACHE_DIR = "velodyne_fov"   # <root>/training/velodyne_fov/NNNNNN.npy + manifest.json (prepare_lidar_cache.py)
 
 
@@ -43,12 +44,17 @@ def fov_mask(points: Tensor, frame: KittiFrame, image_hw: tuple[int, int] = FOV_
     return pr.in_view
 
 
-def augment(points: Tensor, boxes: Tensor, rng: np.random.Generator, aug: Mapping[str, Any]) -> tuple[Tensor, Tensor]:
+def augment(points: Tensor, boxes: Tensor, rng: np.random.Generator, aug: Mapping[str, Any],
+            return_matrix: bool = False) -> tuple[Tensor, Tensor] | tuple[Tensor, Tensor, Tensor]:
+    """Apply flip / rotation / scaling. With ``return_matrix`` also return the 3x3 linear map M
+    (p_aug = M p) so other modalities' geometry (camera -> LiDAR transform) can follow exactly."""
     points, boxes = points.clone(), boxes.clone()
+    M = torch.eye(3, dtype=torch.float64)
     if aug.get("flip_y", False) and rng.random() < 0.5:
         points[:, 1] = -points[:, 1]
         boxes[:, 1] = -boxes[:, 1]
         boxes[:, 6] = -boxes[:, 6]
+        M = torch.diag(torch.tensor([1.0, -1.0, 1.0], dtype=torch.float64)) @ M
     lo, hi = aug.get("rotation", (0.0, 0.0))
     if hi > lo:
         th = float(rng.uniform(lo, hi))
@@ -57,13 +63,15 @@ def augment(points: Tensor, boxes: Tensor, rng: np.random.Generator, aug: Mappin
         points[:, :2] = points[:, :2] @ R.T
         boxes[:, :2] = boxes[:, :2] @ R.T.to(boxes)
         boxes[:, 6] = boxes[:, 6] + th
+        M = torch.tensor([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]], dtype=torch.float64) @ M
     lo, hi = aug.get("scaling", (1.0, 1.0))
     if hi > lo:
         k = float(rng.uniform(lo, hi))
         points[:, :3] *= k
         boxes[:, :6] *= k
+        M = k * M
     boxes[:, 6] = limit_period(boxes[:, 6])
-    return points, boxes
+    return (points, boxes, M) if return_matrix else (points, boxes)
 
 
 class KittiLidarDetection(torch.utils.data.Dataset):
@@ -101,15 +109,16 @@ class KittiLidarDetection(torch.utils.data.Dataset):
                 points = points[fov_mask(points, frame)]
         boxes, labels = self.gt_boxes(frame)
         gen = None
+        M = torch.eye(3, dtype=torch.float64)
         if self.train:
             rng = np.random.default_rng([self.seed, self.epoch, i])
-            points, boxes = augment(points, boxes, rng, self.cfg["train"].get("augment", {}))
+            points, boxes, M = augment(points, boxes, rng, self.cfg["train"].get("augment", {}), return_matrix=True)
             gen = torch.Generator().manual_seed(int(rng.integers(2**31)))
         pillars = pillarize(points, self.pillar_grid, int(det["max_points_per_pillar"]), int(det["max_pillars"]), gen)
         t = build_targets(boxes, labels, self.head_grid, len(self.classes), int(det.get("max_objects", 128)),
                           float(det.get("gaussian_overlap", 0.1)), int(det.get("min_radius", 2)))
         return {"frame_id": fid, "voxels": pillars.voxels, "num_points": pillars.num_points, "coords": pillars.coords,
-                "pillar_stats": pillars.stats, "gt_boxes": boxes, "gt_labels": labels,
+                "pillar_stats": pillars.stats, "gt_boxes": boxes, "gt_labels": labels, "aug_matrix": M,
                 "heatmap": t.heatmap, "index": t.index, "mask": t.mask, "reg": t.reg}
 
 
@@ -122,8 +131,9 @@ def collate(samples: list[dict[str, Any]]) -> dict[str, Any]:
         "batch_index": torch.cat([torch.full((s["coords"].shape[0],), b, dtype=torch.long) for b, s in enumerate(samples)]),
         "batch_size": len(samples),
     }
-    for k in ("heatmap", "index", "mask", "reg"):
-        out[k] = torch.stack([s[k] for s in samples])
+    for k in ("heatmap", "index", "mask", "reg", "aug_matrix") + CAMERA_KEYS:
+        if k in samples[0]:
+            out[k] = torch.stack([s[k] for s in samples])
     for k in ("frame_id", "gt_boxes", "gt_labels", "pillar_stats"):
         out[k] = [s[k] for s in samples]
     return out

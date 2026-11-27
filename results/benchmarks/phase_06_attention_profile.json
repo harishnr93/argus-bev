@@ -1,0 +1,518 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3166.8,
+    "bf16_supported": true
+  },
+  "frames": [
+    "000000",
+    "000001",
+    "000002",
+    "000003",
+    "000004",
+    "000005",
+    "000006",
+    "000008",
+    "000011",
+    "000012",
+    "000013",
+    "000015",
+    "000017",
+    "000021",
+    "000022",
+    "000023",
+    "000025",
+    "000026",
+    "000027",
+    "000028"
+  ],
+  "worst_frame": "000005",
+  "worst_pillars": 7366,
+  "variants": {
+    "concat": {
+      "parameters": 2259769,
+      "fusion_parameters": 102528,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 88.5522686958313,
+        "latency_ms_min": 50.909183502197266,
+        "peak_allocated_mb": 273.68994140625,
+        "peak_reserved_mb": 318.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 30.53510398864746,
+        "latency_ms_min": 22.59993553161621,
+        "peak_allocated_mb": 186.59228515625,
+        "peak_reserved_mb": 212.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 1.6307200193405151,
+        "forward_ms_min": 1.5177279710769653,
+        "fwd_bwd_ms_median": 6.3853759765625,
+        "fwd_bwd_ms_min": 5.073823928833008,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ]
+    },
+    "fixed_weight": {
+      "parameters": 2221177,
+      "fusion_parameters": 63936,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 79.61622438430786,
+        "latency_ms_min": 49.44076919555664,
+        "peak_allocated_mb": 268.935546875,
+        "peak_reserved_mb": 296.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 33.62435908317566,
+        "latency_ms_min": 22.69183921813965,
+        "peak_allocated_mb": 186.0029296875,
+        "peak_reserved_mb": 212.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 1.7098239660263062,
+        "forward_ms_min": 1.4480639696121216,
+        "fwd_bwd_ms_median": 5.453824043273926,
+        "fwd_bwd_ms_min": 4.418335914611816,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ]
+    },
+    "attention": {
+      "parameters": 2229947,
+      "fusion_parameters": 72706,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 60.7350193977356,
+        "latency_ms_min": 58.318817138671875,
+        "peak_allocated_mb": 314.71533203125,
+        "peak_reserved_mb": 338.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 26.81477518081665,
+        "latency_ms_min": 25.49555206298828,
+        "peak_allocated_mb": 187.15673828125,
+        "peak_reserved_mb": 214.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 4.968160152435303,
+        "forward_ms_min": 4.772799968719482,
+        "fwd_bwd_ms_median": 13.642111778259277,
+        "fwd_bwd_ms_min": 13.469696044921875,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ]
+    }
+  },
+  "attention_sweep": [
+    {
+      "parameters": 2229947,
+      "fusion_parameters": 72706,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 62.26392154693603,
+        "latency_ms_min": 58.65849685668945,
+        "peak_allocated_mb": 314.71533203125,
+        "peak_reserved_mb": 336.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 32.80385766029358,
+        "latency_ms_min": 31.38809585571289,
+        "peak_allocated_mb": 187.15673828125,
+        "peak_reserved_mb": 218.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 5.025248050689697,
+        "forward_ms_min": 4.788032054901123,
+        "fwd_bwd_ms_median": 13.665760040283203,
+        "fwd_bwd_ms_min": 13.489888191223145,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ],
+      "heads": 2,
+      "layers": 1,
+      "window": 4,
+      "embed": 32,
+      "analytic": {
+        "cells": 16384,
+        "tokens_per_window": 16,
+        "score_entries_local": 1048576,
+        "score_entries_global": 1073741824,
+        "global_over_local": 1024.0,
+        "attention_mb_fp32_local": 4.0,
+        "attention_mb_fp32_global": 4096.0,
+        "matmul_flops_local": 67108864,
+        "matmul_flops_global": 68719476736
+      }
+    },
+    {
+      "parameters": 2230045,
+      "fusion_parameters": 72804,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 63.44986619949341,
+        "latency_ms_min": 61.5195198059082,
+        "peak_allocated_mb": 322.716796875,
+        "peak_reserved_mb": 336.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 33.332790565490725,
+        "latency_ms_min": 31.5980167388916,
+        "peak_allocated_mb": 187.15869140625,
+        "peak_reserved_mb": 212.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 5.6154561042785645,
+        "forward_ms_min": 5.401440143585205,
+        "fwd_bwd_ms_median": 15.686592102050781,
+        "fwd_bwd_ms_min": 15.544927597045898,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ],
+      "heads": 4,
+      "layers": 1,
+      "window": 4,
+      "embed": 32,
+      "analytic": {
+        "cells": 16384,
+        "tokens_per_window": 16,
+        "score_entries_local": 2097152,
+        "score_entries_global": 2147483648,
+        "global_over_local": 1024.0,
+        "attention_mb_fp32_local": 8.0,
+        "attention_mb_fp32_global": 8192.0,
+        "matmul_flops_local": 67108864,
+        "matmul_flops_global": 68719476736
+      }
+    },
+    {
+      "parameters": 2238717,
+      "fusion_parameters": 81476,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 69.86669044494629,
+        "latency_ms_min": 67.74374389648438,
+        "peak_allocated_mb": 355.37060546875,
+        "peak_reserved_mb": 378.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 30.223970317840575,
+        "latency_ms_min": 29.456384658813477,
+        "peak_allocated_mb": 187.31103515625,
+        "peak_reserved_mb": 214.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 8.536064147949219,
+        "forward_ms_min": 8.276288032531738,
+        "fwd_bwd_ms_median": 22.929407119750977,
+        "fwd_bwd_ms_min": 22.55014419555664,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ],
+      "heads": 2,
+      "layers": 2,
+      "window": 4,
+      "embed": 32,
+      "analytic": {
+        "cells": 16384,
+        "tokens_per_window": 16,
+        "score_entries_local": 1048576,
+        "score_entries_global": 1073741824,
+        "global_over_local": 1024.0,
+        "attention_mb_fp32_local": 4.0,
+        "attention_mb_fp32_global": 4096.0,
+        "matmul_flops_local": 67108864,
+        "matmul_flops_global": 68719476736
+      }
+    },
+    {
+      "parameters": 2230299,
+      "fusion_parameters": 73058,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 63.18330554962158,
+        "latency_ms_min": 60.29683303833008,
+        "peak_allocated_mb": 338.4931640625,
+        "peak_reserved_mb": 364.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 27.69386076927185,
+        "latency_ms_min": 27.12166404724121,
+        "peak_allocated_mb": 187.19189453125,
+        "peak_reserved_mb": 212.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 7.023007869720459,
+        "forward_ms_min": 5.769216060638428,
+        "fwd_bwd_ms_median": 15.161600112915039,
+        "fwd_bwd_ms_min": 14.968832015991211,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ],
+      "heads": 2,
+      "layers": 1,
+      "window": 8,
+      "embed": 32,
+      "analytic": {
+        "cells": 16384,
+        "tokens_per_window": 64,
+        "score_entries_local": 4194304,
+        "score_entries_global": 1073741824,
+        "global_over_local": 256.0,
+        "attention_mb_fp32_local": 16.0,
+        "attention_mb_fp32_global": 4096.0,
+        "matmul_flops_local": 268435456,
+        "matmul_flops_global": 68719476736
+      }
+    },
+    {
+      "parameters": 2229867,
+      "fusion_parameters": 72626,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 64.45159530639648,
+        "latency_ms_min": 60.463680267333984,
+        "peak_allocated_mb": 308.7373046875,
+        "peak_reserved_mb": 336.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 26.41124897003174,
+        "latency_ms_min": 25.222368240356445,
+        "peak_allocated_mb": 187.1552734375,
+        "peak_reserved_mb": 212.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 4.636576175689697,
+        "forward_ms_min": 4.483071804046631,
+        "fwd_bwd_ms_median": 13.867072105407715,
+        "fwd_bwd_ms_min": 13.645792007446289,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ],
+      "heads": 2,
+      "layers": 1,
+      "window": 2,
+      "embed": 32,
+      "analytic": {
+        "cells": 16384,
+        "tokens_per_window": 4,
+        "score_entries_local": 262144,
+        "score_entries_global": 1073741824,
+        "global_over_local": 4096.0,
+        "attention_mb_fp32_local": 1.0,
+        "attention_mb_fp32_global": 4096.0,
+        "matmul_flops_local": 16777216,
+        "matmul_flops_global": 68719476736
+      }
+    },
+    {
+      "parameters": 2347739,
+      "fusion_parameters": 128674,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 69.77390518188477,
+        "latency_ms_min": 67.4040298461914,
+        "peak_allocated_mb": 382.966796875,
+        "peak_reserved_mb": 400.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 29.997935152053834,
+        "latency_ms_min": 28.88262367248535,
+        "peak_allocated_mb": 188.93994140625,
+        "peak_reserved_mb": 214.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 6.9468159675598145,
+        "forward_ms_min": 6.868896007537842,
+        "fwd_bwd_ms_median": 19.89910316467285,
+        "fwd_bwd_ms_min": 19.629087448120117,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ],
+      "heads": 2,
+      "layers": 1,
+      "window": 4,
+      "embed": 64,
+      "analytic": {
+        "cells": 16384,
+        "tokens_per_window": 16,
+        "score_entries_local": 1048576,
+        "score_entries_global": 1073741824,
+        "global_over_local": 1024.0,
+        "attention_mb_fp32_local": 4.0,
+        "attention_mb_fp32_global": 4096.0,
+        "matmul_flops_local": 134217728,
+        "matmul_flops_global": 137438953472
+      }
+    },
+    {
+      "parameters": 2383169,
+      "fusion_parameters": 164104,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 94.16380500793457,
+        "latency_ms_min": 91.68809509277344,
+        "peak_allocated_mb": 567.970703125,
+        "peak_reserved_mb": 622.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 46.154857063293456,
+        "latency_ms_min": 44.646400451660156,
+        "peak_allocated_mb": 251.9853515625,
+        "peak_reserved_mb": 312.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 17.092607498168945,
+        "forward_ms_min": 16.963359832763672,
+        "fwd_bwd_ms_median": 43.61286544799805,
+        "fwd_bwd_ms_min": 43.388511657714844,
+        "iterations": 100
+      },
+      "head_hw": [
+        128,
+        128
+      ],
+      "heads": 4,
+      "layers": 2,
+      "window": 8,
+      "embed": 64,
+      "analytic": {
+        "cells": 16384,
+        "tokens_per_window": 64,
+        "score_entries_local": 8388608,
+        "score_entries_global": 2147483648,
+        "global_over_local": 256.0,
+        "attention_mb_fp32_local": 32.0,
+        "attention_mb_fp32_global": 8192.0,
+        "matmul_flops_local": 536870912,
+        "matmul_flops_global": 137438953472
+      }
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-11-27T20:21:32+00:00",
+    "git": {
+      "commit": "533e820ec22a3c29544dd2e50aefb4457360155e",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3166.8,
+      "bf16_supported": true
+    }
+  }
+}

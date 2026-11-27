@@ -7,11 +7,12 @@ It fuses LiDAR, RGB, stereo-derived depth and thermal IR, and a reliability esti
 how much each modality contributes. It is designed to train and run on a **4 GB GPU**
 (GTX 1650 Ti) at batch size 1.
 
-> **Status: Phase 4 (LiDAR-only PointPillars-inspired Car detector) complete.** One model has been
-> trained: a reduced-range LiDAR-only baseline, evaluated with our KITTI-style protocol (not the
-> official devkit). Every number in this README was measured on the hardware and data listed
-> below with the scripts in this repository. Phase 1 benchmark numbers come from a **synthetic
-> proxy workload**, not from the detector.
+> **Status: Phase 6 (geometry-aware local cross-modal attention fusion) complete.** LiDAR BEV
+> queries attend to RGB and stereo-depth keys in 4 × 4 BEV windows, compared against concat and
+> fixed-weight fusion under identical conditions. All detectors use a reduced range and are
+> evaluated with our KITTI-style protocol, not the official devkit. Every number in this README was
+> measured on the hardware and data listed below with the scripts in this repository. Phase 1
+> benchmark numbers come from a **synthetic proxy workload**, not from the detector.
 
 ---
 
@@ -23,13 +24,11 @@ how much each modality contributes. It is designed to train and run on a **4 GB 
 | 2 | KITTI dataset pipeline, calibration, LiDAR–camera geometry, stereo back-projection | ✅ **complete**: 122/122 tests pass; all 6 real-data validation gates pass |
 | 3 | Stereo rectification check, SGBM + LR-consistency depth, frozen ResNet-18, depth CNN, feature cache | ✅ **complete**: 154/154 tests pass on CUDA; 152 pass + 2 skipped with the GPU hidden; 200/200 frames pass rectification |
 | 4 | Pillarization, pillar encoder, BEV backbone, center head, rotated IoU/NMS, training, KITTI-style AP\|R40; LiDAR-only Car baseline | ✅ **complete**: 185/185 tests pass on CUDA; 182 pass + 3 skipped with the GPU hidden; **3D AP\|R40 (moderate, IoU 0.7) = 55.6 %** on the full drive-aware val split, reduced range |
-| 5 | Image→BEV and depth→BEV lifting with visibility masks | ⏳ |
-| 6 | Thermal dataset adapter, calibration validation, thermal encoder | ⏳ (dataset not chosen) |
-| 7 | Reliability net, windowed cross-modal attention, residual fusion | ⏳ |
-| 8 | Uncertainty head and calibration metrics | ⏳ |
-| 9 | Corruption and sensor-dropout benchmark | ⏳ |
+| 5 | Common BEV grid, stereo-depth image→BEV lifting, mean/max aggregation with counts and masks, concat and fixed-weight fusion, presence masks; LiDAR vs +RGB vs +RGB+depth | ✅ **complete**: 198/198 tests pass; best variant (fixed-weight L+R+D) **3D mod. 57.3 %** vs 55.4 % LiDAR-only (single runs) |
+| 6 | Geometry-aware local cross-modal attention (LiDAR queries, RGB/depth keys, 4×4 windows, relative-position bias, modality embeddings, masks, LiDAR fallback); controlled comparison vs concat / fixed weight | ✅ **complete**: 212/212 tests pass on CUDA; 208 pass + 4 skipped with the GPU hidden; attention **3D mod. 60.69 %** vs concat 60.02 % / fixed 58.65 % at 128×128 BEV (single runs; gaps not established) |
+| 7+ | Thermal branch, reliability estimation, uncertainty head, corruption and sensor-dropout benchmark | ⏳ (defined one phase at a time) |
 
-Phases 2–9 are a tentative plan and will be confirmed one phase at a time.
+Later phases are a tentative plan and will be confirmed one phase at a time.
 
 ## Planned architecture
 
@@ -138,6 +137,8 @@ python scripts/download_kitti.py --subset 7481 --components velodyne --workers 1
 # Fast-storage copy for training (camera-FOV points + calib + labels on the native WSL disk, ~2.1 GB)
 python scripts/prepare_lidar_cache.py --dst ~/argus_data/kitti/object
 ln -s ~/argus_data/kitti data/kitti_native
+# Both colour cameras for all training frames, straight to the native disk (Phase 5; ~12.2 GB)
+python scripts/download_kitti.py --root ~/argus_data/kitti --subset 7481 --components image_2 image_3 --workers 12
 ```
 
 | Archive | Size | Subset mode |
@@ -980,6 +981,522 @@ pytest -q                                                                       
 
 ---
 
+## Phase 5: LiDAR + RGB + stereo-depth fusion in one BEV grid
+
+### What was built
+
+| Component | Location | What it does |
+|---|---|---|
+| Common grid | [argus_bev/bev/grid.py](argus_bev/bev/grid.py) | Explicit physical extent and cell size; the single point→cell rule used by every modality; `assert_same_grid` |
+| Image → BEV | [argus_bev/bev/image_to_bev.py](argus_bev/bev/image_to_bev.py) | Pixel sub-grid, stereo-depth back-projection, camera → LiDAR transform (with augmentation), stride-aware feature sampling, depth statistics, camera FOV and occlusion masks |
+| Aggregation | [argus_bev/bev/feature_aggregation.py](argus_bev/bev/feature_aggregation.py) | Differentiable per-cell **mean / max** with observation counts and empty-cell masks |
+| Concat fusion | [argus_bev/fusion/concat_fusion.py](argus_bev/fusion/concat_fusion.py) | Per-modality projection to a common embedding, presence masking, concatenation with the masks, two 3×3 convs |
+| Fixed-weight fusion | [argus_bev/fusion/fixed_weight_fusion.py](argus_bev/fusion/fixed_weight_fusion.py) | Per-cell weighted average with fixed weights, renormalised over the modalities present in that cell |
+| Fusion detector | [argus_bev/models/fusion_detector.py](argus_bev/models/fusion_detector.py) | LiDAR branch (Phase 4, initialised from its checkpoint) + RGB and depth branches + fusion + center head |
+| Fusion data | [argus_bev/datasets/kitti_fusion.py](argus_bev/datasets/kitti_fusion.py) | Phase 3 cached camera inputs; augmentation-consistent camera → LiDAR transform; presence flags |
+
+### Design
+
+- **One grid:** every modality lives on the detector's head grid. It covers x ∈ [0, 46.08) m and
+  y ∈ [−23.04, 23.04) m with r = 0.32 m cells (144 × 144). That is exactly where the LiDAR backbone
+  output sits (the pillar grid at 0.16 m and backbone stride 2), so cells align by construction:
+  pillar cell (i_y, i_x) lies inside fusion cell (⌊i_y/2⌋, ⌊i_x/2⌋), which is tested.
+- **No dense 3D volume:** about 20k valid pixels per frame are lifted as individual points with
+  their own stereo depth. There is no depth-bin frustum and no voxel grid.
+- **Differentiability:** the geometry (stereo depth and calibration) is fixed and *not* learned.
+  The feature path (1×1 projection → bilinear gather → scatter-mean) is differentiable, so the
+  projections applied before lifting are trained end to end.
+- **No double counting:** each modality is aggregated into its *own* channels as one mean per
+  cell. About 20k stereo samples never mix with LiDAR points: a cell holding 1,000 stereo samples
+  and 1 LiDAR point gets one stereo value and one LiDAR value (tested). Counts appear only as masks
+  and as a log-count channel, never as weights.
+- **Augmentation consistency:** LiDAR augmentation (flip, rotation, scaling) is a linear map M.
+  The sample's camera → LiDAR transform becomes M₄ T, so lifted camera features land exactly where
+  the augmented points and boxes are. No image is warped.
+
+### Equations
+
+**BEV grid:** the same for every modality. A point (x, y, z) falls in cell
+
+$$
+i_{x} = \left\lfloor \frac{x - x_{0}}{r} \right\rfloor, \qquad
+i_{y} = \left\lfloor \frac{y - y_{0}}{r} \right\rfloor, \qquad
+c = i_{y} W + i_{x}
+$$
+
+if x₀ ≤ x < x₁, y₀ ≤ y < y₁ and z₀ ≤ z < z₁ (half-open ranges).
+
+**Pixel sub-grid:** step k = 2 on the 192 × 624 network image, at the centres of k × k blocks:
+
+$$
+u_{j} = k j + \frac{k - 1}{2}, \qquad v_{i} = k i + \frac{k - 1}{2}
+$$
+
+A sample is kept only if its stereo depth is valid (Phase 3: SGBM match, left-right consistency,
+2–80 m).
+
+**Back-projection and transform to LiDAR.** P′ is the resized P2 (Phase 3), P′ = [K | p₄], and M₄
+holds the sample's augmentation map:
+
+$$
+\mathbf{X}_{rect} = K^{-1} \left( Z \begin{bmatrix} u \cr v \cr 1 \end{bmatrix} - p_{4} \right), \qquad
+\mathbf{X}_{L} = M_{4} T_{L \leftarrow rect} \mathbf{X}_{rect}
+$$
+
+The computation runs in float32: the measured deviation from float64 is at most 7.6 × 10⁻⁶ m.
+
+**Stride-aware feature sampling.** A stride-s feature map F (W_F = W/s) covers the image, so pixel
+u lies at feature coordinate f = (u + ½)/s − ½. In `grid_sample`'s normalised coordinates
+(`align_corners=False`) the stride cancels:
+
+$$
+x_{n} = \frac{2 (f + \frac{1}{2})}{W_{F}} - 1 = \frac{2 (u + \frac{1}{2})}{W} - 1
+$$
+
+Tested: the centres of the feature cells return their exact values, and midpoints return the
+average of the two neighbours.
+
+**Aggregation:** per cell c and modality m, over the lifted points k that fall in c:
+
+$$
+n_{c} = \left| \lbrace k : c(k) = c \rbrace \right|, \qquad
+\bar{f}_{c} = \frac{1}{n_{c}} \sum_{k : c(k) = c} f_{k}, \qquad
+\hat{f}_{c} = \max_{k : c(k) = c} f_{k}
+$$
+
+Empty cells (n_c = 0) hold exactly 0 and are masked.
+
+**Depth branch geometry channels:** [log(1 + n_c), mean z, max z, mean stereo confidence], plus
+the lifted depth-CNN features.
+
+**Visibility masks:**
+- **In view:** a cell is in view if its centre at z = −1 m projects inside the image with
+  w > 0.1 m.
+- **Occluded:** a cell in view is occluded if the stereo depth Z at its pixel is less than w − 1 m,
+  meaning the camera sees a surface in front of it.
+- **Observed:** a cell is observed by a modality if it holds at least one of that modality's
+  samples.
+
+**Common embedding and masks.** For each modality m ∈ {L, R, D}:
+
+$$
+e_{m} = \mu_{m} \odot \mathrm{ReLU}(\mathrm{BN}(W_{m} x_{m})) \in \mathbb{R}^{E \times H \times W}
+$$
+
+with E = 32 (64 profiled separately) and masks:
+- **LiDAR:** μ_L = presence_L. The backbone output is dense, so only presence is applied.
+- **RGB and depth:** μ_R = presence_R · [n_c > 0] and μ_D = presence_D · [n_c > 0].
+
+**Concat-and-conv fusion:**
+
+$$
+y = \mathrm{Conv}_{3 \times 3} \left( \mathrm{Conv}_{3 \times 3} \left( \left[ e_{L}, e_{R}, e_{D}, \mu_{L}, \mu_{R}, \mu_{D} \right] \right) \right)
+$$
+
+**Fixed-weight fusion** (w_L = 0.5, w_R = 0.25, w_D = 0.25; not learned):
+
+$$
+y = \mathrm{Conv}_{3 \times 3} \left( \frac{\sum_{m} w_{m} \mu_{m} e_{m}}{\max \left( \sum_{m} w_{m} \mu_{m}, \epsilon \right)} \right)
+$$
+
+The weights are renormalised per cell over the modalities present, so a missing modality never
+shrinks the features towards zero.
+
+**Presence masks.** Each sample carries presence (lidar, rgb, depth). An absent modality
+contributes a zero embedding and a zero mask, and its input values have no effect on the output
+(tested for both fusion types, including with LiDAR absent).
+
+### Data and cache (all 7,481 training frames)
+
+| Item | Size | Location |
+|---|---|---|
+| `image_2` + `image_3`, both colour cameras | 12.2 GB (22 min download, 12 connections) | `~/argus_data/kitti/object/training/` (native ext4) |
+| Camera feature cache (Phase 3 format: layer2/layer3, depth, confidence, reason codes, P2) | **1.26 MB per frame, 9.3 GB** (23 min to build; median per frame: stereo 107 ms, RGB 26 ms, read 31 ms, write 10 ms) | `data/kitti_native/cache/features/kitti_rgb_stereo_192x624/` |
+| Arrays fusion actually reads | **1.08 MB per frame**: layer2 468 KB, depth 234 KB, confidence 234 KB, reason codes 117 KB | (same) |
+| LiDAR camera-FOV points (Phase 4) | 0.28 MB per frame, 2.1 GB | `data/kitti_native/object/training/velodyne_fov/` |
+| **Total for fusion training** | **≈ 11.2 GB** | native disk |
+
+### Experiment protocol
+
+Every variant uses the same setup:
+- **Starting point:** the Phase 4 LiDAR checkpoint. The pillar net and backbone are loaded (141 tensors); the fusion layers and the head's first conv start fresh.
+- **Training:** 6 epochs of AdamW with OneCycle (lr 1e-3), on the same 3,667 training frames with the same augmentation.
+- **Evaluation:** the full drive-aware val split (3,814 frames) with the Phase 4 KITTI-style AP|R40 and the same reduced range.
+
+The concat variants differ only in which modalities are present. The fixed-weight variant swaps the
+fusion operator. "LiDAR-only (fusion)" is the fusion architecture with the camera branches
+removed; it controls for the extra fine-tuning and the new head.
+
+### Results (full val split, Car, AP|R40)
+
+| Model | 3D easy | **3D mod.** | 3D hard | BEV easy | BEV mod. | BEV hard | 3D mod. @0.5 |
+|---|---|---|---|---|---|---|---|
+| Phase 4 LiDAR (20 epochs) | 67.67 | 55.62 | 50.80 | 91.12 | 84.13 | 78.61 | 90.83 |
+| LiDAR-only (fusion, +6 ep.) | 67.63 | 55.44 | 50.64 | 90.95 | 83.94 | 78.56 | 90.94 |
+| LiDAR + RGB (concat) | 69.96 | 56.08 | 51.06 | 91.42 | **84.69** | **79.09** | 91.08 |
+| LiDAR + RGB + depth (concat) | 68.70 | 55.77 | 50.82 | 90.78 | 84.06 | 78.61 | **91.27** |
+| LiDAR + RGB + depth (fixed weight) | **70.20** | **57.29** | **52.31** | 90.90 | 84.18 | 78.65 | 91.18 |
+
+What the numbers do and don't show:
+
+- **Pipeline sanity check.** LiDAR-only through the fusion pipeline reproduces the Phase 4 model
+  (55.44 vs 55.62 3D moderate). The fusion architecture and fine-tuning alone don't change the
+  results, so the camera variants can be compared against it.
+- **Cameras help 3D AP slightly.** Every camera variant beats LiDAR-only on every 3D IoU-0.7
+  metric:
+  - +0.33 to +1.85 points 3D moderate;
+  - +1.07 to +2.57 points 3D easy;
+  - the fixed-weight fusion is best (+1.85 3D moderate, +1.67 3D hard).
+- **The depth branch adds nothing measurable** in the concat baseline. LiDAR+RGB+depth (55.77)
+  is slightly *below* LiDAR+RGB (56.08).
+- **BEV AP barely moves** (83.9–84.7).
+- **The gains aren't from better box placement.** The Phase 4 error analysis, repeated on 600 val
+  frames never used for model selection (`results/detection/phase_05_error_analysis.json`), shows
+  the same localisation quality for LiDAR-only, LiDAR+RGB and fixed-weight:
+
+  | Variant | z std | Matched boxes with 3D IoU ≥ 0.7 |
+  |---|---|---|
+  | LiDAR-only | 0.103 m | 70.5 % |
+  | LiDAR + RGB | 0.100 m | 69.6 % |
+  | Fixed weight | 0.098 m | 70.8 % |
+
+  The small AP differences therefore come from *which* cars are detected and how detections are
+  *ranked*, not from more precise boxes.
+- **Statistical caveat:** each number is **one training run**. Run-to-run variance wasn't
+  measured, so differences under about a point (most concat-vs-concat gaps) aren't established.
+  The fixed-weight gain (+1.85) is the largest effect, but it also needs repeat runs before it
+  can be claimed. Nothing here shows that a fusion operator is better *in general*.
+
+### GPU, latency and memory (GTX 1650 Ti, FP32, batch 1)
+
+| Variant | Parameters | Train step* | Train peak (alloc. / reserved) | Training throughput | Inference per frame† (CPU prep + GPU forward + decode) | Inference peak |
+|---|---|---|---|---|---|---|
+| LiDAR-only (fusion) | 2.17 M | 49–51 ms | 288 / 686 MB | 15.5 fr/s | 33.6 ms (13.7 + 14.1 + 6.0) | 162 MB |
+| LiDAR + RGB | 2.20 M | 61–63 ms | 310 / 712 MB | 11.8 fr/s | 55.0 ms (25.6 + 22.1 + 6.6) | 163 MB |
+| LiDAR + RGB + depth, **E = 32** | 2.26 M | 68–88 ms | 340 / 766 MB | 10.2 fr/s | 61.9 ms (28.9 + 26.4 + 6.4) | 164 MB |
+| LiDAR + RGB + depth, fixed weight | 2.22 M | 70–71 ms | 333 / 736 MB | 10.0 fr/s | 77.4 ms (30.6 + 34.4 + 8.1) | 163 MB |
+| LiDAR + RGB + depth, **E = 64** (profiled only) | 2.39 M | 96–108 ms | 498 MB reserved (profile) | — | — | 266 MB reserved (profile) |
+
+\* Worst of 20 val frames, forward + backward + AdamW, synchronised, after warm-up. The range covers
+two profiling runs (`results/benchmarks/phase_05_fusion_profile.json`); single-frame inference
+latency varied by up to 2× between those runs, while memory was identical.
+† Median of 49 val frames from each evaluation (`results/detection/<run>/eval_latest.json`). CPU
+preprocessing includes reading the cached camera features.
+
+Other measurements:
+- **The camera branch costs 7–15 ms** of GPU time per frame.
+- **Lifting:** a median of 20,068 stereo samples per frame lands in 2,178 BEV cells (LiDAR: 2,229
+  cells), in 3.0 ms on the CPU.
+- **E = 64 vs E = 32** adds 9% to the training step in the first profiling run (88.1 → 95.9 ms)
+  and 59% in the second (68.2 → 108.1 ms), plus 36 MB of memory. It wasn't trained.
+- **Every variant uses under 800 MB** of the 3.2 GB budget.
+
+**Augmentation alignment check** (20 augmented val frames): 58.3% of stereo-observed cells also
+contain LiDAR points with the augmentation-consistent transform, against 29.5% for a control that
+omits the augmentation matrix.
+
+### Visualizations (`results/visualizations/phase_05/`)
+
+| File | Shows |
+|---|---|
+| `lifting_000008.png` | Stereo samples on the image (colour = depth); **image colours lifted into BEV** with LiDAR and ground truth; camera FOV, occlusion and per-modality observation masks; per-cell LiDAR and stereo counts; histogram of observations per cell (dense vs sparse) |
+| `bev_features_000008.png` | LiDAR, RGB and depth BEV embeddings (PCA false colour on observed cells); **aligned overlay** (R = LiDAR, G = RGB, B = depth); fused BEV (PCA and norm); predicted heatmap; ground truth vs predictions |
+| `lifting_sweep.gif` | One frame: the depth limit grows from 2 to 46 m and stereo pixels (coloured by depth) stream from the image into their BEV positions over the LiDAR |
+| `fusion.gif` | 24 val frames: image, lifted image colours + LiDAR, fused BEV features with ground truth and predictions |
+| `variant_comparison.gif` | 16 val frames: ground truth vs predictions of LiDAR-only, LiDAR+RGB and LiDAR+RGB+depth side by side |
+| `modality_comparison.png` | AP of all variants on the full val split |
+| `results/detection/<run>/pr_curves_latest.png` | Per-run interpolated precision vs recall (BEV and 3D, 3 difficulties, IoU 0.7 / 0.5) |
+
+### Commands
+
+```bash
+source scripts/activate_env.sh
+# both colour cameras for all training frames, straight to the native disk (~12 GB, ~22 min)
+python scripts/download_kitti.py --root ~/argus_data/kitti --subset 7481 --components image_2 image_3 --workers 12
+# camera feature cache for every frame (~23 min, 9.3 GB)
+python scripts/cache_features.py --root data/kitti_native/object --split all \
+    --cache-dir data/kitti_native/cache/features/kitti_rgb_stereo_192x624
+# the four experiments, each followed by a full-val evaluation (~3.5 h in total)
+bash scripts/run_fusion_experiments.sh                        # or: ... lidar_rgb lidar_rgb_depth
+python -m argus_bev.training.train_detector --config configs/fusion/lidar_rgb_depth.yaml --root data/kitti_native/object
+python scripts/evaluate_detector.py --checkpoint checkpoints/fusion_lidar_rgb_depth/latest.pt --root data/kitti_native/object
+python scripts/profile_fusion.py                              # latency, VRAM (E = 32 / 64), lifting, cache, alignment
+python scripts/visualize_fusion.py                            # all figures and GIFs
+pytest -q                                                     # 198 tests, ~4.5 min
+```
+
+### Tests
+
+| File | Covers |
+|---|---|
+| `tests/unit/test_bev_fusion.py` | **A known 3D point maps to the expected cell** (bounds included and excluded); **cross-modal grid consistency** (pillar → fusion cell; a LiDAR point and its re-lifted pixel share a cell); pixel sub-grid; **stride-aware feature sampling**; **invalid depth** (zero, NaN, masked) never lifted, and an all-invalid frame gives empty, finite BEV maps; mean/max aggregation, gradients and **empty cells stay zero and masked**; dense stereo cannot outweigh LiDAR in a cell; camera FOV and occlusion masks; both fusion modules: **output shapes**, **absent modality has no effect**, no-modality input stays finite, weight validation |
+| `tests/unit/test_fusion_detector.py` | All four variants: **output shapes**, **finite outputs and gradients**; RGB presence 0 makes its features irrelevant; all-invalid stereo gives zero camera masks and finite outputs; LiDAR absent gives finite outputs |
+
+### Known limitations
+
+- **Single runs, 6 fine-tuning epochs.** Run-to-run variance isn't measured, so the small
+  differences above aren't established.
+- **Image features are coarse:** ResNet-18 layer2 at stride 8 on a 192 × 624 image is about 1°
+  per feature column, around 0.35 m at 20 m. The RGB encoder is frozen and ImageNet-trained.
+- **Camera features exist only where stereo depth is valid** (about 70% of pixels, 2–80 m). Cars
+  without stereo depth (textureless, occluded, far away) get no camera feature.
+- **Geometry is fixed:** depth isn't refined and lifting isn't learned. Depth errors (median
+  1.4%, growing with distance; Phase 3) move features to the wrong cells.
+- **Simple fusion:** concatenation and convolution, or fixed weights. Phase 6 adds local
+  cross-modal attention; reliability weighting comes later.
+- **Reduced range, Car only, our evaluator,** as in Phase 4.
+
+---
+
+## Phase 6: Geometry-aware local cross-modal attention fusion
+
+Phase 6 replaces concatenation with a small transformer block. **LiDAR BEV cells are the queries;
+RGB and stereo-depth BEV cells are the keys and values.** Attention is restricted to local 4 × 4
+BEV windows, and a residual LiDAR path carries the queries through unchanged wherever no camera
+cell is valid. It is compared against concatenation and fixed-weight fusion under the same
+controlled setup.
+
+### What was built
+
+| Component | Location | What it does |
+|---|---|---|
+| Window attention | [argus_bev/fusion/attention_fusion.py](argus_bev/fusion/attention_fusion.py) `CrossModalWindowAttention` | Multi-head attention of each w × w query window over the same window's cells in every key modality; relative-position bias; modality embeddings; key masks; fully masked windows output exact zeros |
+| Transformer block | same file, `AttentionBlock` | Pre-LayerNorm → cross-attention → residual → LayerNorm → FFN (E → 2E → E, GELU) → residual |
+| Fusion module | same file, `AttentionFusion` | Per-modality 1×1 projection to E = 32 (same as Phase 5), L configurable blocks, output 3 × 3 convs E → 64 → 64 (same head input width as concat / fixed weight); optional attention-map extraction (`store_attention`) |
+| Window ops | [argus_bev/ops/windows.py](argus_bev/ops/windows.py) | Pad to a multiple of w, partition into non-overlapping windows, reverse |
+| Detector wiring | [argus_bev/models/fusion_detector.py](argus_bev/models/fusion_detector.py) | `fusion.type: attention`, with `fusion.attention.{heads, layers, window, ffn_ratio, relative_position, modality_embedding}` |
+| Controlled configs | [configs/attention/](configs/attention/) | `base.yaml` (128 × 128 BEV) + `concat.yaml`, `fixed_weight.yaml`, `attention.yaml`, which differ only in `fusion.type` |
+| Profiling | [scripts/profile_attention.py](scripts/profile_attention.py) | Variants and an attention sweep: fusion-module timing, full train step and inference, peak VRAM, analytic attention cost |
+| Visualizations | [scripts/visualize_attention.py](scripts/visualize_attention.py) | Attention heatmaps, query attention maps, features before and after, detection comparison, evolution GIF, accuracy vs latency, attention statistics |
+
+### Architecture
+
+```
+ LiDAR pillars ─ pillar net ─ BEV backbone ─ x_L (192 ch) ─ 1×1 proj ─ e_L (32) ──────────────┐ queries
+ RGB layer2 ─── 1×1 proj ─ lift (stereo depth) ─ scatter-mean ─ x_R ─ 1×1 proj ─ e_R (32) ─┐   │
+ depth CNN ──── 1×1 proj ─ lift (stereo depth) ─ scatter-mean ─ x_D ─ 1×1 proj ─ e_D (32) ─┤   │
+                                                       masks μ_R, μ_D (valid cells) ───────┤   │
+                                                                                           ▼   ▼
+  ┌──────────────────────── AttentionBlock × L (default L = 1) ────────────────────────────────────┐
+  │ q = LN_q(x)              k, v = LN_kv(e_m) + m_m    (m ∈ {RGB, depth}, modality embedding)    │
+  │ partition into 4×4 windows → 16 queries attend to 2 × 16 keys of the SAME window              │
+  │ scores + relative-position bias B[Δy, Δx];  invalid keys → −∞;  no valid key → output 0       │
+  │ x ← x + W_O·Attn          (residual LiDAR pathway)                                            │
+  │ x ← x + FFN(LN(x))        (32 → 64 → 32, GELU)                                                │
+  └───────────────────────────────────────────────────────────────────────────────────────────────┘
+                                         ▼
+               Conv3×3-BN-ReLU (32 → 64) → Conv3×3-BN-ReLU (64 → 64)
+                                         ▼
+                      Center head (unchanged) → heatmap + 8 box channels
+```
+
+The BEV is 128 × 128 cells at r = 0.32 m (x ∈ [0, 40.96) m, y ∈ [−20.48, 20.48) m), so there are
+32 × 32 = 1,024 windows of 16 cells.
+
+### Equations
+
+**Tokens.** Each BEV cell is a token. Window n contains the cells i = (i_y, i_x) with
+⌊i_y / w⌋ = n_y and ⌊i_x / w⌋ = n_x. The maps are zero-padded to a multiple of w, and padded key
+cells are invalid. For layer input x (the LiDAR embedding in the first layer) and camera
+embeddings e_m with validity masks μ_m:
+
+$$
+q_{i} = \mathrm{LN}_{q}(x_{i}) W_{Q}, \qquad
+k_{m,j} = \left( \mathrm{LN}_{kv}(e_{m,j}) + \mathbf{m}_{m} \right) W_{K}, \qquad
+v_{m,j} = \left( \mathrm{LN}_{kv}(e_{m,j}) + \mathbf{m}_{m} \right) W_{V}
+$$
+
+Here **m**_m ∈ ℝ^E is a learned modality embedding, and W_Q, W_K, W_V are shared across modalities.
+
+**Scores with relative position.** For head h (d = E / h_total channels per head) and a query i
+and key j in the same window, the in-window offset Δ(i, j) = (i_y − j_y, i_x − j_x) indexes a
+learned (2w − 1)² table:
+
+$$
+s^{h}_{i,(m,j)} = \frac{q^{h}_{i} \cdot k^{h}_{m,j}}{\sqrt{d}} + B^{h}\left[ \Delta(i, j) \right]
+$$
+
+The same geometric bias applies to every key modality, because all modalities share one BEV grid.
+
+**Masked softmax over both modalities of the window** (M = 2 modalities, T = w² cells each):
+
+$$
+a^{h}_{i,(m,j)} = \frac{\mu_{m,j} \exp \left( s^{h}_{i,(m,j)} \right)}{\sum_{m'} \sum_{j'} \mu_{m',j'} \exp \left( s^{h}_{i,(m',j')} \right)}
+$$
+
+**Output with fallback.** Let χ_n = 1 if window n has at least one valid camera key, otherwise 0:
+
+$$
+o_{i} = \chi_{n(i)} W_{O} \left[ \sum_{m,j} a^{h}_{i,(m,j)} v^{h}_{m,j} \right]_{h=1..h_{total}}
+$$
+
+For a fully masked window the implementation unmasks its scores before the softmax and then
+multiplies by χ = 0. The softmax never sees a row of −∞, so there is no NaN, and the output is
+**exactly zero** (tested).
+
+**Residual block:**
+
+$$
+x \leftarrow x + o, \qquad x \leftarrow x + W_{2} \mathrm{GELU} \left( W_{1} \mathrm{LN}(x) \right)
+$$
+
+With no valid camera key anywhere, the fusion therefore reduces to the LiDAR pathway
+x + FFN(LN(x)), followed by the output convolutions (tested exactly against this formula).
+
+### Computational complexity
+
+For N = H·W cells, window w (T = w² tokens), M key modalities, h heads, E channels, per layer:
+
+| | Score entries | Matmul FLOPs (QKᵀ + AV) | Score memory, fp32, 128 × 128, h = 2, M = 2 |
+|---|---|---|---|
+| **Local windows (this phase)** | N · M · T · h | 4 · N · M · T · E | **4 MB** (w = 4), 16 MB (w = 8) |
+| Global attention (never run) | N² · M · h | 4 · N² · M · E | **4,096 MB**: more than the whole 4 GB GPU for one layer's scores |
+
+The cost is linear in N, and global attention is N / T times more expensive: 1,024× for w = 4
+and 256× for w = 8. Projections and the FFN are O(N · E²), the same as a 1 × 1 convolution.
+
+### Controlled comparison protocol
+
+All three variants share the same setup:
+- **Data:** the same 3,667 training frames and 3,814 val frames (drive-aware split, no shared drive), with the same augmentation and seed.
+- **Initialisation:** the same Phase 4 LiDAR checkpoint; 141 tensors are loaded, and the fusion layers and the head's first conv start fresh.
+- **Training:** the same schedule (6 epochs of AdamW with OneCycle, lr 1e-3, accumulation 4, batch 1).
+- **Model:** the same embedding width (E = 32), the same 64-channel head input and the same head.
+- **Range:** the same 128 × 128 BEV range, which is smaller than Phase 5's 144 × 144, so the numbers are **not comparable to the Phase 5 table**.
+
+Fusion-module parameter budgets are comparable: concat 102,528, fixed weight 63,936 and attention
+72,706. Of the full detector's 2.23–2.26 M parameters, all but these are shared.
+
+### Results (full val split, 3,814 frames, Car, AP|R40, reduced 40.96 m range)
+
+| Fusion | 3D easy | **3D mod.** | 3D hard | BEV easy | BEV mod. | BEV hard | 3D mod. @0.5 |
+|---|---|---|---|---|---|---|---|
+| Concatenation | 68.36 | 60.02 | 53.55 | 90.60 | 85.10 | 79.54 | 91.47 |
+| Fixed weight | 69.96 | 58.65 | 53.43 | **91.18** | **87.22** | **79.81** | 93.21 |
+| **Local cross-attention** | **70.70** | **60.69** | **54.02** | 91.11 | 86.78 | 79.62 | **93.31** |
+
+What the numbers do and don't show:
+- **Attention is best on all 3D IoU-0.7 metrics**, but the margins are small:
+  - +0.67 3D moderate over concatenation and +2.04 over fixed weight;
+  - +2.34 / +0.74 3D easy;
+  - +0.47 / +0.59 3D hard.
+- **Fixed weight is best on BEV AP** (+2.1 BEV moderate over concat). Attention is between the
+  two, and its BEV numbers are within 0.45 of fixed weight's.
+- **Each number is one training run.** Run-to-run variance wasn't measured. In Phase 5 the
+  per-variant differences were of the same size (about 0.3–1.9 points), so **none of these gaps
+  is established**. The honest summary: on this setup local cross-attention is *at least as good
+  as* the two baselines, at a small latency cost. It is not shown to be better.
+- **The ranking shifted with more val data.** On the 1,000-frame training-time subset, the final
+  epochs scored 57.71 / 59.54 / 59.66 (concat / fixed / attention). On the full split concat
+  overtakes fixed weight, which shows how noisy differences under 2 points are.
+
+**What the attention does** (100 val frames, `results/detection/p6_attention/attention_statistics.json`):
+
+| Quantity | Value |
+|---|---|
+| Head-grid cells whose window has a valid camera key | 29.9% |
+| LiDAR-occupied cells with camera keys (the rest use the LiDAR fallback) | 84.5% |
+| Attention mass on RGB keys, LiDAR-occupied cells (rest: depth keys) | 56.1% |
+| Mean attention entropy (max log 32 = 3.47 nats) | 2.64 nats |
+| Mean ‖after − before‖ on covered / fallback LiDAR cells | 1.65 / 1.11 |
+
+The trained block uses both camera modalities, slightly preferring RGB. It is moderately selective
+(entropy is well below uniform). It changes covered cells about 50% more than fallback cells, where
+only the FFN acts.
+
+### GPU, latency and memory (GTX 1650 Ti, FP32, batch 1)
+
+Variants (`results/benchmarks/phase_06_attention_profile.json`). Worst-case val frame 000005,
+7,366 pillars:
+
+| Fusion | Fusion params | Fusion fwd (median of 100) | Fusion fwd + bwd | Train step (min of 40) | Train peak alloc. / reserved | Training throughput | Inference per frame† | Inference peak |
+|---|---|---|---|---|---|---|---|---|
+| Concatenation | 102,528 | 1.63 ms | 6.39 ms | 50.9 ms | 274 / 318 MB | 12.3–13.7 fr/s | 50.9 ms (23.4 + 22.0 + 5.5) | 158 MB |
+| Fixed weight | 63,936 | 1.71 ms | 5.45 ms | 49.4 ms | 269 / 296 MB | 11.4–13.1 fr/s | 53.6 ms (26.4 + 21.8 + 5.5) | 158 MB |
+| **Attention** | 72,706 | **4.97 ms** | **13.64 ms** | 58.3 ms | 315 / 338 MB | 11.1–11.5 fr/s | 55.0 ms (23.7 + 25.7 + 5.7) | 159 MB |
+
+† Median of 49 val frames from each evaluation: CPU prep + GPU forward + decode/NMS.
+
+**Attention costs about +3.3 ms of fusion forward time and +7 ms per training step**, with
++41 MB of allocated training memory. A training run took 45 min, against 40–43 min for the
+baselines.
+
+**Larger configurations** were profiled because memory allows them (all fit easily); only the
+default config was trained:
+
+| Heads | Layers | Window | E | Fusion params | Fusion fwd | Fusion fwd + bwd | Train step (min) | Train peak alloc. / reserved | Score entries per layer | Global / local |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **2** | **1** | **4** | **32** | 72,706 | 5.03 ms | 13.67 ms | 58.7 ms | 315 / 336 MB | 1.05 M | 1,024× |
+| 4 | 1 | 4 | 32 | 72,804 | 5.62 ms | 15.69 ms | 61.5 ms | 323 / 336 MB | 2.10 M | 1,024× |
+| 2 | 2 | 4 | 32 | 81,476 | 8.54 ms | 22.93 ms | 67.7 ms | 355 / 378 MB | 1.05 M | 1,024× |
+| 2 | 1 | 8 | 32 | 73,058 | 7.02 ms | 15.16 ms | 60.3 ms | 338 / 364 MB | 4.19 M | 256× |
+| 2 | 1 | 2 | 32 | 72,626 | 4.64 ms | 13.87 ms | 60.5 ms | 309 / 336 MB | 0.26 M | 4,096× |
+| 2 | 1 | 4 | 64 | 128,674 | 6.95 ms | 19.90 ms | 67.4 ms | 383 / 400 MB | 1.05 M | 1,024× |
+| 4 | 2 | 8 | 64 | 164,104 | 17.09 ms | 43.61 ms | 91.7 ms | 568 / 622 MB | 8.39 M | 256× |
+
+- **Latency grows with layers and embedding width.** Heads and window size matter less. The
+  largest config (4 heads, 2 layers, 8 × 8, E = 64) raises the fusion cost 3.4×, yet still
+  uses only 622 MB.
+- **Measurement noise:** full-model latency on this WSL2 GPU varies by up to about 25% between
+  identical runs; the default config gave 25.5 and 31.4 ms minimum inference in two rows. The
+  fusion-module medians (CUDA events, 100 iterations) are the reliable comparison.
+
+### Visualizations (`results/visualizations/phase_06/`)
+
+| File | Shows |
+|---|---|
+| `attention_maps_000008.png` | Lifted image colours; per-query **attention mass on RGB vs depth keys** (cross-modal heatmap); attention entropy; windows with valid camera keys vs **LiDAR-only fallback** cells |
+| `query_attention_000008.png` | Four LiDAR queries at ground-truth car centres: their 4 × 4 attention weights over the window's RGB keys (top) and depth keys (bottom), with LiDAR points and the GT box |
+| `features_before_after_000008.png` | LiDAR query embedding **before** and **after** attention + FFN (PCA), the per-cell update norm, and the fused 64-channel output |
+| `detection_comparison_{000008,000113,000531}.png` | Concat vs fixed weight vs attention: predictions and GT on the image and in BEV |
+| `attention_evolution.gif` | The same frame and queries after each of the 6 training epochs: RGB-vs-depth attention, predicted heatmap and query windows |
+| `accuracy_vs_latency.png` | 3D and BEV moderate AP vs measured inference latency for the three variants |
+| `results/detection/p6_*/pr_curves_latest.png` | Per-run precision–recall curves |
+
+### Commands
+
+```bash
+source scripts/activate_env.sh
+# the three controlled experiments, each followed by a full-val evaluation (~2.5 h in total)
+CONFIG_DIR=configs/attention PREFIX=p6_ bash scripts/run_fusion_experiments.sh concat fixed_weight attention
+# or one at a time:
+python -m argus_bev.training.train_detector --config configs/attention/attention.yaml --root data/kitti_native/object
+python scripts/evaluate_detector.py --checkpoint checkpoints/p6_attention/latest.pt --root data/kitti_native/object
+# other configurations, via overrides:
+python -m argus_bev.training.train_detector --config configs/attention/attention.yaml --root data/kitti_native/object \
+    --set fusion.attention.heads=4 fusion.attention.layers=2 fusion.attention.window=8 experiment.name=p6_attention_h4l2w8 \
+    --out-dir checkpoints/p6_attention_h4l2w8
+python scripts/profile_attention.py          # variants + attention sweep: latency, VRAM, analytic cost (~3 min)
+python scripts/visualize_attention.py        # all Phase 6 figures, GIF and attention statistics (~1 min)
+pytest -q                                     # 212 tests, ~3.5 min
+```
+
+### Tests
+
+| File | Covers |
+|---|---|
+| `tests/unit/test_attention_fusion.py` | Relative-position index; **output shapes** and attention weights summing to 1; equality with a naive single-window implementation; **invalid keys get zero weight and don't affect the output**; **fully masked windows (one window, and all windows) give exact zeros, zero attention weights and no NaN**; locality (windows don't interact); padding for non-divisible maps; layers and attention-map extraction; **no valid camera → output equals the LiDAR residual pathway**; **non-zero, finite gradients for Q/K projections, the relative-position table, the modality embeddings and the RGB and LiDAR inputs**; finite outputs for inputs scaled by 10⁴; **deterministic inference**; **memory**: fwd + bwd at 128 × 128 under 150 MB (CUDA) |
+| `tests/unit/test_fusion_detector.py` | All fusion variants, including `attention/attention`: shapes, finite outputs and gradients; attention detector without any camera input falls back to LiDAR and stays finite |
+
+Result: **212/212 pass on CUDA; 208 pass + 4 skipped (CUDA-only) with the GPU hidden.**
+
+### Known limitations
+
+- **Single runs.** Run-to-run variance isn't measured, and the 0.5–2-point differences between
+  fusion types aren't established.
+- **Only the default config was trained.** The sweep measures cost, not accuracy.
+- **Windows are non-overlapping and not shifted.** A car straddling a window border sees only the
+  camera evidence of its own window (1.28 m windows; cars are about 4 m). Shifted windows or more
+  layers would add cross-window context.
+- **Keys exist only where stereo depth is valid.** About 15% of LiDAR-occupied cells get no
+  camera key and use the fallback. Lifting errors (wrong depth) put camera evidence in the wrong
+  window, and attention can't fix that.
+- **No reliability or uncertainty modelling yet.** Attention weights are learned similarity, not
+  calibrated sensor confidence.
+- **Reduced range (40.96 m), Car only, our evaluator.**
+
+---
+
 ## Coordinate conventions (summary)
 
 | Frame | Axes |
@@ -1033,15 +1550,19 @@ specification: [docs/coordinate_frames.md](docs/coordinate_frames.md).
 argus_bev/
   benchmark/        synthetic BEV workload (sizing proxy)
   calibration/      KITTI calibration parsing + validation
-  datasets/         KITTI object dataset (lazy frames, labels, splits, consecutive stereo sequences)
+  bev/              common BEV grid, image->BEV lifting, mean/max aggregation with counts
+  datasets/         KITTI object dataset (lazy frames, labels, splits, consecutive stereo sequences),
+                    LiDAR detection samples, fusion samples (cached camera inputs, augmentation-consistent)
   depth/            SGBM stereo depth, LR check, masks, rectification validation
   features/         image/depth preprocessing (intrinsics-consistent resizing), extraction pipeline, cache
   geometry/         frames, transforms, projection, boxes, rotated BEV/3D IoU, BEV grid + rasterisation
   evaluation/       decoding, class-aware rotated NMS, KITTI-style AP|R40
+  fusion/           concat-and-conv, fixed-weight and local cross-modal attention BEV fusion
   losses/           focal heatmap loss, masked box regression
   models/encoders/  frozen ResNet-18 RGB encoder, trainable depth CNN
   models/lidar/     pillarization, pillar feature net, scatter, BEV backbone, detector
   models/heads/     center head and target assignment
+  models/fusion_detector.py  LiDAR + RGB + depth BEV fusion detector
   ops/              window partitioning + windowed cross-attention
   training/         detector training loop (accumulation, OOM handling, checkpoints, resume)
   utils/            config, seed, device/VRAM cap, logging, profiling, metadata, remote zip
@@ -1052,11 +1573,15 @@ configs/
   experiments/smoke.yaml
   features/kitti.yaml  feature extraction + stereo settings
   detection/        pillars_car.yaml (reduced range, trained), pillars_car_full.yaml (KITTI range, profiled)
+  fusion/           base.yaml + lidar_only / lidar_rgb / lidar_rgb_depth / lidar_rgb_depth_fixed
+  attention/        base.yaml (128x128 BEV) + concat / fixed_weight / attention (Phase 6 controlled comparison)
   splits/           deterministic KITTI train/val frame lists
 scripts/            activate_env.sh, check_environment.py, benchmark_gpu.py, visualize_conventions.py,
                     download_kitti.py, validate_kitti.py, visualize_kitti.py,
                     cache_features.py, evaluate_stereo.py, benchmark_features.py, visualize_features.py,
-                    prepare_lidar_cache.py, profile_detector.py, evaluate_detector.py, visualize_detector.py
+                    prepare_lidar_cache.py, profile_detector.py, evaluate_detector.py, visualize_detector.py,
+                    profile_fusion.py, visualize_fusion.py, run_fusion_experiments.sh,
+                    profile_attention.py, visualize_attention.py
 tests/              unit/ + integration/ + fixtures/ (two verbatim KITTI text files)
 docs/               coordinate_frames.md
 results/            environment/, benchmarks/, kitti/, features/, detection/, visualizations/phase_XX/

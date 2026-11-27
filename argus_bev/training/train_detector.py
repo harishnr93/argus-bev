@@ -29,6 +29,29 @@ from argus_bev.evaluation.decode import decode_detections
 from argus_bev.evaluation.kitti_eval import evaluate, prepare_frame
 from argus_bev.losses.detection import detection_loss
 from argus_bev.models.lidar.detector import PillarDetector
+
+
+def build_model(cfg: Mapping[str, Any]) -> torch.nn.Module:
+    if cfg["model"].get("type", "pillars") == "fusion":
+        from argus_bev.models.fusion_detector import FusionDetector
+        return FusionDetector(cfg)
+    return PillarDetector(cfg)
+
+
+def build_dataset(root: Path, ids: list[str], cfg: Mapping[str, Any], train: bool, seed: int) -> KittiLidarDetection:
+    if cfg["model"].get("type", "pillars") == "fusion":
+        from argus_bev.datasets.kitti_fusion import KittiFusionDetection
+        return KittiFusionDetection(root, ids, cfg, train=train, seed=seed)
+    return KittiLidarDetection(root, ids, cfg, train=train, seed=seed)
+
+
+def load_pretrained(model: torch.nn.Module, path: Path) -> dict[str, list[str]]:
+    """Load every tensor whose name and shape match; report what was loaded, skipped and left new."""
+    src = torch.load(path, map_location="cpu", weights_only=False)["model"]
+    dst = model.state_dict()
+    ok = {k: v for k, v in src.items() if k in dst and dst[k].shape == v.shape}
+    model.load_state_dict(ok, strict=False)
+    return {"loaded": sorted(ok), "skipped_shape_or_name": sorted(set(src) - set(ok)), "newly_initialised": sorted(set(dst) - set(ok))}
 from argus_bev.utils.config import load_config, save_config
 from argus_bev.utils.device import apply_vram_budget, select_device
 from argus_bev.utils.logging import get_logger
@@ -64,9 +87,16 @@ class Trainer:
         self.cfg, self.root, self.out_dir, self.device = cfg, root, out_dir, device
         t = cfg["train"]
         self.seed = int(cfg["experiment"]["seed"])
-        self.model = PillarDetector(cfg).to(device)
-        self.train_ds = KittiLidarDetection(root, train_ids, cfg, train=True, seed=self.seed)
-        self.val_ds = KittiLidarDetection(root, val_ids, cfg, train=False, seed=self.seed)
+        self.model = build_model(cfg)
+        self.init_report = None
+        if t.get("init_from"):
+            init = Path(t["init_from"])
+            self.init_report = load_pretrained(self.model, init if init.is_absolute() else REPO_ROOT / init)
+            log.info("initialised %d tensors from %s; %d new", len(self.init_report["loaded"]), t["init_from"],
+                     len(self.init_report["newly_initialised"]))
+        self.model.to(device)
+        self.train_ds = build_dataset(root, train_ids, cfg, True, self.seed)
+        self.val_ds = build_dataset(root, val_ids, cfg, False, self.seed)
         self.accum = int(t["grad_accumulation_steps"])
         self.steps_per_epoch = math.ceil(len(self.train_ds) / self.accum)
         self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=float(t["lr"]), weight_decay=float(t["weight_decay"]))
@@ -229,6 +259,8 @@ class Trainer:
                      f"{rec['ap'][self.cfg['evaluation']['best_metric']]:.2f}" if "ap" in rec else "-")
             self.epoch += 1
             self.save("latest.pt")
+            if t.get("save_every_epoch", False):
+                self.save(f"epoch_{self.epoch - 1:02d}.pt")
             if rec.get("is_best"):
                 self.save("best.pt")
             write_json({"history": self.history, "best": self.best, "best_epoch": self.best_epoch}, self.out_dir / "history.json")

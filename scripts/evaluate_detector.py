@@ -1,8 +1,9 @@
 #!/usr/bin/env python
 """Evaluate a trained pillar detector on the full val split and measure inference cost per stage.
 
-Outputs: results/detection/<run>/eval_<checkpoint>.json (AP|R40 for BEV/3D x easy/moderate/hard x
-IoU 0.7/0.5, per-stage latency, peak GPU memory), predictions_<checkpoint>.npz, and PR-curve plots.
+Outputs in results/detection/<run>/: eval_<checkpoint>.json (AP|R40 for BEV/3D x easy/moderate/hard
+x IoU 0.7/0.5, per-stage latency, peak GPU memory), predictions_<checkpoint>.npz and
+pr_curves_<checkpoint>.png (each run writes only into its own folder).
 
     python scripts/evaluate_detector.py --checkpoint checkpoints/pillars_car_r46/best.pt
 """
@@ -20,9 +21,9 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from argus_bev.datasets.kitti_lidar import KittiLidarDetection, collate, to_device  # noqa: E402
+from argus_bev.datasets.kitti_lidar import collate, to_device  # noqa: E402
 from argus_bev.evaluation.decode import decode_detections  # noqa: E402
-from argus_bev.training.train_detector import Trainer, frame_ids  # noqa: E402
+from argus_bev.training.train_detector import Trainer, build_dataset, frame_ids  # noqa: E402
 from argus_bev.utils.device import apply_vram_budget, describe_environment, select_device  # noqa: E402
 from argus_bev.utils.logging import get_logger  # noqa: E402
 from argus_bev.utils.metadata import build_run_metadata, write_json  # noqa: E402
@@ -32,7 +33,7 @@ log = get_logger("evaluate_detector")
 
 def stage_latency(trainer: Trainer, ids: list[str], n: int = 50) -> dict[str, float]:
     """Median per-stage latency on ``n`` val frames: CPU preprocessing, GPU forward, decode + NMS."""
-    ds = KittiLidarDetection(trainer.root, ids[:n], trainer.cfg, train=False)
+    ds = build_dataset(trainer.root, ids[:n], trainer.cfg, False, 0)
     d = trainer.cfg["decode"]
     model, dev = trainer.model.eval(), trainer.device
     prep, fwd, dec = [], [], []
@@ -113,7 +114,7 @@ def main() -> int:
     for k in ("3d_easy_iou0.7", "3d_moderate_iou0.7", "3d_hard_iou0.7", "bev_moderate_iou0.7", "3d_moderate_iou0.5"):
         log.info("%-22s %.2f", k, res["ap"][k])
     log.info("stages: %s", report["stages"])
-    plot_pr(res["ap_details"], REPO_ROOT / "results/visualizations/phase_04" / f"pr_curves_{name}.png",
+    plot_pr(res["ap_details"], out_dir / f"pr_curves_{name}.png",
             f"{cfg['experiment']['name']} ({name}, epoch {ck['epoch'] - 1}) on {len(val_ids)} val frames; KITTI-style, reduced range")
     return 0
 

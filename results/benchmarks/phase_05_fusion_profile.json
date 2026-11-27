@@ -1,0 +1,294 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3290.8,
+    "bf16_supported": true
+  },
+  "frames": [
+    "000000",
+    "000001",
+    "000002",
+    "000003",
+    "000004",
+    "000005",
+    "000006",
+    "000008",
+    "000011",
+    "000012",
+    "000013",
+    "000015",
+    "000017",
+    "000021",
+    "000022",
+    "000023",
+    "000025",
+    "000026",
+    "000027",
+    "000028"
+  ],
+  "variants": [
+    {
+      "variant": "lidar_only",
+      "embed": 32,
+      "parameters": 2170921,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 49.116886138916016,
+        "latency_ms_min": 46.47324752807617,
+        "peak_allocated_mb": 326.0087890625,
+        "peak_reserved_mb": 428.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 18.595180702209472,
+        "latency_ms_min": 17.468992233276367,
+        "peak_allocated_mb": 235.58447265625,
+        "peak_reserved_mb": 270.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "variant": "lidar_rgb",
+      "embed": 32,
+      "parameters": 2204457,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 62.96412200927735,
+        "latency_ms_min": 56.87500762939453,
+        "peak_allocated_mb": 346.90185546875,
+        "peak_reserved_mb": 410.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 33.041494369506836,
+        "latency_ms_min": 30.481151580810547,
+        "peak_allocated_mb": 237.2587890625,
+        "peak_reserved_mb": 266.0,
+        "status": "ok",
+        "error": null
+      },
+      "camera_branch": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 6.613606405258179,
+        "latency_ms_min": 5.589216232299805,
+        "peak_allocated_mb": 122.4833984375,
+        "peak_reserved_mb": 166.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "variant": "lidar_rgb_depth",
+      "embed": 32,
+      "parameters": 2259769,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 68.15781326293946,
+        "latency_ms_min": 65.72271728515625,
+        "peak_allocated_mb": 375.7783203125,
+        "peak_reserved_mb": 462.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 30.271216011047365,
+        "latency_ms_min": 28.452863693237305,
+        "peak_allocated_mb": 238.13623046875,
+        "peak_reserved_mb": 262.0,
+        "status": "ok",
+        "error": null
+      },
+      "camera_branch": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 14.201132583618165,
+        "latency_ms_min": 12.062591552734375,
+        "peak_allocated_mb": 132.13232421875,
+        "peak_reserved_mb": 168.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "variant": "lidar_rgb_depth_fixed",
+      "embed": 32,
+      "parameters": 2221177,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 70.81353530883788,
+        "latency_ms_min": 65.64230346679688,
+        "peak_allocated_mb": 370.31982421875,
+        "peak_reserved_mb": 410.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 30.46728935241699,
+        "latency_ms_min": 29.325632095336914,
+        "peak_allocated_mb": 237.546875,
+        "peak_reserved_mb": 262.0,
+        "status": "ok",
+        "error": null
+      },
+      "camera_branch": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 12.942943859100343,
+        "latency_ms_min": 10.892767906188965,
+        "peak_allocated_mb": 131.54296875,
+        "peak_reserved_mb": 168.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "variant": "lidar_rgb_depth",
+      "embed": 64,
+      "parameters": 2389369,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 108.07428817749023,
+        "latency_ms_min": 81.44281768798828,
+        "peak_allocated_mb": 417.55322265625,
+        "peak_reserved_mb": 498.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 54.34586753845215,
+        "latency_ms_min": 34.3614387512207,
+        "peak_allocated_mb": 240.10693359375,
+        "peak_reserved_mb": 266.0,
+        "status": "ok",
+        "error": null
+      },
+      "camera_branch": {
+        "device": "cuda",
+        "iterations": 10,
+        "latency_ms_mean": 31.722550201416016,
+        "latency_ms_min": 29.97657585144043,
+        "peak_allocated_mb": 152.27880859375,
+        "peak_reserved_mb": 172.0,
+        "status": "ok",
+        "error": null
+      }
+    }
+  ],
+  "lifting_alignment": {
+    "frames": 20,
+    "lifted_samples_median": 20067.5,
+    "stereo_cells_median": 2177.5,
+    "lidar_cells_median": 2229.0,
+    "lift_cpu_ms_median": 3.0088749990682118,
+    "alignment_aligned_mean": 0.5834642887115479,
+    "alignment_control_mean": 0.2945942167192698,
+    "alignment_aligned_per_frame": [
+      0.838681697845459,
+      0.5531669855117798,
+      0.5362318754196167,
+      0.6915113925933838,
+      0.541106104850769,
+      0.5646369457244873,
+      0.5659911036491394,
+      0.5680250525474548,
+      0.4563918709754944,
+      0.4345393478870392,
+      0.6146789193153381,
+      0.6199460625648499,
+      0.4122367203235626,
+      0.5540715456008911,
+      0.5801559686660767,
+      0.5817230343818665,
+      0.612169623374939,
+      0.5754762887954712,
+      0.5791990160942078,
+      0.7893462181091309
+    ],
+    "alignment_control_per_frame": [
+      0.3809954822063446,
+      0.5167388916015625,
+      0.23353293538093567,
+      0.0951903834939003,
+      0.16898362338542938,
+      0.3279930055141449,
+      0.15402476489543915,
+      0.25506865978240967,
+      0.21888412535190582,
+      0.1357766091823578,
+      0.4197724461555481,
+      0.43703198432922363,
+      0.37800800800323486,
+      0.43425214290618896,
+      0.24624855816364288,
+      0.3552251160144806,
+      0.21400777995586395,
+      0.3593156039714813,
+      0.23180751502513885,
+      0.3290266990661621
+    ],
+    "rule": "share of stereo-observed cells that also contain LiDAR points (augmented samples)"
+  },
+  "cache": {
+    "bytes_per_array": {
+      "rgb_layer2": 479232,
+      "rgb_layer3": 239616,
+      "depth": 239616,
+      "confidence": 239616,
+      "invalid_reason": 119808,
+      "P2": 96,
+      "src_hw": 8
+    },
+    "fusion_bytes_per_frame": 1078368,
+    "cache_file_mb_per_frame": 1.2586135864257812,
+    "cached_frames": 7481,
+    "fov_lidar_mb_per_frame": 0.2823611755371094,
+    "projected_gb_all_training_frames": 11.245581625133752
+  },
+  "metadata": {
+    "timestamp_utc": "2026-11-27T17:31:29+00:00",
+    "git": {
+      "commit": "533e820ec22a3c29544dd2e50aefb4457360155e",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 2954.8,
+      "bf16_supported": true
+    }
+  }
+}

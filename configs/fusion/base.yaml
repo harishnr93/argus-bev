@@ -1,0 +1,24 @@
+# Phase 5 fusion baselines. Every variant: same reduced range / grid / LiDAR branch as Phase 4,
+# initialised from the Phase 4 LiDAR checkpoint, same schedule and split; only the inputs differ.
+_base_: ../detection/pillars_car.yaml
+
+model:
+  type: fusion
+
+fusion:
+  type: concat                 # concat | fixed_weight
+  modalities: [lidar, rgb, depth]
+  embed_channels: 32           # common embedding E (64 profiled separately)
+  out_channels: 64             # fused BEV channels into the head
+  pixel_step: 2                # lift every 2nd pixel of the 192 x 624 network image (<= 29,952 samples)
+  reduce: mean                 # mean | max per BEV cell
+  min_depth: 2.0
+  depth_channels: [16, 32, 32]
+  weights: {lidar: 0.5, rgb: 0.25, depth: 0.25}   # fixed_weight only
+  feature_cache_dir: data/kitti_native/cache/features/kitti_rgb_stereo_192x624
+  allow_missing_camera: false
+
+train:
+  epochs: 6                    # same for every variant; fine-tuning from the Phase 4 LiDAR checkpoint
+  lr: 0.001
+  init_from: checkpoints/pillars_car_r46/latest.pt

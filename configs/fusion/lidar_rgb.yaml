@@ -1,0 +1,7 @@
+_base_: base.yaml
+experiment:
+  name: fusion_lidar_rgb
+fusion:
+  modalities: [lidar, rgb]
+paths:
+  output_dir: checkpoints/fusion_lidar_rgb

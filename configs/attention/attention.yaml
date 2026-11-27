@@ -1,0 +1,9 @@
+_base_: base.yaml
+experiment:
+  name: p6_attention
+fusion:
+  type: attention
+paths:
+  output_dir: checkpoints/p6_attention
+train:
+  save_every_epoch: true       # per-epoch checkpoints for the attention-evolution GIF

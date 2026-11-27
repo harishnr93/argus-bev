@@ -1,0 +1,914 @@
+{
+ "summary": {
+  "covered_cells": 0.298759765625,
+  "lidar_cells_with_camera_keys": 0.8449072319290666,
+  "rgb_mass": 0.56108495590269,
+  "entropy": 2.6409666419493543,
+  "update_norm_covered": 1.6497330713272094,
+  "update_norm_fallback": 1.1065825253725052,
+  "frames": 100,
+  "entropy_max": 3.4657359027997265
+ },
+ "per_frame": [
+  {
+   "frame": "000000",
+   "covered_cells": 0.1171875,
+   "lidar_cells_with_camera_keys": 0.8366782006920416,
+   "rgb_mass": 0.5812708382965416,
+   "entropy": 2.8600992989796463,
+   "update_norm_covered": 1.6882588863372803,
+   "update_norm_fallback": 1.0763881206512451
+  },
+  {
+   "frame": "000070",
+   "covered_cells": 0.12890625,
+   "lidar_cells_with_camera_keys": 0.8440559440559441,
+   "rgb_mass": 0.5784394462047378,
+   "entropy": 2.8148986722382023,
+   "update_norm_covered": 1.6679036617279053,
+   "update_norm_fallback": 1.0815260410308838
+  },
+  {
+   "frame": "000145",
+   "covered_cells": 0.435546875,
+   "lidar_cells_with_camera_keys": 0.7804054054054054,
+   "rgb_mass": 0.5581229114558274,
+   "entropy": 2.540572904701873,
+   "update_norm_covered": 1.6020855903625488,
+   "update_norm_fallback": 1.1297059059143066
+  },
+  {
+   "frame": "000233",
+   "covered_cells": 0.3701171875,
+   "lidar_cells_with_camera_keys": 0.9027977044476327,
+   "rgb_mass": 0.5666487343997106,
+   "entropy": 2.7309213759030526,
+   "update_norm_covered": 1.7392386198043823,
+   "update_norm_fallback": 1.04957115650177
+  },
+  {
+   "frame": "000310",
+   "covered_cells": 0.2060546875,
+   "lidar_cells_with_camera_keys": 0.7597195666029318,
+   "rgb_mass": 0.5442236321384475,
+   "entropy": 2.566196631115155,
+   "update_norm_covered": 1.5838465690612793,
+   "update_norm_fallback": 1.0391876697540283
+  },
+  {
+   "frame": "000388",
+   "covered_cells": 0.4951171875,
+   "lidar_cells_with_camera_keys": 0.8639927623642943,
+   "rgb_mass": 0.5362423704868836,
+   "entropy": 2.5472883289813164,
+   "update_norm_covered": 1.6283478736877441,
+   "update_norm_fallback": 1.0616010427474976
+  },
+  {
+   "frame": "000461",
+   "covered_cells": 0.453125,
+   "lidar_cells_with_camera_keys": 0.8780156303092083,
+   "rgb_mass": 0.5679761730826491,
+   "entropy": 2.676604980631694,
+   "update_norm_covered": 1.6801810264587402,
+   "update_norm_fallback": 1.0686134099960327
+  },
+  {
+   "frame": "000538",
+   "covered_cells": 0.537109375,
+   "lidar_cells_with_camera_keys": 0.8688729316266001,
+   "rgb_mass": 0.5541709638031703,
+   "entropy": 2.5737935992783023,
+   "update_norm_covered": 1.668075442314148,
+   "update_norm_fallback": 1.0727752447128296
+  },
+  {
+   "frame": "000614",
+   "covered_cells": 0.2734375,
+   "lidar_cells_with_camera_keys": 0.8600114744693058,
+   "rgb_mass": 0.5554735528142394,
+   "entropy": 2.5395928451504366,
+   "update_norm_covered": 1.6132066249847412,
+   "update_norm_fallback": 1.1496307849884033
+  },
+  {
+   "frame": "000676",
+   "covered_cells": 0.4541015625,
+   "lidar_cells_with_camera_keys": 0.8495475113122172,
+   "rgb_mass": 0.5860409255768265,
+   "entropy": 2.574488674594305,
+   "update_norm_covered": 1.775410771369934,
+   "update_norm_fallback": 1.1814311742782593
+  },
+  {
+   "frame": "000750",
+   "covered_cells": 0.33984375,
+   "lidar_cells_with_camera_keys": 0.7817531305903399,
+   "rgb_mass": 0.4922709451387349,
+   "entropy": 2.676081881970508,
+   "update_norm_covered": 1.6003055572509766,
+   "update_norm_fallback": 0.9976349472999573
+  },
+  {
+   "frame": "000821",
+   "covered_cells": 0.169921875,
+   "lidar_cells_with_camera_keys": 0.7593103448275862,
+   "rgb_mass": 0.5545367134581036,
+   "entropy": 2.7269221007769806,
+   "update_norm_covered": 1.6175930500030518,
+   "update_norm_fallback": 1.0160976648330688
+  },
+  {
+   "frame": "000894",
+   "covered_cells": 0.32421875,
+   "lidar_cells_with_camera_keys": 0.8965999068467629,
+   "rgb_mass": 0.5477419840515434,
+   "entropy": 2.609399639135831,
+   "update_norm_covered": 1.6259970664978027,
+   "update_norm_fallback": 1.1245990991592407
+  },
+  {
+   "frame": "000969",
+   "covered_cells": 0.2705078125,
+   "lidar_cells_with_camera_keys": 0.913365259033522,
+   "rgb_mass": 0.5493917000418737,
+   "entropy": 2.8475850127331976,
+   "update_norm_covered": 1.6750560998916626,
+   "update_norm_fallback": 1.1353062391281128
+  },
+  {
+   "frame": "001035",
+   "covered_cells": 0.279296875,
+   "lidar_cells_with_camera_keys": 0.8529055690072639,
+   "rgb_mass": 0.5768950030768146,
+   "entropy": 2.367893109556798,
+   "update_norm_covered": 1.6756006479263306,
+   "update_norm_fallback": 1.1509002447128296
+  },
+  {
+   "frame": "001110",
+   "covered_cells": 0.3701171875,
+   "lidar_cells_with_camera_keys": 0.793613707165109,
+   "rgb_mass": 0.5821386361759708,
+   "entropy": 2.6460525711104492,
+   "update_norm_covered": 1.6706712245941162,
+   "update_norm_fallback": 1.0575472116470337
+  },
+  {
+   "frame": "001177",
+   "covered_cells": 0.443359375,
+   "lidar_cells_with_camera_keys": 0.8247460087082729,
+   "rgb_mass": 0.5093712167649661,
+   "entropy": 2.5306158183274476,
+   "update_norm_covered": 1.5487542152404785,
+   "update_norm_fallback": 1.03434419631958
+  },
+  {
+   "frame": "001245",
+   "covered_cells": 0.451171875,
+   "lidar_cells_with_camera_keys": 0.8667563930013459,
+   "rgb_mass": 0.5134655076964116,
+   "entropy": 2.6438622227089006,
+   "update_norm_covered": 1.5697325468063354,
+   "update_norm_fallback": 1.034831166267395
+  },
+  {
+   "frame": "001314",
+   "covered_cells": 0.1279296875,
+   "lidar_cells_with_camera_keys": 0.8334509527170078,
+   "rgb_mass": 0.5864145758543653,
+   "entropy": 2.8406892601561484,
+   "update_norm_covered": 1.7051814794540405,
+   "update_norm_fallback": 1.0848337411880493
+  },
+  {
+   "frame": "001390",
+   "covered_cells": 0.4375,
+   "lidar_cells_with_camera_keys": 0.8109356950327301,
+   "rgb_mass": 0.49443131774409205,
+   "entropy": 2.6107735370921725,
+   "update_norm_covered": 1.5539195537567139,
+   "update_norm_fallback": 1.0660815238952637
+  },
+  {
+   "frame": "001458",
+   "covered_cells": 0.263671875,
+   "lidar_cells_with_camera_keys": 0.8676184295911745,
+   "rgb_mass": 0.5673149097919821,
+   "entropy": 2.4974516777289653,
+   "update_norm_covered": 1.6247892379760742,
+   "update_norm_fallback": 1.1548590660095215
+  },
+  {
+   "frame": "001521",
+   "covered_cells": 0.224609375,
+   "lidar_cells_with_camera_keys": 0.8804953560371517,
+   "rgb_mass": 0.554495941004002,
+   "entropy": 2.6589412584837984,
+   "update_norm_covered": 1.661760687828064,
+   "update_norm_fallback": 1.1022275686264038
+  },
+  {
+   "frame": "001598",
+   "covered_cells": 0.37109375,
+   "lidar_cells_with_camera_keys": 0.8839084166397936,
+   "rgb_mass": 0.5882116678921422,
+   "entropy": 2.6904944534264357,
+   "update_norm_covered": 1.821346402168274,
+   "update_norm_fallback": 1.162847876548767
+  },
+  {
+   "frame": "001692",
+   "covered_cells": 0.302734375,
+   "lidar_cells_with_camera_keys": 0.7973997833152763,
+   "rgb_mass": 0.5785722109232692,
+   "entropy": 2.633622119999558,
+   "update_norm_covered": 1.6419575214385986,
+   "update_norm_fallback": 1.1781798601150513
+  },
+  {
+   "frame": "001777",
+   "covered_cells": 0.134765625,
+   "lidar_cells_with_camera_keys": 0.8655172413793103,
+   "rgb_mass": 0.5745055026504623,
+   "entropy": 2.8713485312651827,
+   "update_norm_covered": 1.691292405128479,
+   "update_norm_fallback": 1.0357563495635986
+  },
+  {
+   "frame": "001853",
+   "covered_cells": 0.18359375,
+   "lidar_cells_with_camera_keys": 0.8554517133956386,
+   "rgb_mass": 0.5581906937328639,
+   "entropy": 2.9409993608676857,
+   "update_norm_covered": 1.6522338390350342,
+   "update_norm_fallback": 1.1626250743865967
+  },
+  {
+   "frame": "001924",
+   "covered_cells": 0.1982421875,
+   "lidar_cells_with_camera_keys": 0.9405052974735126,
+   "rgb_mass": 0.5498455314795314,
+   "entropy": 2.6854535905285974,
+   "update_norm_covered": 1.5995020866394043,
+   "update_norm_fallback": 1.152807354927063
+  },
+  {
+   "frame": "002000",
+   "covered_cells": 0.484375,
+   "lidar_cells_with_camera_keys": 0.8247347237467983,
+   "rgb_mass": 0.5372838750018837,
+   "entropy": 2.5873816847642543,
+   "update_norm_covered": 1.6036001443862915,
+   "update_norm_fallback": 1.1048725843429565
+  },
+  {
+   "frame": "002064",
+   "covered_cells": 0.2978515625,
+   "lidar_cells_with_camera_keys": 0.9038272816486752,
+   "rgb_mass": 0.5687651961847703,
+   "entropy": 2.6329597163860496,
+   "update_norm_covered": 1.6881028413772583,
+   "update_norm_fallback": 1.2249282598495483
+  },
+  {
+   "frame": "002133",
+   "covered_cells": 0.4013671875,
+   "lidar_cells_with_camera_keys": 0.8199016269390844,
+   "rgb_mass": 0.549505170034163,
+   "entropy": 2.6699300004856124,
+   "update_norm_covered": 1.6076393127441406,
+   "update_norm_fallback": 1.1436123847961426
+  },
+  {
+   "frame": "002208",
+   "covered_cells": 0.4248046875,
+   "lidar_cells_with_camera_keys": 0.8314494680851063,
+   "rgb_mass": 0.5763913909943759,
+   "entropy": 2.5511647128000683,
+   "update_norm_covered": 1.6713836193084717,
+   "update_norm_fallback": 1.1598844528198242
+  },
+  {
+   "frame": "002282",
+   "covered_cells": 0.1533203125,
+   "lidar_cells_with_camera_keys": 0.789405684754522,
+   "rgb_mass": 0.588055553856731,
+   "entropy": 2.500708307308768,
+   "update_norm_covered": 1.61215341091156,
+   "update_norm_fallback": 1.0975017547607422
+  },
+  {
+   "frame": "002369",
+   "covered_cells": 0.2646484375,
+   "lidar_cells_with_camera_keys": 0.8211159737417943,
+   "rgb_mass": 0.5864514980929284,
+   "entropy": 2.693282625899166,
+   "update_norm_covered": 1.7006752490997314,
+   "update_norm_fallback": 1.1196256875991821
+  },
+  {
+   "frame": "002457",
+   "covered_cells": 0.4716796875,
+   "lidar_cells_with_camera_keys": 0.8853733000277546,
+   "rgb_mass": 0.5608139112825304,
+   "entropy": 2.614211600009924,
+   "update_norm_covered": 1.6595110893249512,
+   "update_norm_fallback": 1.167418122291565
+  },
+  {
+   "frame": "002522",
+   "covered_cells": 0.3134765625,
+   "lidar_cells_with_camera_keys": 0.8651509212073697,
+   "rgb_mass": 0.5779221047629152,
+   "entropy": 2.7768936734097975,
+   "update_norm_covered": 1.7288092374801636,
+   "update_norm_fallback": 1.0707212686538696
+  },
+  {
+   "frame": "002597",
+   "covered_cells": 0.3251953125,
+   "lidar_cells_with_camera_keys": 0.7574559827524254,
+   "rgb_mass": 0.5799094612305485,
+   "entropy": 2.639260154719371,
+   "update_norm_covered": 1.7328060865402222,
+   "update_norm_fallback": 1.150151014328003
+  },
+  {
+   "frame": "002673",
+   "covered_cells": 0.23046875,
+   "lidar_cells_with_camera_keys": 0.9454277286135693,
+   "rgb_mass": 0.5656949574833913,
+   "entropy": 2.7167439140879233,
+   "update_norm_covered": 1.628879189491272,
+   "update_norm_fallback": 1.244714379310608
+  },
+  {
+   "frame": "002745",
+   "covered_cells": 0.306640625,
+   "lidar_cells_with_camera_keys": 0.8778661675245671,
+   "rgb_mass": 0.5367312512036834,
+   "entropy": 2.620595172492426,
+   "update_norm_covered": 1.5747215747833252,
+   "update_norm_fallback": 1.0019718408584595
+  },
+  {
+   "frame": "002828",
+   "covered_cells": 0.4755859375,
+   "lidar_cells_with_camera_keys": 0.8612790327712376,
+   "rgb_mass": 0.5119316687454454,
+   "entropy": 2.617812685874894,
+   "update_norm_covered": 1.6117053031921387,
+   "update_norm_fallback": 0.9715167880058289
+  },
+  {
+   "frame": "002892",
+   "covered_cells": 0.16796875,
+   "lidar_cells_with_camera_keys": 0.7247409326424871,
+   "rgb_mass": 0.5919459557511958,
+   "entropy": 2.492089722761626,
+   "update_norm_covered": 1.6316502094268799,
+   "update_norm_fallback": 1.1012312173843384
+  },
+  {
+   "frame": "002971",
+   "covered_cells": 0.236328125,
+   "lidar_cells_with_camera_keys": 0.8120805369127517,
+   "rgb_mass": 0.5753867838456164,
+   "entropy": 2.5128682281718406,
+   "update_norm_covered": 1.6738754510879517,
+   "update_norm_fallback": 1.1539337635040283
+  },
+  {
+   "frame": "003054",
+   "covered_cells": 0.390625,
+   "lidar_cells_with_camera_keys": 0.8656945510360706,
+   "rgb_mass": 0.5086927894661402,
+   "entropy": 2.609970873895478,
+   "update_norm_covered": 1.524003267288208,
+   "update_norm_fallback": 1.042443871498108
+  },
+  {
+   "frame": "003117",
+   "covered_cells": 0.15234375,
+   "lidar_cells_with_camera_keys": 0.8272506082725061,
+   "rgb_mass": 0.5995500713002448,
+   "entropy": 2.5264892692659418,
+   "update_norm_covered": 1.7133506536483765,
+   "update_norm_fallback": 0.9883814454078674
+  },
+  {
+   "frame": "003205",
+   "covered_cells": 0.1494140625,
+   "lidar_cells_with_camera_keys": 0.8506304558680893,
+   "rgb_mass": 0.6069468823574832,
+   "entropy": 2.4388557104319504,
+   "update_norm_covered": 1.738297939300537,
+   "update_norm_fallback": 1.1595709323883057
+  },
+  {
+   "frame": "003279",
+   "covered_cells": 0.3681640625,
+   "lidar_cells_with_camera_keys": 0.8386709367493995,
+   "rgb_mass": 0.5445818715135351,
+   "entropy": 2.709673595741427,
+   "update_norm_covered": 1.6346937417984009,
+   "update_norm_fallback": 1.0769264698028564
+  },
+  {
+   "frame": "003369",
+   "covered_cells": 0.287109375,
+   "lidar_cells_with_camera_keys": 0.8595238095238096,
+   "rgb_mass": 0.5618103973134072,
+   "entropy": 2.5395513088997053,
+   "update_norm_covered": 1.6307405233383179,
+   "update_norm_fallback": 1.128416895866394
+  },
+  {
+   "frame": "003439",
+   "covered_cells": 0.1572265625,
+   "lidar_cells_with_camera_keys": 0.8352578906851424,
+   "rgb_mass": 0.5789529755642887,
+   "entropy": 2.5722367400947252,
+   "update_norm_covered": 1.6433417797088623,
+   "update_norm_fallback": 0.983390212059021
+  },
+  {
+   "frame": "003510",
+   "covered_cells": 0.4072265625,
+   "lidar_cells_with_camera_keys": 0.8631790744466801,
+   "rgb_mass": 0.5773259836546469,
+   "entropy": 2.6019633462842156,
+   "update_norm_covered": 1.7100872993469238,
+   "update_norm_fallback": 1.179131269454956
+  },
+  {
+   "frame": "003576",
+   "covered_cells": 0.123046875,
+   "lidar_cells_with_camera_keys": 0.840027700831025,
+   "rgb_mass": 0.5717733930381781,
+   "entropy": 2.867763957747328,
+   "update_norm_covered": 1.6925760507583618,
+   "update_norm_fallback": 1.0859235525131226
+  },
+  {
+   "frame": "003655",
+   "covered_cells": 0.3349609375,
+   "lidar_cells_with_camera_keys": 0.8253164556962025,
+   "rgb_mass": 0.5553465977402553,
+   "entropy": 2.6595368480085106,
+   "update_norm_covered": 1.6979401111602783,
+   "update_norm_fallback": 1.1374741792678833
+  },
+  {
+   "frame": "003733",
+   "covered_cells": 0.2099609375,
+   "lidar_cells_with_camera_keys": 0.8725934314835787,
+   "rgb_mass": 0.5825320310711783,
+   "entropy": 2.7330750238191457,
+   "update_norm_covered": 1.7348859310150146,
+   "update_norm_fallback": 1.0807993412017822
+  },
+  {
+   "frame": "003791",
+   "covered_cells": 0.4736328125,
+   "lidar_cells_with_camera_keys": 0.8194233687405159,
+   "rgb_mass": 0.49674207213576194,
+   "entropy": 2.5496921755925372,
+   "update_norm_covered": 1.5449180603027344,
+   "update_norm_fallback": 1.072465419769287
+  },
+  {
+   "frame": "003877",
+   "covered_cells": 0.4638671875,
+   "lidar_cells_with_camera_keys": 0.8329549140447616,
+   "rgb_mass": 0.5695747553698742,
+   "entropy": 2.5928352609787404,
+   "update_norm_covered": 1.6405041217803955,
+   "update_norm_fallback": 1.1799715757369995
+  },
+  {
+   "frame": "003947",
+   "covered_cells": 0.1201171875,
+   "lidar_cells_with_camera_keys": 0.8408617095205003,
+   "rgb_mass": 0.5807393517622278,
+   "entropy": 2.8576181973800185,
+   "update_norm_covered": 1.6908464431762695,
+   "update_norm_fallback": 1.0851727724075317
+  },
+  {
+   "frame": "004024",
+   "covered_cells": 0.216796875,
+   "lidar_cells_with_camera_keys": 0.8410423452768729,
+   "rgb_mass": 0.5932060830543247,
+   "entropy": 2.5658436386184484,
+   "update_norm_covered": 1.634890079498291,
+   "update_norm_fallback": 1.147161841392517
+  },
+  {
+   "frame": "004092",
+   "covered_cells": 0.279296875,
+   "lidar_cells_with_camera_keys": 0.8586206896551725,
+   "rgb_mass": 0.5561876104897764,
+   "entropy": 2.521507141021999,
+   "update_norm_covered": 1.6139708757400513,
+   "update_norm_fallback": 1.121817708015442
+  },
+  {
+   "frame": "004163",
+   "covered_cells": 0.248046875,
+   "lidar_cells_with_camera_keys": 0.898236092265943,
+   "rgb_mass": 0.5421015854778607,
+   "entropy": 2.7274688067888206,
+   "update_norm_covered": 1.578637957572937,
+   "update_norm_fallback": 1.038393259048462
+  },
+  {
+   "frame": "004238",
+   "covered_cells": 0.205078125,
+   "lidar_cells_with_camera_keys": 0.8601662887377173,
+   "rgb_mass": 0.5961742542278159,
+   "entropy": 2.6107988310404946,
+   "update_norm_covered": 1.646220326423645,
+   "update_norm_fallback": 1.0939701795578003
+  },
+  {
+   "frame": "004321",
+   "covered_cells": 0.1748046875,
+   "lidar_cells_with_camera_keys": 0.8021697511167837,
+   "rgb_mass": 0.572261305607399,
+   "entropy": 2.764355348800987,
+   "update_norm_covered": 1.6482075452804565,
+   "update_norm_fallback": 1.1797926425933838
+  },
+  {
+   "frame": "004390",
+   "covered_cells": 0.4423828125,
+   "lidar_cells_with_camera_keys": 0.8126810428065658,
+   "rgb_mass": 0.5684000063296591,
+   "entropy": 2.6283544075607073,
+   "update_norm_covered": 1.6741385459899902,
+   "update_norm_fallback": 1.1333673000335693
+  },
+  {
+   "frame": "004450",
+   "covered_cells": 0.4228515625,
+   "lidar_cells_with_camera_keys": 0.8617410387710315,
+   "rgb_mass": 0.536452927024235,
+   "entropy": 2.6717763085215527,
+   "update_norm_covered": 1.6102510690689087,
+   "update_norm_fallback": 1.0709072351455688
+  },
+  {
+   "frame": "004532",
+   "covered_cells": 0.1982421875,
+   "lidar_cells_with_camera_keys": 0.9213649851632048,
+   "rgb_mass": 0.5715504937269837,
+   "entropy": 2.6694966757403096,
+   "update_norm_covered": 1.593113660812378,
+   "update_norm_fallback": 1.1507927179336548
+  },
+  {
+   "frame": "004597",
+   "covered_cells": 0.1298828125,
+   "lidar_cells_with_camera_keys": 0.8924652523774689,
+   "rgb_mass": 0.5742968090977825,
+   "entropy": 2.862877567478868,
+   "update_norm_covered": 1.7009739875793457,
+   "update_norm_fallback": 1.0743128061294556
+  },
+  {
+   "frame": "004679",
+   "covered_cells": 0.1240234375,
+   "lidar_cells_with_camera_keys": 0.8292852185981957,
+   "rgb_mass": 0.5838942642740624,
+   "entropy": 2.894962974821673,
+   "update_norm_covered": 1.675114631652832,
+   "update_norm_fallback": 1.0815248489379883
+  },
+  {
+   "frame": "004741",
+   "covered_cells": 0.1640625,
+   "lidar_cells_with_camera_keys": 0.9454995871180842,
+   "rgb_mass": 0.5995994599625534,
+   "entropy": 2.7627098864863533,
+   "update_norm_covered": 1.7145668268203735,
+   "update_norm_fallback": 1.0687381029129028
+  },
+  {
+   "frame": "004818",
+   "covered_cells": 0.265625,
+   "lidar_cells_with_camera_keys": 0.8688427299703264,
+   "rgb_mass": 0.5722970574727801,
+   "entropy": 2.5359266484817846,
+   "update_norm_covered": 1.6267791986465454,
+   "update_norm_fallback": 1.1844184398651123
+  },
+  {
+   "frame": "004897",
+   "covered_cells": 0.3583984375,
+   "lidar_cells_with_camera_keys": 0.8352895148669797,
+   "rgb_mass": 0.5197887161716086,
+   "entropy": 2.711618053633938,
+   "update_norm_covered": 1.5431734323501587,
+   "update_norm_fallback": 1.1385332345962524
+  },
+  {
+   "frame": "004961",
+   "covered_cells": 0.24609375,
+   "lidar_cells_with_camera_keys": 0.887114537444934,
+   "rgb_mass": 0.5884111390803484,
+   "entropy": 2.616052133928982,
+   "update_norm_covered": 1.7454105615615845,
+   "update_norm_fallback": 1.197280764579773
+  },
+  {
+   "frame": "005036",
+   "covered_cells": 0.216796875,
+   "lidar_cells_with_camera_keys": 0.8816442239546421,
+   "rgb_mass": 0.5595643581684763,
+   "entropy": 2.5523921330594175,
+   "update_norm_covered": 1.6109892129898071,
+   "update_norm_fallback": 1.141662359237671
+  },
+  {
+   "frame": "005122",
+   "covered_cells": 0.3994140625,
+   "lidar_cells_with_camera_keys": 0.8966172557962752,
+   "rgb_mass": 0.5402569973958958,
+   "entropy": 2.697432037681379,
+   "update_norm_covered": 1.6082392930984497,
+   "update_norm_fallback": 1.0123845338821411
+  },
+  {
+   "frame": "005199",
+   "covered_cells": 0.23046875,
+   "lidar_cells_with_camera_keys": 0.8770161290322581,
+   "rgb_mass": 0.5820586548968293,
+   "entropy": 2.719341464768881,
+   "update_norm_covered": 1.6933332681655884,
+   "update_norm_fallback": 1.2323088645935059
+  },
+  {
+   "frame": "005284",
+   "covered_cells": 0.4521484375,
+   "lidar_cells_with_camera_keys": 0.8597256857855362,
+   "rgb_mass": 0.5373532430601777,
+   "entropy": 2.532838620240054,
+   "update_norm_covered": 1.5956953763961792,
+   "update_norm_fallback": 1.0603218078613281
+  },
+  {
+   "frame": "005361",
+   "covered_cells": 0.3046875,
+   "lidar_cells_with_camera_keys": 0.7126878713736455,
+   "rgb_mass": 0.6077384642814526,
+   "entropy": 2.6285367240620454,
+   "update_norm_covered": 1.8246735334396362,
+   "update_norm_fallback": 1.1818538904190063
+  },
+  {
+   "frame": "005436",
+   "covered_cells": 0.291015625,
+   "lidar_cells_with_camera_keys": 0.8778666666666667,
+   "rgb_mass": 0.5543756560486982,
+   "entropy": 2.6761469760251075,
+   "update_norm_covered": 1.606505036354065,
+   "update_norm_fallback": 1.0190895795822144
+  },
+  {
+   "frame": "005517",
+   "covered_cells": 0.509765625,
+   "lidar_cells_with_camera_keys": 0.8452343504246619,
+   "rgb_mass": 0.5539721380080439,
+   "entropy": 2.6067568869851625,
+   "update_norm_covered": 1.6559568643569946,
+   "update_norm_fallback": 1.1538403034210205
+  },
+  {
+   "frame": "005597",
+   "covered_cells": 0.3349609375,
+   "lidar_cells_with_camera_keys": 0.8687206965840589,
+   "rgb_mass": 0.583963889729177,
+   "entropy": 2.748298590240243,
+   "update_norm_covered": 1.826804757118225,
+   "update_norm_fallback": 1.1784074306488037
+  },
+  {
+   "frame": "005671",
+   "covered_cells": 0.38671875,
+   "lidar_cells_with_camera_keys": 0.8465152701644479,
+   "rgb_mass": 0.5455369194633535,
+   "entropy": 2.6309492885790746,
+   "update_norm_covered": 1.5691180229187012,
+   "update_norm_fallback": 1.1579893827438354
+  },
+  {
+   "frame": "005746",
+   "covered_cells": 0.12890625,
+   "lidar_cells_with_camera_keys": 0.8355681016231475,
+   "rgb_mass": 0.577050198775691,
+   "entropy": 2.805908071179245,
+   "update_norm_covered": 1.672109603881836,
+   "update_norm_fallback": 1.0647916793823242
+  },
+  {
+   "frame": "005837",
+   "covered_cells": 0.2578125,
+   "lidar_cells_with_camera_keys": 0.9024122807017544,
+   "rgb_mass": 0.5594952508608018,
+   "entropy": 2.7566040389665276,
+   "update_norm_covered": 1.6348919868469238,
+   "update_norm_fallback": 1.1026262044906616
+  },
+  {
+   "frame": "005897",
+   "covered_cells": 0.169921875,
+   "lidar_cells_with_camera_keys": 0.7970830691185796,
+   "rgb_mass": 0.5758587101099505,
+   "entropy": 2.5374319164546217,
+   "update_norm_covered": 1.7282421588897705,
+   "update_norm_fallback": 1.1767984628677368
+  },
+  {
+   "frame": "005972",
+   "covered_cells": 0.375,
+   "lidar_cells_with_camera_keys": 0.8398791540785498,
+   "rgb_mass": 0.5463143008218395,
+   "entropy": 2.582503750200507,
+   "update_norm_covered": 1.6089897155761719,
+   "update_norm_fallback": 1.127637505531311
+  },
+  {
+   "frame": "006037",
+   "covered_cells": 0.28125,
+   "lidar_cells_with_camera_keys": 0.8412177985948478,
+   "rgb_mass": 0.581112789019179,
+   "entropy": 2.6655267164409824,
+   "update_norm_covered": 1.7039270401000977,
+   "update_norm_fallback": 1.1220985651016235
+  },
+  {
+   "frame": "006128",
+   "covered_cells": 0.2255859375,
+   "lidar_cells_with_camera_keys": 0.8613968597726043,
+   "rgb_mass": 0.5540611425298778,
+   "entropy": 2.7544524596593125,
+   "update_norm_covered": 1.6202795505523682,
+   "update_norm_fallback": 1.082256555557251
+  },
+  {
+   "frame": "006211",
+   "covered_cells": 0.2470703125,
+   "lidar_cells_with_camera_keys": 0.7819397993311037,
+   "rgb_mass": 0.5476204933673526,
+   "entropy": 2.417542858089108,
+   "update_norm_covered": 1.526373028755188,
+   "update_norm_fallback": 1.067683458328247
+  },
+  {
+   "frame": "006291",
+   "covered_cells": 0.2685546875,
+   "lidar_cells_with_camera_keys": 0.7891464104013567,
+   "rgb_mass": 0.5600856960161368,
+   "entropy": 2.4642099028074296,
+   "update_norm_covered": 1.606009840965271,
+   "update_norm_fallback": 1.020035982131958
+  },
+  {
+   "frame": "006377",
+   "covered_cells": 0.421875,
+   "lidar_cells_with_camera_keys": 0.8556876061120543,
+   "rgb_mass": 0.5164204997912286,
+   "entropy": 2.6288959522805517,
+   "update_norm_covered": 1.631227970123291,
+   "update_norm_fallback": 1.0083554983139038
+  },
+  {
+   "frame": "006446",
+   "covered_cells": 0.478515625,
+   "lidar_cells_with_camera_keys": 0.8343236630548759,
+   "rgb_mass": 0.5136964957260616,
+   "entropy": 2.5144534733538153,
+   "update_norm_covered": 1.5563881397247314,
+   "update_norm_fallback": 1.0560168027877808
+  },
+  {
+   "frame": "006518",
+   "covered_cells": 0.2705078125,
+   "lidar_cells_with_camera_keys": 0.8546458141674333,
+   "rgb_mass": 0.5793857011298446,
+   "entropy": 2.488980833308689,
+   "update_norm_covered": 1.6505180597305298,
+   "update_norm_fallback": 1.1602176427841187
+  },
+  {
+   "frame": "006592",
+   "covered_cells": 0.333984375,
+   "lidar_cells_with_camera_keys": 0.8771670970121727,
+   "rgb_mass": 0.581915819251407,
+   "entropy": 2.6448395249345307,
+   "update_norm_covered": 1.803038477897644,
+   "update_norm_fallback": 1.1597914695739746
+  },
+  {
+   "frame": "006665",
+   "covered_cells": 0.306640625,
+   "lidar_cells_with_camera_keys": 0.7982359426681367,
+   "rgb_mass": 0.605597802617932,
+   "entropy": 2.5514663861272084,
+   "update_norm_covered": 1.830642819404602,
+   "update_norm_fallback": 1.1930005550384521
+  },
+  {
+   "frame": "006731",
+   "covered_cells": 0.2568359375,
+   "lidar_cells_with_camera_keys": 0.7794871794871795,
+   "rgb_mass": 0.582832102663815,
+   "entropy": 2.468327263615241,
+   "update_norm_covered": 1.6743656396865845,
+   "update_norm_fallback": 1.0724517107009888
+  },
+  {
+   "frame": "006801",
+   "covered_cells": 0.46875,
+   "lidar_cells_with_camera_keys": 0.8343822457767472,
+   "rgb_mass": 0.5542297109269395,
+   "entropy": 2.5337085377109956,
+   "update_norm_covered": 1.6268497705459595,
+   "update_norm_fallback": 1.1162432432174683
+  },
+  {
+   "frame": "006872",
+   "covered_cells": 0.1787109375,
+   "lidar_cells_with_camera_keys": 0.8829457364341086,
+   "rgb_mass": 0.5678100956177062,
+   "entropy": 2.7199728487352197,
+   "update_norm_covered": 1.5930911302566528,
+   "update_norm_fallback": 1.1431629657745361
+  },
+  {
+   "frame": "006961",
+   "covered_cells": 0.40234375,
+   "lidar_cells_with_camera_keys": 0.8055084745762712,
+   "rgb_mass": 0.5156640054551255,
+   "entropy": 2.5574780039132614,
+   "update_norm_covered": 1.552607774734497,
+   "update_norm_fallback": 1.0807833671569824
+  },
+  {
+   "frame": "007046",
+   "covered_cells": 0.1943359375,
+   "lidar_cells_with_camera_keys": 0.7598705501618123,
+   "rgb_mass": 0.5391445853438044,
+   "entropy": 2.703270649889665,
+   "update_norm_covered": 1.5377745628356934,
+   "update_norm_fallback": 1.1647567749023438
+  },
+  {
+   "frame": "007109",
+   "covered_cells": 0.19921875,
+   "lidar_cells_with_camera_keys": 0.8344733242134063,
+   "rgb_mass": 0.5961228652078597,
+   "entropy": 2.4622940381530856,
+   "update_norm_covered": 1.64247465133667,
+   "update_norm_fallback": 1.1513808965682983
+  },
+  {
+   "frame": "007177",
+   "covered_cells": 0.26171875,
+   "lidar_cells_with_camera_keys": 0.8762769580022701,
+   "rgb_mass": 0.5422967215276135,
+   "entropy": 2.7001069301613874,
+   "update_norm_covered": 1.627354383468628,
+   "update_norm_fallback": 1.0725841522216797
+  },
+  {
+   "frame": "007244",
+   "covered_cells": 0.3759765625,
+   "lidar_cells_with_camera_keys": 0.8299406276505513,
+   "rgb_mass": 0.5469846374749772,
+   "entropy": 2.578850624874409,
+   "update_norm_covered": 1.604654312133789,
+   "update_norm_fallback": 1.0960417985916138
+  },
+  {
+   "frame": "007308",
+   "covered_cells": 0.1318359375,
+   "lidar_cells_with_camera_keys": 0.8627586206896551,
+   "rgb_mass": 0.5803827944514658,
+   "entropy": 2.864698126114053,
+   "update_norm_covered": 1.6844606399536133,
+   "update_norm_fallback": 1.0529438257217407
+  },
+  {
+   "frame": "007373",
+   "covered_cells": 0.484375,
+   "lidar_cells_with_camera_keys": 0.8162040510127532,
+   "rgb_mass": 0.4972095820395386,
+   "entropy": 2.570892178645248,
+   "update_norm_covered": 1.5563244819641113,
+   "update_norm_fallback": 1.0736629962921143
+  }
+ ]
+}
