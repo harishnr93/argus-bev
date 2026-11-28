@@ -8,10 +8,10 @@ in every cell. It is built and measured on a **4 GB GTX 1650 Ti** at batch size 
 was measured on that hardware with the scripts in this repository: KITTI-style AP|R40 from our own
 evaluator on a reduced range (not the official devkit), single training runs unless stated otherwise.
 
-| | | |
-|:-:|:-:|:-:|
-| <img src="results/visualizations/phase_07/sensor_dropout.gif" width="300"><br><sub>Sensor dropout: detections and per-cell modality weights ([Phase 7](docs/phases/phase_07_reliability.md))</sub> | <img src="results/visualizations/phase_06/attention_evolution.gif" width="300"><br><sub>Local cross-modal attention during training ([Phase 6](docs/phases/phase_06_attention.md))</sub> | <img src="results/visualizations/phase_05/lifting_sweep.gif" width="300"><br><sub>Stereo pixels lifted into the BEV grid ([Phase 5](docs/phases/phase_05_bev_fusion.md))</sub> |
-| <img src="results/visualizations/phase_04/detections.gif" width="300"><br><sub>LiDAR-only pillar detector ([Phase 4](docs/phases/phase_04_lidar_detector.md))</sub> | <img src="results/visualizations/phase_03/depth_sequence.gif" width="300"><br><sub>SGBM stereo depth with LR check ([Phase 3](docs/phases/phase_03_features.md))</sub> | <img src="results/visualizations/phase_02/kitti_frames.gif" width="300"><br><sub>Validated LiDAR–camera geometry ([Phase 2](docs/phases/phase_02_kitti_geometry.md))</sub> |
+<p align="center">
+  <img src="results/visualizations/phase_07/sensor_dropout.gif" width="100%" alt="Sensor dropout: detections and per-cell modality weights"><br>
+  <sub>Sensor dropout on real KITTI frames: detections and learned per-cell modality weights (<a href="docs/phases/phase_07_reliability.md">Phase 7</a>)</sub>
+</p>
 
 ## Phases
 
@@ -31,22 +31,44 @@ run-to-run variance could explain, unless a confidence interval says otherwise.
 
 ## Architecture
 
-```
-LiDAR ──────── pillars ─ PillarNet ─ BEV backbone ─────────────── LiDAR BEV (queries) ──┐
-RGB ────────── frozen ResNet-18 ─┐                                                       │
-Stereo pair ── SGBM + LR check ──┴─ lift valid pixels by stereo depth ─ RGB / depth BEV ─┤
-                                                                                         ▼
-      quality cues + embeddings ─► reliability net ─► masked softmax over valid modalities
-                                                                │  w_m(cell)
-                                                                ▼
-      4×4 window cross-attention (keys biased by log w, update gated by w) + LiDAR residual
-                                                                ▼
-                                center head ─► 3D boxes + scores
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" width="640" alt="ARGUS-BEV architecture flowchart">
+</p>
+
+<sub>Source: [docs/assets/architecture.dot](docs/assets/architecture.dot) (`dot -Tsvg docs/assets/architecture.dot -o docs/assets/architecture.svg`).</sub>
 
 Design rules: frozen 2D encoders, no global attention over the dense BEV, no custom CUDA ops,
 missing modalities are masked and never fabricated, and every phase is validated (tests, real-data
 checks, measured GPU numbers) before the next one starts.
+
+## Gallery
+
+All panels are rendered from real KITTI frames by the scripts in `scripts/visualize_*.py`.
+
+<p align="center">
+  <img src="results/visualizations/phase_06/attention_evolution.gif" width="100%" alt="Local cross-modal attention during training"><br>
+  <sub>Local cross-modal attention during training (<a href="docs/phases/phase_06_attention.md">Phase 6</a>)</sub>
+</p>
+
+<p align="center">
+  <img src="results/visualizations/phase_05/lifting_sweep.gif" width="100%" alt="Stereo pixels lifted into the BEV grid"><br>
+  <sub>Stereo pixels lifted into the BEV grid (<a href="docs/phases/phase_05_bev_fusion.md">Phase 5</a>)</sub>
+</p>
+
+<p align="center">
+  <img src="results/visualizations/phase_04/detections.gif" width="100%" alt="LiDAR-only pillar detector"><br>
+  <sub>LiDAR-only pillar detector (<a href="docs/phases/phase_04_lidar_detector.md">Phase 4</a>)</sub>
+</p>
+
+<p align="center">
+  <img src="results/visualizations/phase_03/depth_sequence.gif" width="70%" alt="SGBM stereo depth with LR check"><br>
+  <sub>SGBM stereo depth with left-right consistency check (<a href="docs/phases/phase_03_features.md">Phase 3</a>)</sub>
+</p>
+
+<p align="center">
+  <img src="results/visualizations/phase_02/kitti_frames.gif" width="100%" alt="Validated LiDAR-camera geometry"><br>
+  <sub>Validated LiDAR–camera geometry (<a href="docs/phases/phase_02_kitti_geometry.md">Phase 2</a>)</sub>
+</p>
 
 ## Quick start
 
