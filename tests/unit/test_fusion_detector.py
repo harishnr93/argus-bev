@@ -34,13 +34,19 @@ def sample(cfg, depth_value: float = 12.0, rgb_scale: float = 1.0) -> dict:
             "rgb_feat": (torch.randn(128, 24, 78) * rgb_scale).half(), "depth": torch.full(hw, depth_value),
             "valid": torch.ones(hw, dtype=torch.bool), "confidence": torch.ones(hw),
             "P": resize_projection(CAL.P2, (375, 1242), hw), "T_lidar_from_rect": CAL.T_lidar_from_rect,
-            "presence": torch.tensor([1.0, 1.0, 1.0])}
+            "presence": torch.tensor([1.0, 1.0, 1.0]),
+            "image": torch.randint(0, 256, (3, *hw), generator=torch.Generator().manual_seed(1), dtype=torch.uint8)}
+
+
+NO_ONLINE = ["fusion.online_rgb=false"]          # unit tests use the cached-feature path (no ResNet weights needed)
 
 
 @pytest.mark.parametrize("variant", ["fusion/lidar_only", "fusion/lidar_rgb", "fusion/lidar_rgb_depth",
-                                     "fusion/lidar_rgb_depth_fixed", "attention/attention"])
+                                     "fusion/lidar_rgb_depth_fixed", "attention/attention", "reliability/fixed",
+                                     "reliability/attention", "reliability/reliability", "reliability/reliability_entropy",
+                                     "reliability/reliability_dropout"])
 def test_variants_forward_backward(variant: str) -> None:
-    cfg = load_config(REPO / f"configs/{variant}.yaml", overrides=SMALL)
+    cfg = load_config(REPO / f"configs/{variant}.yaml", overrides=SMALL + NO_ONLINE)
     torch.manual_seed(0)
     model = FusionDetector(cfg)
     batch = collate([sample(cfg), sample(cfg, 8.0)])
@@ -87,3 +93,47 @@ def test_attention_detector_falls_back_without_camera() -> None:
     with torch.no_grad():
         ya, yb = model(collate([a]))["heatmap"], model(collate([b]))["heatmap"]
     assert torch.isfinite(ya).all() and torch.allclose(ya, yb, atol=1e-5)
+
+
+def test_reliability_detector_missing_modalities() -> None:
+    """Missing RGB / depth / both: zero weight for the missing ones, weights sum to 1, finite outputs;
+    with both cameras missing the camera inputs have no effect and LiDAR cells get weight 1."""
+    cfg = load_config(REPO / "configs/reliability/reliability.yaml", overrides=SMALL + NO_ONLINE)
+    torch.manual_seed(0)
+    model = FusionDetector(cfg).eval()
+    for net in model.fusion.reliability.nets.values():
+        torch.nn.init.normal_(net[-1].weight, std=1.0)
+    model.fusion.store_attention = True
+    for pres in ([1.0, 0.0, 1.0], [1.0, 1.0, 0.0], [1.0, 0.0, 0.0]):
+        a, b = sample(cfg), sample(cfg, rgb_scale=50.0, depth_value=5.0)
+        for s in (a, b):
+            s["presence"] = torch.tensor(pres)
+        with torch.no_grad():
+            ya = model(collate([a]))["heatmap"]
+            last = model.fusion.last
+            yb = model(collate([b]))["heatmap"]
+        w = last["weights"]
+        valid = torch.cat([last["valid"][m] for m in last["modalities"]], 1)
+        assert torch.isfinite(ya).all() and torch.isfinite(yb).all()
+        assert torch.allclose(w.sum(1)[valid.any(1)], torch.ones(int(valid.any(1).sum())), atol=1e-6)
+        for k, p in enumerate(pres):
+            if p == 0:
+                assert (w[:, k] == 0).all()
+        if pres == [1.0, 0.0, 0.0]:
+            assert torch.allclose(ya, yb, atol=1e-5)
+            assert (w[:, 0][valid[:, 0]] == 1).all() and (last["gate"] == 0).all()
+
+
+def test_online_rgb_features_match_frozen_encoder() -> None:
+    weights = REPO / "checkpoints/pretrained/resnet18-f37072fd.pth"
+    if not weights.is_file():
+        pytest.skip("ImageNet ResNet-18 weights not downloaded")
+    from argus_bev.models.encoders.rgb import ResNet18Encoder
+    cfg = load_config(REPO / "configs/reliability/reliability.yaml", overrides=SMALL)
+    model = FusionDetector(cfg).eval()
+    batch = collate([sample(cfg)])
+    with torch.no_grad():
+        f = model.rgb_features(batch)
+        ref = ResNet18Encoder(layers=("layer2",)).eval()(batch["image"])["layer2"]
+    assert f.shape == (1, 128, 24, 78) and torch.allclose(f, ref)
+    assert not any(k.startswith("_rgb_encoder") or "stages." in k for k in model.state_dict())   # frozen encoder not saved

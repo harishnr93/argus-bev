@@ -1,0 +1,12 @@
+_base_: base.yaml
+experiment:
+  name: p7_reliability_dropout
+fusion:
+  type: reliability_attention
+paths:
+  output_dir: checkpoints/p7_reliability_dropout
+robustness:
+  train:
+    modality_dropout: 0.2      # complete RGB / depth / camera dropout on 20% of samples
+train:
+  save_every_epoch: true

@@ -20,3 +20,6 @@ cache/
 results/**/*.npy
 results/**/*.npz
 results/**/*.mp4
+
+# local notes / signed dataset download links (contain credentials)
+others_/

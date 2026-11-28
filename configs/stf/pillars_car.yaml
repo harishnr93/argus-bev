@@ -1,0 +1,27 @@
+# Phase 8: LiDAR-only Car detector on Seeing Through Fog (STF / DENSE), same model and BEV range as the
+# KITTI baseline (configs/detection/pillars_car.yaml). Differences are STF geometry only:
+#   * z range shifted down: the HDL64 is ~2.15 m above the road (KITTI 1.73 m), measured on train_clear_day
+#   * camera FOV = rectified left camera 1024 x 1920 (handled by StfLidarDetection)
+#   * official splits by recording; clear weather for training/validation (adverse weather = test only)
+# Results are NOT comparable with KITTI numbers (different sensor rig, labels, classes, splits); see
+# docs/phases/phase_08_stf.md.
+_base_: ../detection/pillars_car.yaml
+
+experiment:
+  name: stf_pillars_car_r46
+
+dataset:
+  name: stf
+  splits:
+    train: [train_clear_day, train_clear_night]
+    val: [val_clear_day, val_clear_night]
+    test: [test_clear_day, test_clear_night]
+
+detection:
+  point_range: [0.0, -23.04, -3.6, 46.08, 23.04, 1.0]
+
+train:
+  val_limit: null             # full clear val (808 frames) every epoch
+
+paths:
+  output_dir: checkpoints/stf_pillars_car_r46

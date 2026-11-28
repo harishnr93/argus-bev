@@ -28,7 +28,7 @@ from argus_bev.models.lidar.detector import grids_from_config
 from argus_bev.models.lidar.pillar_encoder import pillarize
 
 FOV_IMAGE_HW = (370, 1224)
-CAMERA_KEYS = ("rgb_feat", "depth", "valid", "confidence", "P", "T_lidar_from_rect", "presence")
+CAMERA_KEYS = ("rgb_feat", "depth", "valid", "confidence", "P", "T_lidar_from_rect", "presence", "image")
 FOV_CACHE_DIR = "velodyne_fov"   # <root>/training/velodyne_fov/NNNNNN.npy + manifest.json (prepare_lidar_cache.py)
 
 
@@ -88,9 +88,30 @@ class KittiLidarDetection(torch.utils.data.Dataset):
     def __len__(self) -> int:
         return len(self.frame_ids)
 
+    # ---- dataset hooks (overridden by other datasets, e.g. STF in stf_lidar.py)
+    fov_hw: tuple[int, int] = FOV_IMAGE_HW
+
+    def make_frame(self, fid: str) -> KittiFrame:
+        return KittiFrame(fid, self.root)
+
+    def load_points(self, frame: KittiFrame) -> Tensor:
+        """Raw (N, 4) points [x, y, z, reflectance in 0..1] in the LiDAR frame."""
+        return torch.from_numpy(frame.points)
+
+    def cached_points(self, fid: str) -> Tensor:
+        return torch.from_numpy(np.load(self.root / "training" / FOV_CACHE_DIR / f"{fid}.npy"))
+
+    def eval_kwargs(self, frame: KittiFrame) -> dict[str, Any]:
+        """Extra arguments for :func:`argus_bev.evaluation.kitti_eval.prepare_frame`."""
+        return {}
+
     def set_epoch(self, epoch: int) -> None:
         """Augmentation randomness = f(seed, epoch, index): reproducible and different every epoch."""
         self.epoch = epoch
+
+    def degrade_points(self, points: Tensor, i: int) -> Tensor:
+        """Hook for controlled LiDAR degradation (Phase 7 subclasses); identity here."""
+        return points
 
     def gt_boxes(self, frame: KittiFrame) -> tuple[Tensor, Tensor]:
         boxes, names = frame.boxes_lidar(self.classes)
@@ -99,14 +120,14 @@ class KittiLidarDetection(torch.utils.data.Dataset):
 
     def __getitem__(self, i: int) -> dict[str, Any]:
         fid = self.frame_ids[i]
-        frame = KittiFrame(fid, self.root)
+        frame = self.make_frame(fid)
         det = self.cfg["detection"]
         if self.use_fov_cache:                                # already FOV-filtered (deterministic, pre-augmentation)
-            points = torch.from_numpy(np.load(self.root / "training" / FOV_CACHE_DIR / f"{fid}.npy"))
+            points = self.cached_points(fid)
         else:
-            points = torch.from_numpy(frame.points)
+            points = self.load_points(frame)
             if det.get("fov_only", True):
-                points = points[fov_mask(points, frame)]
+                points = points[fov_mask(points, frame, self.fov_hw)]
         boxes, labels = self.gt_boxes(frame)
         gen = None
         M = torch.eye(3, dtype=torch.float64)
@@ -114,6 +135,7 @@ class KittiLidarDetection(torch.utils.data.Dataset):
             rng = np.random.default_rng([self.seed, self.epoch, i])
             points, boxes, M = augment(points, boxes, rng, self.cfg["train"].get("augment", {}), return_matrix=True)
             gen = torch.Generator().manual_seed(int(rng.integers(2**31)))
+        points = self.degrade_points(points, i)
         pillars = pillarize(points, self.pillar_grid, int(det["max_points_per_pillar"]), int(det["max_pillars"]), gen)
         t = build_targets(boxes, labels, self.head_grid, len(self.classes), int(det.get("max_objects", 128)),
                           float(det.get("gaussian_overlap", 0.1)), int(det.get("min_radius", 2)))
@@ -134,8 +156,9 @@ def collate(samples: list[dict[str, Any]]) -> dict[str, Any]:
     for k in ("heatmap", "index", "mask", "reg", "aug_matrix") + CAMERA_KEYS:
         if k in samples[0]:
             out[k] = torch.stack([s[k] for s in samples])
-    for k in ("frame_id", "gt_boxes", "gt_labels", "pillar_stats"):
-        out[k] = [s[k] for s in samples]
+    for k in ("frame_id", "gt_boxes", "gt_labels", "pillar_stats", "corruption"):
+        if k in samples[0]:
+            out[k] = [s[k] for s in samples]
     return out
 
 

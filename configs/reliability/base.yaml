@@ -1,0 +1,28 @@
+# Phase 7 controlled comparison: fixed fusion vs cross-attention vs reliability-guided cross-attention
+# (with and without modality-dropout training). Same 128 x 128 BEV, split, Phase 4 initialisation,
+# 6 epochs, schedule and head as Phase 6. Differences to Phase 6, identical for every variant:
+#   * RGB features are recomputed online from the real (possibly degraded) image by the frozen
+#     ResNet-18 (same weights and preprocessing as the Phase 3 cache);
+#   * controlled sensor degradation during training (40% clean samples, otherwise one corruption
+#     kind at severity 1-3, drawn per sample from (seed, epoch, index)).
+_base_: ../attention/base.yaml
+
+fusion:
+  online_rgb: true
+  reliability:
+    hidden: 16                 # reliability net width per modality
+    entropy_weight: 0.0        # lambda of -lambda * H(w) (regularisation experiment only)
+    key_bias: true             # + log w_m(j) on the attention score of camera key j
+    gate: true                 # scale the attention update by the expected camera weight
+
+robustness:
+  train:
+    enabled: true
+    p_clean: 0.4
+    kinds: [rgb_dark, rgb_blur, depth_noise, depth_invalid, lidar_dropout]
+    severities: [1, 2, 3]
+    modality_dropout: 0.0      # variant D: 0.2
+    drop_kinds: [rgb, depth, camera]
+
+runtime:
+  num_workers: 4             # image decoding + degradation per sample (~90 ms)

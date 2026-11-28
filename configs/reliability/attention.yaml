@@ -1,0 +1,7 @@
+_base_: base.yaml
+experiment:
+  name: p7_attention
+fusion:
+  type: attention
+paths:
+  output_dir: checkpoints/p7_attention

@@ -62,8 +62,14 @@ class CrossModalWindowAttention(nn.Module):
         self.T = T
 
     def forward(self, q_map: Tensor, kv_maps: list[Tensor], kv_valid: list[Tensor],
-                return_attention: bool = False) -> tuple[Tensor, Tensor | None, Tensor]:
+                return_attention: bool = False, kv_log_weight: list[Tensor] | None = None,
+                kv_gate: list[Tensor] | None = None) -> tuple[Tensor, Tensor | None, Tensor]:
         """q_map (B, E, H, W); kv_maps[m] (B, E, H, W); kv_valid[m] (B, 1, H, W) bool.
+
+        Optional reliability guidance (Phase 7): ``kv_log_weight[m]`` (B, 1, H, W) is added to the
+        score of every key of modality m (log reliability weight), and ``kv_gate[m]`` (B, 1, H, W) in
+        [0, 1] scales the output of query i by g_i = sum_j a_ij gate_j (head average); the gate map is
+        stored in ``self.last_gate`` (B, 1, H, W).
 
         Returns the attention output (B, E, H, W), optionally the weights (Nw, h, T, M*T), and a
         (B, 1, H, W) mask of cells whose window had at least one valid key.
@@ -93,12 +99,20 @@ class CrossModalWindowAttention(nn.Module):
         if self.relative_position:
             bias = self.bias_table[:, self.rel_index]                         # (h, T, T)
             scores = scores + bias.repeat(1, 1, self.M)[None]
-        has_key = valid_t.any(dim=1)                                          # (Nw,)
+        if kv_log_weight is not None:                                         # reliability bias per key
+            lw = torch.cat([window_partition(pad_to_multiple(t, w)[0], w).squeeze(-1) for t in kv_log_weight], dim=1)
+            scores = scores + lw.masked_fill(~valid_t, 0.0)[:, None, None, :]
+        has_key = valid_t.any(dim=1)                                        # (Nw,)
         mask = valid_t[:, None, None, :] | ~has_key[:, None, None, None]     # unmask fully masked rows
         scores = scores.masked_fill(~mask, float("-inf"))
         attn = torch.softmax(scores, dim=-1) * has_key[:, None, None, None].to(scores.dtype)
         out = (attn @ v).transpose(1, 2).reshape(Nw, T, E)
         out = self.o(out) * has_key[:, None, None].to(out.dtype)              # exact zero where no valid key
+        if kv_gate is not None:                                               # g_i = sum_j a_ij gate_j
+            gt = torch.cat([window_partition(pad_to_multiple(t, w)[0], w).squeeze(-1) for t in kv_gate], dim=1)
+            g = (attn.mean(1) * gt.masked_fill(~valid_t, 0.0)[:, None, :]).sum(-1)   # (Nw, T)
+            out = out * g[..., None]
+            self.last_gate = window_reverse(g[..., None], w, B, Hp, Wp)[:, :, :H, :W]
         out_map = window_reverse(out, w, B, Hp, Wp)[:, :, :H, :W]
         covered = window_reverse(has_key[:, None, None].expand(Nw, T, 1).to(q_map.dtype), w, B, Hp, Wp)[:, :, :H, :W] > 0.5
         return out_map, (attn if return_attention else None), covered
@@ -123,8 +137,10 @@ class AttentionBlock(nn.Module):
         self.attn = CrossModalWindowAttention(dim, heads, window, num_kv, relative_position, modality_embedding)
         self.ffn = nn.Sequential(nn.Conv2d(dim, ffn_ratio * dim, 1), nn.GELU(), nn.Conv2d(ffn_ratio * dim, dim, 1))
 
-    def forward(self, x: Tensor, kv: list[Tensor], valid: list[Tensor], return_attention: bool = False):
-        a, attn, covered = self.attn(self.norm_q(x), [self.norm_kv(c) for c in kv], valid, return_attention)
+    def forward(self, x: Tensor, kv: list[Tensor], valid: list[Tensor], return_attention: bool = False,
+                kv_log_weight: list[Tensor] | None = None, kv_gate: list[Tensor] | None = None):
+        a, attn, covered = self.attn(self.norm_q(x), [self.norm_kv(c) for c in kv], valid, return_attention,
+                                     kv_log_weight, kv_gate)
         x = x + a
         x = x + self.ffn(self.norm_ffn(x))
         return x, attn, covered

@@ -49,7 +49,7 @@ class KittiFusionDetection(KittiLidarDetection):
             fid = s["frame_id"]
             if self.cache.has(fid):
                 a = self.cache.load(fid)
-                T = KittiFrame(fid, self.root).calib.T_lidar_from_rect
+                T = self.make_frame(fid).calib.T_lidar_from_rect
                 M4 = torch.eye(4, dtype=torch.float64)
                 M4[:3, :3] = s["aug_matrix"]
                 s.update(rgb_feat=torch.from_numpy(a["rgb_layer2"]), depth=torch.from_numpy(a["depth"].astype(np.float32)),

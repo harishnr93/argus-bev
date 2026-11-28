@@ -23,7 +23,7 @@ from typing import Any, Mapping
 import numpy as np
 import torch
 
-from argus_bev.datasets.kitti import KittiFrame, discover_kitti, read_split_file
+from argus_bev.datasets.kitti import discover_kitti, read_split_file
 from argus_bev.datasets.kitti_lidar import FOV_CACHE_DIR, KittiLidarDetection, collate, fov_cache_valid, to_device
 from argus_bev.evaluation.decode import decode_detections
 from argus_bev.evaluation.kitti_eval import evaluate, prepare_frame
@@ -38,7 +38,20 @@ def build_model(cfg: Mapping[str, Any]) -> torch.nn.Module:
     return PillarDetector(cfg)
 
 
+def dataset_name(cfg: Mapping[str, Any]) -> str:
+    return str(cfg.get("dataset", {}).get("name", "kitti"))
+
+
 def build_dataset(root: Path, ids: list[str], cfg: Mapping[str, Any], train: bool, seed: int) -> KittiLidarDetection:
+    if dataset_name(cfg) == "stf":
+        if cfg["model"].get("type", "pillars") == "fusion":
+            from argus_bev.datasets.stf_fusion import build_stf_fusion_dataset
+            return build_stf_fusion_dataset(root, ids, cfg, train=train, seed=seed)
+        from argus_bev.datasets.stf_lidar import StfLidarDetection
+        return StfLidarDetection(root, ids, cfg, train=train, seed=seed)
+    if cfg["model"].get("type", "pillars") == "fusion" and "robustness" in cfg:
+        from argus_bev.datasets.kitti_robust import KittiRobustFusion
+        return KittiRobustFusion(root, ids, cfg, train=train, seed=seed)
     if cfg["model"].get("type", "pillars") == "fusion":
         from argus_bev.datasets.kitti_fusion import KittiFusionDetection
         return KittiFusionDetection(root, ids, cfg, train=train, seed=seed)
@@ -63,7 +76,21 @@ log = get_logger("train_detector")
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def stf_frame_ids(root: Path, cfg: Mapping[str, Any], split: str, limit: int | None) -> list[str]:
+    """Official STF split files (``dataset.splits.<split>`` lists e.g. train_clear_day, train_clear_night);
+    keeps frames that have a LiDAR scan and a label file."""
+    from argus_bev.datasets.stf import MODALITIES, read_stf_split
+    ids: list[str] = []
+    for name in cfg["dataset"]["splits"][split]:
+        ids += read_stf_split(root / "splits" / f"{name}.txt")
+    lidar_dir, label_dir = root / MODALITIES["lidar"][0], root / MODALITIES["label"][0]
+    ids = [i for i in ids if (lidar_dir / f"{i}.bin").is_file() and (label_dir / f"{i}.txt").is_file()]
+    return ids[:limit] if limit else ids
+
+
 def frame_ids(root: Path, cfg: Mapping[str, Any], split: str, limit: int | None) -> list[str]:
+    if dataset_name(cfg) == "stf":
+        return stf_frame_ids(root, cfg, split, limit)
     idx = discover_kitti(root)
     with_points = idx.ids_by_modality["velodyne"]
     if fov_cache_valid(root):
@@ -147,7 +174,10 @@ class Trainer:
         with torch.autocast(self.device.type, dtype=torch.float16, enabled=self.use_amp):
             out = self.model(batch)
         L = self.cfg["loss"]
-        return detection_loss(out, batch, L["heatmap_weight"], L["reg_weight"], self.code_weights)
+        losses = detection_loss(out, batch, L["heatmap_weight"], L["reg_weight"], self.code_weights)
+        if "aux_loss" in out:                        # e.g. reliability regularisation (Phase 7)
+            losses["loss"] = losses["loss"] + out["aux_loss"]
+        return losses
 
     def train_epoch(self) -> dict[str, Any]:
         t = self.cfg["train"]
@@ -223,8 +253,9 @@ class Trainer:
                 sums[key] += float(losses[key].detach())
             n += 1
             fid = batch["frame_id"][0]
-            frames.append(prepare_frame(KittiFrame(fid, self.root), det["boxes"], det["scores"], self.cfg["detection"]["classes"][0],
-                                        (x0, y0, x1, y1)))
+            frame = self.val_ds.make_frame(fid)
+            frames.append(prepare_frame(frame, det["boxes"], det["scores"], self.cfg["detection"]["classes"][0],
+                                        (x0, y0, x1, y1), **self.val_ds.eval_kwargs(frame)))
             if collect:
                 preds[fid] = {k: v.cpu().numpy() for k, v in det.items()}
         metrics = evaluate(frames, self.cfg["evaluation"]["iou_thresholds"], int(self.cfg["evaluation"]["recall_points"]))

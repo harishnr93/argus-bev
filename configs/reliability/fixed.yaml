@@ -1,0 +1,7 @@
+_base_: base.yaml
+experiment:
+  name: p7_fixed
+fusion:
+  type: fixed_weight
+paths:
+  output_dir: checkpoints/p7_fixed

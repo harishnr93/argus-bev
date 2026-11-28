@@ -65,8 +65,13 @@ def _in_range(boxes: Tensor, xy_range: Sequence[float]) -> Tensor:
 
 
 def prepare_frame(frame: KittiFrame, det_boxes: Tensor, det_scores: Tensor, cls: str,
-                  xy_range: Sequence[float]) -> FrameEval:
-    """Collect GT (class + neighbour class, in range), DontCare regions and in-range detections."""
+                  xy_range: Sequence[float], image_hw: tuple[int, int] = IMAGE_HW,
+                  height_scale: float = 1.0) -> FrameEval:
+    """Collect GT (class + neighbour class, in range), DontCare regions and in-range detections.
+
+    ``image_hw`` clips projected detection boxes; ``height_scale`` multiplies GT and detection 2D heights
+    before the difficulty thresholds (1 for KITTI; f_KITTI / f for another camera, so the thresholds
+    select the same object distances)."""
     names = (cls,) + NEIGHBOUR.get(cls, ())
     objs = [o for o in frame.objects if o.cls in names]
     T = frame.calib.T_rect_from_lidar
@@ -83,16 +88,16 @@ def prepare_frame(frame: KittiFrame, det_boxes: Tensor, det_scores: Tensor, cls:
     det, sc = det[dkeep], sc[dkeep]
     if det.shape[0]:
         uv, front = project_box_corners(box_corners_lidar(det), T, frame.calib.P2)
-        b2 = boxes_2d_from_corners(uv, IMAGE_HW).numpy()
+        b2 = boxes_2d_from_corners(uv, image_hw).numpy()
         b2[~front.all(dim=1).numpy()] = 0.0             # boxes reaching behind the camera: no valid 2D box
     else:
         b2 = np.zeros((0, 4))
     dc = np.array([o.bbox2d for o in frame.objects if o.cls == "DontCare"], dtype=np.float64).reshape(-1, 4)
     return FrameEval(
         frame_id=frame.frame_id, gt_boxes=gt, gt_is_class=np.array([o.cls == cls for o in objs], dtype=bool),
-        gt_height=np.array([o.bbox2d[3] - o.bbox2d[1] for o in objs], dtype=np.float64),
+        gt_height=np.array([o.bbox2d[3] - o.bbox2d[1] for o in objs], dtype=np.float64) * height_scale,
         gt_occluded=np.array([o.occluded for o in objs]), gt_truncated=np.array([o.truncated for o in objs]),
-        dontcare=dc, det_boxes=det, det_scores=sc.numpy(), det_height=b2[:, 3] - b2[:, 1], det_box2d=b2)
+        dontcare=dc, det_boxes=det, det_scores=sc.numpy(), det_height=(b2[:, 3] - b2[:, 1]) * height_scale, det_box2d=b2)
 
 
 def _dontcare_overlap(det2d: np.ndarray, dc: np.ndarray) -> np.ndarray:

@@ -1,0 +1,9 @@
+_base_: base.yaml
+experiment:
+  name: p7_reliability_entropy
+fusion:
+  type: reliability_attention
+  reliability:
+    entropy_weight: 0.05
+paths:
+  output_dir: checkpoints/p7_reliability_entropy

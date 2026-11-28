@@ -1,0 +1,127 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3274.8,
+    "bf16_supported": true
+  },
+  "worst_frame": "000005",
+  "variants": {
+    "fixed": {
+      "fusion_parameters": 63936,
+      "parameters": 2221177,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 70.54988088607789,
+        "latency_ms_min": 61.90998458862305,
+        "peak_allocated_mb": 272.71484375,
+        "peak_reserved_mb": 300.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 37.99208898544312,
+        "latency_ms_min": 27.768831253051758,
+        "peak_allocated_mb": 188.9697265625,
+        "peak_reserved_mb": 216.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 1.5996160507202148,
+        "forward_ms_min": 1.24127995967865,
+        "fwd_bwd_ms_median": 7.223104000091553,
+        "fwd_bwd_ms_min": 4.766111850738525,
+        "iterations": 100
+      }
+    },
+    "attention": {
+      "fusion_parameters": 72706,
+      "parameters": 2229947,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 77.63906936645508,
+        "latency_ms_min": 69.63404846191406,
+        "peak_allocated_mb": 318.24462890625,
+        "peak_reserved_mb": 340.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 59.52737169265747,
+        "latency_ms_min": 38.12140655517578,
+        "peak_allocated_mb": 190.12353515625,
+        "peak_reserved_mb": 222.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 5.1644158363342285,
+        "forward_ms_min": 4.553855895996094,
+        "fwd_bwd_ms_median": 19.366304397583008,
+        "fwd_bwd_ms_min": 13.921728134155273,
+        "iterations": 100
+      }
+    },
+    "reliability": {
+      "fusion_parameters": 88357,
+      "parameters": 2245598,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 98.97148571014404,
+        "latency_ms_min": 77.87206268310547,
+        "peak_allocated_mb": 336.17236328125,
+        "peak_reserved_mb": 364.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 53.9311128616333,
+        "latency_ms_min": 43.001953125,
+        "peak_allocated_mb": 190.44384765625,
+        "peak_reserved_mb": 218.0,
+        "status": "ok",
+        "error": null
+      },
+      "fusion_module": {
+        "forward_ms_median": 7.127488136291504
+      }
+    }
+  },
+  "metadata": {
+    "timestamp_utc": "2026-11-28T03:57:21+00:00",
+    "git": {
+      "commit": "12e10f969ee40f4635c52e78ed649d0012031dc4",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 2998.8,
+      "bf16_supported": true
+    }
+  }
+}
