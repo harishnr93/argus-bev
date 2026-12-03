@@ -1,0 +1,9 @@
+# Stage A: Gaussian NLL on the centre (x, y, z); l, w, h, yaw keep their L1 loss.
+_base_: base.yaml
+experiment:
+  name: p9_nll_xyz
+uncertainty:
+  enabled: true
+  components: [x, y, z]
+paths:
+  output_dir: checkpoints/p9_nll_xyz

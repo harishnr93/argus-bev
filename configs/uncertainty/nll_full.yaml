@@ -1,0 +1,10 @@
+# Stage B (after Stage A was validated): Gaussian NLL on x, y, z and log l, w, h (log-normal sizes),
+# von Mises NLL on yaw (kappa only; the yaw mean keeps its L1 on sin / cos).
+_base_: base.yaml
+experiment:
+  name: p9_nll_full
+uncertainty:
+  enabled: true
+  components: [x, y, z, l, w, h, yaw]
+paths:
+  output_dir: checkpoints/p9_nll_full

@@ -1,0 +1,11 @@
+# Stage A.2: Gaussian NLL on x, y, z with 3 x 3 neighbourhood supervision (pair of l1_nb).
+_base_: base.yaml
+experiment:
+  name: p9_nll_xyz_nb
+detection:
+  reg_radius: 1
+uncertainty:
+  enabled: true
+  components: [x, y, z]
+paths:
+  output_dir: checkpoints/p9_nll_xyz_nb

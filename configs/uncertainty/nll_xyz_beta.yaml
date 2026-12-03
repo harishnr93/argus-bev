@@ -1,0 +1,10 @@
+# Stage A ablation: beta-NLL (beta = 0.5) on x, y, z - counters the NLL's down-weighting of hard examples.
+_base_: base.yaml
+experiment:
+  name: p9_nll_xyz_beta
+uncertainty:
+  enabled: true
+  components: [x, y, z]
+  beta: 0.5
+paths:
+  output_dir: checkpoints/p9_nll_xyz_beta

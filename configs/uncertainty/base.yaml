@@ -1,0 +1,19 @@
+# Phase 9: predictive (aleatoric) localisation uncertainty on the KITTI LiDAR-only pillar detector.
+# Every variant: same Phase 4 model, reduced range (46.08 m), split, augmentation and evaluation;
+# fine-tuned from the Phase 4 checkpoint for 6 epochs with the same schedule. Only the regression
+# loss / uncertainty head differ. See docs/phases/phase_09_uncertainty.md.
+_base_: ../detection/pillars_car.yaml
+
+uncertainty:
+  enabled: false
+  components: [x, y, z]      # subset of x y z l w h yaw
+  loss_weight: 1.0           # lambda on the summed NLL terms
+  beta: 0.0                  # beta-NLL; 0 = plain Gaussian NLL
+  mean_from_nll: true        # Gaussian components: NLL replaces their L1 term
+  bounds: {}                 # per component [lo, hi] of the soft-clamped log variance / log kappa (defaults in code)
+  init: {}
+
+train:
+  epochs: 6
+  lr: 0.001
+  init_from: checkpoints/pillars_car_r46/latest.pt

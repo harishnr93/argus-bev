@@ -29,6 +29,7 @@ from argus_bev.evaluation.decode import decode_detections
 from argus_bev.evaluation.kitti_eval import evaluate, prepare_frame
 from argus_bev.losses.detection import detection_loss
 from argus_bev.models.lidar.detector import PillarDetector
+from argus_bev.uncertainty.parameterization import UncertaintySpec
 
 
 def build_model(cfg: Mapping[str, Any]) -> torch.nn.Module:
@@ -133,6 +134,8 @@ class Trainer:
         self.use_amp = bool(cfg["runtime"]["amp"]) and device.type == "cuda"
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.use_amp)
         self.code_weights = torch.tensor(cfg["loss"]["code_weights"], dtype=torch.float32, device=device)
+        self.unc_spec = UncertaintySpec.from_config(cfg)
+        self.loss_keys = ("loss", "heatmap", "reg") + (("nll",) if self.unc_spec.enabled else ())
         self.epoch, self.global_step, self.best, self.best_epoch = 0, 0, -math.inf, -1
         self.history: list[dict[str, Any]] = []
         self.log_path = out_dir / "train_log.jsonl"
@@ -173,11 +176,20 @@ class Trainer:
     def _loss(self, batch: dict[str, Any]) -> dict[str, torch.Tensor]:
         with torch.autocast(self.device.type, dtype=torch.float16, enabled=self.use_amp):
             out = self.model(batch)
-        L = self.cfg["loss"]
-        losses = detection_loss(out, batch, L["heatmap_weight"], L["reg_weight"], self.code_weights)
+        losses = self.loss_fn(out, batch)
         if "aux_loss" in out:                        # e.g. reliability regularisation (Phase 7)
             losses["loss"] = losses["loss"] + out["aux_loss"]
         return losses
+
+    def loss_fn(self, out: dict[str, Any], batch: dict[str, Any]) -> dict[str, torch.Tensor]:
+        L = self.cfg["loss"]
+        return detection_loss(out, batch, L["heatmap_weight"], L["reg_weight"], self.code_weights,
+                              self.unc_spec, float(self.model.head_grid.resolution))
+
+    def decode(self, out: dict[str, Any]) -> list[dict[str, torch.Tensor]]:
+        d = self.cfg["decode"]
+        return decode_detections(out, self.model.head_grid, d["score_threshold"], d["top_k"], d["nms_iou"],
+                                 d["max_detections"], spec=self.unc_spec)
 
     def train_epoch(self) -> dict[str, Any]:
         t = self.cfg["train"]
@@ -186,7 +198,7 @@ class Trainer:
         loader = make_loader(self.train_ds, True, self.seed, self.epoch, int(self.cfg["runtime"]["num_workers"]))
         if self.device.type == "cuda":
             torch.cuda.reset_peak_memory_stats(self.device)
-        sums = {"loss": 0.0, "heatmap": 0.0, "reg": 0.0}
+        sums = {k: 0.0 for k in self.loss_keys}
         n, skipped, t0 = 0, 0, time.perf_counter()
         self.optimizer.zero_grad(set_to_none=True)
         for k, batch in enumerate(loader, 1):
@@ -232,7 +244,7 @@ class Trainer:
         d = self.cfg["decode"]
         loader = make_loader(self.val_ds, False, self.seed, 0, int(self.cfg["runtime"]["num_workers"]))
         x0, y0, _, x1, y1, _ = self.cfg["detection"]["point_range"]
-        frames, sums, n, lat = [], {"loss": 0.0, "heatmap": 0.0, "reg": 0.0}, 0, []
+        frames, sums, n, lat = [], {k: 0.0 for k in self.loss_keys}, 0, []
         preds: dict[str, dict[str, np.ndarray]] = {}
         if self.device.type == "cuda":
             torch.cuda.reset_peak_memory_stats(self.device)
@@ -243,12 +255,11 @@ class Trainer:
             t0 = time.perf_counter()
             with torch.autocast(self.device.type, dtype=torch.float16, enabled=self.use_amp):
                 out = self.model(batch)
-            det = decode_detections(out, self.model.head_grid, d["score_threshold"], d["top_k"], d["nms_iou"], d["max_detections"])[0]
+            det = self.decode(out)[0]
             if self.device.type == "cuda":
                 torch.cuda.synchronize(self.device)
             lat.append((time.perf_counter() - t0) * 1e3)
-            L = self.cfg["loss"]
-            losses = detection_loss(out, batch, L["heatmap_weight"], L["reg_weight"], self.code_weights)
+            losses = self.loss_fn(out, batch)
             for key in sums:
                 sums[key] += float(losses[key].detach())
             n += 1

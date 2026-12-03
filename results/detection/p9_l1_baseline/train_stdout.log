@@ -1,0 +1,9 @@
+07:53:54 | INFO    | train_detector | device=cuda:0 train=3667 val=1000 out=/mnt/wsl/project_ws/argus-bev/checkpoints/p9_l1_baseline
+07:53:54 | INFO    | train_detector | initialised 142 tensors from checkpoints/pillars_car_r46/latest.pt; 0 new
+07:58:15 | INFO    | train_detector | epoch 0: train loss 1.4277 (16.1 fr/s, peak 274 MB) | val loss 1.8991 | 3d_moderate_iou0.7 53.31
+08:02:54 | INFO    | train_detector | epoch 1: train loss 1.5808 (15.0 fr/s, peak 274 MB) | val loss 2.0814 | 3d_moderate_iou0.7 44.23
+08:07:12 | INFO    | train_detector | epoch 2: train loss 1.5979 (16.3 fr/s, peak 273 MB) | val loss 2.0107 | 3d_moderate_iou0.7 42.67
+08:11:21 | INFO    | train_detector | epoch 3: train loss 1.5134 (16.7 fr/s, peak 274 MB) | val loss 1.9290 | 3d_moderate_iou0.7 50.50
+08:15:35 | INFO    | train_detector | epoch 4: train loss 1.3967 (16.6 fr/s, peak 274 MB) | val loss 1.8710 | 3d_moderate_iou0.7 54.26
+08:19:51 | INFO    | train_detector | epoch 5: train loss 1.3236 (16.4 fr/s, peak 274 MB) | val loss 1.8303 | 3d_moderate_iou0.7 55.31
+08:19:52 | INFO    | train_detector | done: best 3d_moderate_iou0.7 = 55.31 at epoch 5

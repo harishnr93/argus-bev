@@ -78,6 +78,18 @@ def invalidate_blocks(valid: Tensor, fraction: float, rng: np.random.Generator, 
     return valid & ~m
 
 
+# Phase 9 evaluation-only LiDAR corruption (not part of the Phase 7 training mix / KINDS):
+#   lidar_jitter   isotropic Gaussian noise added to every point's x, y, z [m]:   0.02 / 0.05 / 0.10
+LIDAR_JITTER_SIGMA: dict[int, float] = {1: 0.02, 2: 0.05, 3: 0.10}
+
+
+def jitter_points(points: Tensor, sigma: float, rng: np.random.Generator) -> Tensor:
+    """Add N(0, sigma^2 I) to x, y, z (reflectance unchanged)."""
+    out = points.clone()
+    out[:, :3] += torch.from_numpy(rng.normal(0.0, sigma, size=(points.shape[0], 3))).to(points.dtype)
+    return out
+
+
 def drop_points(points: Tensor, fraction: float, rng: np.random.Generator) -> Tensor:
     keep = torch.from_numpy(rng.random(points.shape[0]) >= fraction)
     return points[keep]

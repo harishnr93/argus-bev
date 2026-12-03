@@ -5,6 +5,10 @@ threshold -> boxes from the regression channels at each peak:
     x = (ix + dx) s + x_min,  y = (iy + dy) s + y_min,  (l, w, h) = exp(log dims),
     yaw = atan2(sin, cos) (already in (-pi, pi]).
 NMS: greedy, per class, on rotated BEV IoU (pure PyTorch, GPU or CPU).
+
+Uncertainty (Phase 9): if the head returns ``log_var`` and a spec is given, every detection also gets
+``log_var`` (N, K) (bounded log variance / log kappa at its peak cell) and ``sigma`` (N, K) in natural
+units: metres for x, y, z; relative (log-space) for l, w, h; circular standard deviation (rad) for yaw.
 """
 
 from __future__ import annotations
@@ -15,6 +19,7 @@ from torch import Tensor
 
 from argus_bev.geometry.bev_grid import BEVGrid
 from argus_bev.geometry.rotated_iou import iou_bev
+from argus_bev.uncertainty.parameterization import UncertaintySpec, sigma_from_log_param
 
 
 def rotated_nms(boxes: Tensor, scores: Tensor, iou_threshold: float) -> Tensor:
@@ -46,12 +51,15 @@ def class_aware_nms(boxes: Tensor, scores: Tensor, labels: Tensor, iou_threshold
 
 @torch.no_grad()
 def decode_detections(outputs: dict[str, Tensor], grid: BEVGrid, score_threshold: float = 0.1, top_k: int = 100,
-                      nms_iou: float | None = 0.1, max_detections: int = 100) -> list[dict[str, Tensor]]:
-    """Per batch element: {'boxes': (N, 7), 'scores': (N,), 'labels': (N,)} in the LiDAR frame."""
+                      nms_iou: float | None = 0.1, max_detections: int = 100,
+                      spec: UncertaintySpec | None = None) -> list[dict[str, Tensor]]:
+    """Per batch element: {'boxes': (N, 7), 'scores': (N,), 'labels': (N,)} in the LiDAR frame,
+    plus 'log_var' and 'sigma' (N, K) when the outputs carry uncertainty and ``spec`` is given."""
     heat = torch.sigmoid(outputs["heatmap"].float())
     reg = outputs["reg"].float()
     B, C, H, W = heat.shape
     peaks = heat * (F.max_pool2d(heat, 3, stride=1, padding=1) == heat)
+    lv_all = outputs.get("log_var") if spec is not None and spec.enabled else None
     results = []
     for b in range(B):
         scores, idx = peaks[b].reshape(-1).topk(min(top_k, C * H * W))
@@ -65,8 +73,15 @@ def decode_detections(outputs: dict[str, Tensor], grid: BEVGrid, score_threshold
         dims = torch.exp(r[3:6].clamp(max=5.0))
         yaw = torch.atan2(r[6], r[7])
         boxes = torch.stack([x, y, r[2], dims[0], dims[1], dims[2], yaw], dim=1)
+        lv = lv_all[b].float().reshape(lv_all.shape[1], -1)[:, cell].T if lv_all is not None else None   # (N, K)
         if nms_iou is not None and boxes.shape[0]:
             k = class_aware_nms(boxes, scores, cls, nms_iou)[:max_detections]
             boxes, scores, cls = boxes[k], scores[k], cls[k]
-        results.append({"boxes": boxes, "scores": scores, "labels": cls})
+            lv = lv[k] if lv is not None else None
+        res = {"boxes": boxes, "scores": scores, "labels": cls}
+        if lv is not None:
+            res["log_var"] = lv
+            res["sigma"] = torch.stack([sigma_from_log_param(c, lv[:, j]) for j, c in enumerate(spec.components)], 1) \
+                if lv.shape[0] else lv.new_zeros(0, spec.channels)
+        results.append(res)
     return results

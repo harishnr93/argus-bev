@@ -39,6 +39,7 @@ from argus_bev.fusion.reliability_fusion import ReliabilityAttentionFusion
 from argus_bev.models.encoders.depth import DepthEncoder, encode_depth_input
 from argus_bev.models.encoders.thermal import ThermalEncoder, thermal_input
 from argus_bev.models.heads.center_head import CenterHead
+from argus_bev.uncertainty.parameterization import UncertaintySpec
 from argus_bev.models.lidar.bev_backbone import BEVBackbone
 from argus_bev.models.lidar.pillar_encoder import PillarFeatureNet, scatter_to_bev
 
@@ -103,7 +104,7 @@ class FusionDetector(nn.Module):
         self.needs_cues = fz["type"] == "reliability_attention"
         self.online_rgb = bool(fz.get("online_rgb", False)) and "rgb" in self.modalities
         self._rgb_encoder: list[nn.Module] = []          # frozen ResNet-18, kept out of state_dict
-        self.head = CenterHead(Fo, self.num_classes, int(m["head_channels"]))
+        self.head = CenterHead(Fo, self.num_classes, int(m["head_channels"]), uncertainty=UncertaintySpec.from_config(cfg))
 
     # ------------------------------------------------------------------ per-modality BEV maps
     @staticmethod

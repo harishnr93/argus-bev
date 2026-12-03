@@ -25,8 +25,9 @@ evaluator on a reduced range (not the official devkit), single training runs unl
 | 6 | Local cross-modal window attention (LiDAR queries) | 60.7 % vs concat 60.0 % / fixed 58.7 % at 128×128 BEV | [phase_06](docs/phases/phase_06_attention.md) |
 | 7 | Reliability-guided fusion, controlled degradation, modality dropout | Modality-dropout training: **+11.1 AP [6.8, 14.3]** with depth missing and +5.5 [2.4, 7.9] with no cameras (vs plain attention); learned reliability weights track LiDAR density but **not** camera quality | [phase_07](docs/phases/phase_07_reliability.md) |
 | 8 | Real thermal IR on Seeing Through Fog: estimated FIR calibration, thermal CNN, LiDAR-anchored thermal BEV, LiDAR + thermal fusion in 6 weather splits | **No measurable thermal gain**: every paired CI vs LiDAR-only includes 0 or is negative (dense fog +0.2 to +1.4, CIs include 0); learned thermal weight ≈ 0.07; fog/snow collapse thermal contrast. STF AP is not comparable with KITTI | [phase_08](docs/phases/phase_08_thermal_stf.md) |
+| 9 | Predictive (aleatoric) localisation uncertainty: Gaussian NLL on x, y, z and log sizes, von Mises on yaw, soft-clamped log variance, 3×3 centre supervision, calibration and corruption study | NLL training **+3.0 3D AP [1.3, 3.7]** vs matched L1; σ ranks errors (ρ 0.31–0.55) but is over-confident on val (σ_x × 1.5 needed); σ barely rises under LiDAR corruption (aleatoric ≠ epistemic) | [phase_09](docs/phases/phase_09_uncertainty.md) |
 
-Tests: **280/280 pass on CUDA; 276 + 4 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
+Tests: **294/294 pass on CUDA; 290 + 4 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
 run-to-run variance could explain, unless a confidence interval says otherwise.
 
 ## Architecture
@@ -40,6 +41,45 @@ run-to-run variance could explain, unless a confidence interval says otherwise.
 Design rules: frozen 2D encoders, no global attention over the dense BEV, no custom CUDA ops,
 missing modalities are masked and never fabricated, and every phase is validated (tests, real-data
 checks, measured GPU numbers) before the next one starts.
+
+## Predictive uncertainty (Phase 9)
+
+<p align="center">
+  <img src="results/visualizations/phase_09/uncertainty_sequence.gif" width="100%" alt="Detections with predicted localisation uncertainty, clean vs 90 % LiDAR dropout"><br>
+  <sub>Real KITTI val frames of one drive: boxes coloured by predicted σ_xy, labels σx/σy/σz (cm), 2σ ellipses and ±2σ yaw wedges in BEV; clean LiDAR (top) vs 90 % of points removed (bottom)</sub>
+</p>
+
+The detection head also predicts a **spread for every box parameter**. This is *aleatoric* uncertainty, the noise
+expected for this input; model (epistemic) uncertainty is not estimated. For a residual e = y − μ and a predicted
+log variance s = log σ²:
+
+$$\mathcal{L}_{\mathrm G} = \tfrac12\left(e^2 e^{-s} + s + \log 2\pi\right),\qquad \partial_s \mathcal{L}_{\mathrm G} = 0 \iff \sigma^2 = e^2,\qquad \partial_\mu \mathcal{L}_{\mathrm G} = -e/\sigma^2$$
+
+- **x, y, z:** Gaussian on the metric residual.
+- **l, w, h:** Gaussian on the log residual (log-normal sizes).
+- **Yaw:** a Gaussian is invalid on a wrapped angle, so yaw uses a **von Mises** NLL,
+  −κ cos e + log I₀(κ) (computed stably with `i0e`). The reported spread is the circular std √(−2 ln(I₁/I₀)).
+- **Stability:** s is mapped into [lo, hi] (σ from 1 cm to 4 m) with a smooth two-sided softplus clamp, so the gradient is
+  never zero and e^{−s} cannot overflow.
+- **Options:** β-NLL and the loss weight λ are configurable.
+- **Checkpoints:** models without uncertainty keep their exact state dict.
+
+Results (KITTI val, Car; 95 % paired-bootstrap CIs; single runs). Full derivation, tables and figures are in [phase_09](docs/phases/phase_09_uncertainty.md).
+- **Training with the NLL improves AP:** +3.0 3D AP [1.3, 3.7] over the matched L1 model (61.7 vs 58.7).
+- **Over-confidence diagnosed and fixed:** CenterPoint-style supervision trains box and σ only at the GT centre
+  cell, but 49–58 % of detections are decoded at a neighbouring, never-supervised cell. That made σ_x 2.85×
+  over-confident. Supervising the 3×3 neighbourhood brings the scale to **1.5 / 1.1 / 1.3** (x / y / z) on val.
+- **σ is informative:** Spearman ρ(|e|, σ) is 0.41 / 0.55 / 0.31 for x / y / z. After one scale fitted on
+  held-out drives it beats a constant σ in NLL. Re-scoring detections by exp(−α‖σ‖) adds +0.7 AP [0.4, 1.1].
+- **Limitations:**
+  - σ is not calibrated without that post-hoc scale.
+  - Under 90 % LiDAR dropout AP halves, but σ rises only ~14 %. Per-box aleatoric σ cannot flag missed or
+    out-of-distribution inputs.
+  - The von Mises yaw cannot represent 180° heading flips.
+
+| | |
+|:-:|:-:|
+| <img src="results/visualizations/phase_09/calibration_curves.png" width="420"><br><sub>Calibration on held-out drives (raw, rescaled, constant σ)</sub> | <img src="results/visualizations/phase_09/uncertainty_under_corruption.png" width="420"><br><sub>σ, AP, error and coverage under LiDAR dropout and jitter</sub> |
 
 ## Gallery
 
@@ -96,6 +136,9 @@ python scripts/evaluate_robustness.py && python scripts/visualize_reliability.py
 # Phase 8 thermal on Seeing Through Fog (registration required; see the phase doc for data preparation):
 python scripts/calibrate_thermal.py && bash scripts/run_thermal_experiments.sh
 python scripts/analyze_thermal_results.py && python scripts/visualize_thermal.py data && python scripts/visualize_thermal.py models
+# Phase 9 predictive uncertainty (KITTI, LiDAR-only):
+CONFIG_DIR=configs/uncertainty PREFIX=p9_ bash scripts/run_fusion_experiments.sh l1_baseline nll_xyz nll_full l1_nb nll_xyz_nb nll_full_nb
+python scripts/evaluate_uncertainty.py && python scripts/analyze_uncertainty.py && python scripts/visualize_uncertainty.py
 ```
 
 More: [setup and data](docs/setup.md) · [coordinate conventions](docs/conventions_summary.md)
@@ -107,8 +150,8 @@ More: [setup and data](docs/setup.md) · [coordinate conventions](docs/conventio
 argus_bev/  bev/ (grid, lifting, aggregation)  calibration/  datasets/ (KITTI, LiDAR, fusion, robust, STF)
             depth/ (SGBM)  evaluation/ (decode, NMS, AP|R40)  features/  fusion/ (concat, fixed weight,
             window attention, reliability)  geometry/  losses/  models/  ops/  robustness/  training/
-            utils/  visualization/
-configs/    base.yaml  detection/  fusion/ (P5)  attention/ (P6)  reliability/ (P7)  stf/ (P8)  features/  splits/
+            uncertainty/ (NLL, von Mises, calibration metrics)  utils/  visualization/
+configs/    base.yaml  detection/  fusion/ (P5)  attention/ (P6)  reliability/ (P7)  stf/ (P8)  uncertainty/ (P9)  features/  splits/
 scripts/    data download and validation, feature caching, training runners, evaluation, profiling, plots
 tests/      unit/ + integration/ (real-data tests skip when the data is absent)
 docs/       setup, conventions, phases/phase_0N_*.md
@@ -131,6 +174,11 @@ results/    metrics (JSON) and visualizations/phase_0N/; data/ and checkpoints/ 
 - Z. Liu et al. *Swin Transformer* (window attention, relative position bias). ICCV 2021. [arXiv:2103.14030](https://arxiv.org/abs/2103.14030)
 - N. Neverova et al. *ModDrop: Adaptive Multi-Modal Gesture Recognition* (modality dropout). TPAMI 2016. [arXiv:1501.00102](https://arxiv.org/abs/1501.00102)
 - D. Hendrycks, T. Dietterich. *Benchmarking Neural Network Robustness to Common Corruptions and Perturbations.* ICLR 2019. [arXiv:1903.12261](https://arxiv.org/abs/1903.12261)
+- A. Kendall, Y. Gal. *What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?* NeurIPS 2017. [arXiv:1703.04977](https://arxiv.org/abs/1703.04977)
+- M. Seitzer et al. *On the Pitfalls of Heteroscedastic Uncertainty Estimation with Probabilistic Neural Networks* (β-NLL). ICLR 2022. [arXiv:2203.09168](https://arxiv.org/abs/2203.09168)
+- V. Kuleshov, N. Fenner, S. Ermon. *Accurate Uncertainties for Deep Learning Using Calibrated Regression.* ICML 2018. [arXiv:1807.00263](https://arxiv.org/abs/1807.00263)
+- D. Levi et al. *Evaluating and Calibrating Uncertainty Prediction in Regression Tasks* (ENCE). 2019. [arXiv:1905.11659](https://arxiv.org/abs/1905.11659)
+- K. V. Mardia, P. E. Jupp. *Directional Statistics.* Wiley 2000 (von Mises distribution).
 
 ARGUS-BEV is an independent implementation inspired by these works and does not reproduce their
 published results.

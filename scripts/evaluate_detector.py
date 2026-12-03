@@ -47,7 +47,7 @@ def stage_latency(trainer: Trainer, ids: list[str], n: int = 50) -> dict[str, fl
             sync(); t1 = time.perf_counter()
             out = model(batch)
             sync(); t2 = time.perf_counter()
-            decode_detections(out, model.head_grid, d["score_threshold"], d["top_k"], d["nms_iou"], d["max_detections"])
+            trainer.decode(out)
             sync(); t3 = time.perf_counter()
             if i:                                            # first frame = warm-up
                 prep.append(t1 - t0); fwd.append(t2 - t1); dec.append(t3 - t2)

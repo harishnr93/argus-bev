@@ -1,0 +1,196 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3276.8,
+    "bf16_supported": true
+  },
+  "worst_frame": "000005",
+  "n_pillars": 7644,
+  "batch_size": 1,
+  "variants": {
+    "l1_baseline": {
+      "parameters": 2182313,
+      "uncertainty_parameters": 0,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 48.226153469085695,
+        "latency_ms_min": 38.62409591674805,
+        "peak_allocated_mb": 264.34326171875,
+        "peak_reserved_mb": 332.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 15.339707970619202,
+        "latency_ms_min": 14.872544288635254,
+        "peak_allocated_mb": 188.2783203125,
+        "peak_reserved_mb": 214.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    "nll_xyz": {
+      "parameters": 2219500,
+      "uncertainty_parameters": 37187,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 57.06820249557495,
+        "latency_ms_min": 45.803489685058594,
+        "peak_allocated_mb": 264.6357421875,
+        "peak_reserved_mb": 360.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 23.643940877914428,
+        "latency_ms_min": 21.621599197387695,
+        "peak_allocated_mb": 188.72705078125,
+        "peak_reserved_mb": 228.0,
+        "status": "ok",
+        "error": null
+      },
+      "uncertainty_branch_ms_median": 1.1980799436569214,
+      "decode_ms_median": 6.974976062774658,
+      "decode_no_sigma_ms_median": 6.797152042388916
+    },
+    "nll_full": {
+      "parameters": 2219760,
+      "uncertainty_parameters": 37447,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 55.39577789306641,
+        "latency_ms_min": 48.47545623779297,
+        "peak_allocated_mb": 274.7646484375,
+        "peak_reserved_mb": 360.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 16.563344097137453,
+        "latency_ms_min": 16.056352615356445,
+        "peak_allocated_mb": 198.85595703125,
+        "peak_reserved_mb": 222.0,
+        "status": "ok",
+        "error": null
+      },
+      "uncertainty_branch_ms_median": 0.9691839814186096,
+      "decode_ms_median": 0.9441279768943787,
+      "decode_no_sigma_ms_median": 0.8848320245742798
+    },
+    "l1_nb": {
+      "parameters": 2182313,
+      "uncertainty_parameters": 0,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 39.65114393234253,
+        "latency_ms_min": 38.414432525634766,
+        "peak_allocated_mb": 274.36328125,
+        "peak_reserved_mb": 348.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 15.274139165878296,
+        "latency_ms_min": 14.925824165344238,
+        "peak_allocated_mb": 198.29833984375,
+        "peak_reserved_mb": 230.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    "nll_xyz_nb": {
+      "parameters": 2219500,
+      "uncertainty_parameters": 37187,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 51.95504951477051,
+        "latency_ms_min": 45.89567947387695,
+        "peak_allocated_mb": 274.93701171875,
+        "peak_reserved_mb": 368.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 16.802288150787355,
+        "latency_ms_min": 16.027584075927734,
+        "peak_allocated_mb": 198.8720703125,
+        "peak_reserved_mb": 230.0,
+        "status": "ok",
+        "error": null
+      },
+      "uncertainty_branch_ms_median": 1.0972479581832886,
+      "decode_ms_median": 1.1156480312347412,
+      "decode_no_sigma_ms_median": 1.0854400396347046
+    },
+    "nll_full_nb": {
+      "parameters": 2219760,
+      "uncertainty_parameters": 37447,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 51.86433191299439,
+        "latency_ms_min": 49.028480529785156,
+        "peak_allocated_mb": 275.33984375,
+        "peak_reserved_mb": 368.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 16.82633442878723,
+        "latency_ms_min": 16.150527954101562,
+        "peak_allocated_mb": 198.8759765625,
+        "peak_reserved_mb": 230.0,
+        "status": "ok",
+        "error": null
+      },
+      "uncertainty_branch_ms_median": 0.9871360063552856,
+      "decode_ms_median": 1.1233279705047607,
+      "decode_no_sigma_ms_median": 0.9770240187644958
+    }
+  },
+  "metadata": {
+    "timestamp_utc": "2026-12-03T17:49:17+00:00",
+    "git": {
+      "commit": "37a1e3c549765de01ff9a32c0ac458acf0114f85",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3192.8,
+      "bf16_supported": true
+    }
+  }
+}

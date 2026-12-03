@@ -139,7 +139,8 @@ class KittiLidarDetection(torch.utils.data.Dataset):
         points = self.degrade_points(points, i)
         pillars = pillarize(points, self.pillar_grid, int(det["max_points_per_pillar"]), int(det["max_pillars"]), gen)
         t = build_targets(boxes, labels, self.head_grid, len(self.classes), int(det.get("max_objects", 128)),
-                          float(det.get("gaussian_overlap", 0.1)), int(det.get("min_radius", 2)))
+                          float(det.get("gaussian_overlap", 0.1)), int(det.get("min_radius", 2)),
+                          int(det.get("reg_radius", 0)))
         return {"frame_id": fid, "voxels": pillars.voxels, "num_points": pillars.num_points, "coords": pillars.coords,
                 "pillar_stats": pillars.stats, "gt_boxes": boxes, "gt_labels": labels, "aug_matrix": M,
                 "heatmap": t.heatmap, "index": t.index, "mask": t.mask, "reg": t.reg}

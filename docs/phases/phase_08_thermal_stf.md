@@ -1,4 +1,4 @@
-[← Phase 7](./phase_07_reliability.md) · [README](../../README.md)
+[← Phase 7](./phase_07_reliability.md) · [README](../../README.md) · [Phase 9 →](./phase_09_uncertainty.md)
 
 # Phase 8: Real thermal infrared on Seeing Through Fog (LiDAR + thermal fusion)
 

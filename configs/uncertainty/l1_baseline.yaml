@@ -1,0 +1,6 @@
+# Standard regression baseline: masked L1 on all 8 channels, no uncertainty head (same fine-tuning protocol).
+_base_: base.yaml
+experiment:
+  name: p9_l1_baseline
+paths:
+  output_dir: checkpoints/p9_l1_baseline

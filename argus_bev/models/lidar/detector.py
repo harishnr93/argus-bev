@@ -16,6 +16,7 @@ from argus_bev.geometry.bev_grid import BEVGrid
 from argus_bev.models.heads.center_head import CenterHead
 from argus_bev.models.lidar.bev_backbone import BEVBackbone
 from argus_bev.models.lidar.pillar_encoder import PillarFeatureNet, scatter_to_bev
+from argus_bev.uncertainty.parameterization import UncertaintySpec
 
 
 def grids_from_config(det: Mapping[str, Any], output_stride: int) -> tuple[BEVGrid, BEVGrid]:
@@ -34,7 +35,8 @@ class PillarDetector(nn.Module):
         self.num_classes = len(det["classes"])
         self.pfn = PillarFeatureNet(self.pillar_grid, int(m["pillar_channels"]))
         self.backbone = BEVBackbone(int(m["pillar_channels"]), bb["layers"], bb["strides"], bb["channels"], bb["up_channels"])
-        self.head = CenterHead(self.backbone.out_channels, self.num_classes, int(m["head_channels"]))
+        self.head = CenterHead(self.backbone.out_channels, self.num_classes, int(m["head_channels"]),
+                               uncertainty=UncertaintySpec.from_config(cfg))
 
     def bev_features(self, batch: Mapping[str, Tensor]) -> tuple[Tensor, Tensor]:
         """Pseudo-image (B, C, ny, nx) after scatter, and backbone output (B, C', H, W)."""

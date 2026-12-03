@@ -1,0 +1,9 @@
+# Stage A.2 baseline: L1 as l1_baseline, but regression supervised on the 3 x 3 cells around every
+# centre (detection.reg_radius = 1), so the decoder's peak cell is always a trained cell.
+_base_: base.yaml
+experiment:
+  name: p9_l1_nb
+detection:
+  reg_radius: 1
+paths:
+  output_dir: checkpoints/p9_l1_nb
