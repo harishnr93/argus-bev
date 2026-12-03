@@ -1,0 +1,9 @@
+lidar_only: ['dense_fog', 'light_fog', 'rain', 'snow', 'test_clear', 'val_clear']
+lidar_thermal_concat: ['dense_fog', 'dense_fog_no_thermal', 'light_fog', 'rain', 'snow', 'test_clear', 'test_clear_no_thermal', 'val_clear']
+lidar_thermal_attention: ['dense_fog', 'dense_fog_no_thermal', 'light_fog', 'rain', 'snow', 'test_clear', 'test_clear_no_thermal', 'val_clear']
+lidar_thermal_reliability: ['dense_fog', 'dense_fog_no_thermal', 'light_fog', 'rain', 'snow', 'test_clear', 'test_clear_no_thermal', 'val_clear']
+bootstrap done: lidar_thermal_concat
+bootstrap done: lidar_thermal_attention
+bootstrap done: lidar_thermal_reliability
+wrote /mnt/wsl/project_ws/argus-bev/results/metrics/phase_08/benchmark.json
+wrote results/visualizations/phase_08/benchmark_weather.png

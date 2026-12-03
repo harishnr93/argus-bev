@@ -1,0 +1,8 @@
+{
+ "note": "STF LiDAR baseline (checkpoints/stf_pillars_car_r46, epoch 9 latest.pt) on the first 200 clear val frames; cars <= 40 m matched to predictions with score > 0.3 (nearest centre < 1 m / best 3D IoU with BEV IoU > 0.3)",
+ "matched_errors_m": {"n": 265, "centre_xy_median": 0.216, "dz_median": -0.076, "dz_mean_abs": 0.131,
+                      "dl_median": 0.156, "dw_median": 0.064, "dh_median": -0.012, "yaw_mean_abs_deg": 6.33},
+ "matched_iou": {"n": 279, "iou3d_median": 0.629, "iou_bev_median": 0.759, "iou3d_with_oracle_z_h_median": 0.759,
+                 "frac_iou3d_ge_0.7": 0.32, "frac_iou_bev_ge_0.7": 0.62},
+ "conclusion": "The 3D-vs-BEV AP gap at IoU 0.7 is entirely vertical (oracle z/h closes it); labels are vertically tight (stf_label_vertical_tightness.json), so the limit is the detector's z precision."
+}

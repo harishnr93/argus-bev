@@ -1,5 +1,9 @@
 # Thermal infrared: deferred (optional sensor)
 
+> **Update (2026-12-03): implemented in [Phase 8](phases/phase_08_thermal_stf.md).** The FIR intrinsics were
+> estimated from warm-body alignment and validated on held-out frames, as anticipated below. This page is kept as the
+> original decision record.
+
 **Decision (2026-11-28):** thermal (LWIR) is treated as an *optional* sensor. The main pipeline continues with
 KITTI LiDAR + stereo RGB + stereo depth. KITTI has no thermal camera, so no thermal input is ever synthesised
 for it (no pseudo-thermal from RGB). When thermal is added, it enters the fusion interface like any other

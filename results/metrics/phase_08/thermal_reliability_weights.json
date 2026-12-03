@@ -1,0 +1,19 @@
+{
+ "model": "stf_lidar_thermal_reliability",
+ "frames_per_split": 200,
+ "cells": "BEV cells where both LiDAR and thermal are observed",
+ "test_clear": {
+  "cells": 139598,
+  "mean_w_thermal": 0.06547391414642334,
+  "p95_w_thermal": 0.1298542618751526,
+  "max_w_thermal": 0.3470451831817627,
+  "mean_w_lidar": 0.9345260858535767
+ },
+ "dense_fog": {
+  "cells": 93707,
+  "mean_w_thermal": 0.06888037174940109,
+  "p95_w_thermal": 0.14018447697162628,
+  "max_w_thermal": 0.33024248480796814,
+  "mean_w_lidar": 0.9311196804046631
+ }
+}

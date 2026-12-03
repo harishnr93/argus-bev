@@ -28,7 +28,8 @@ from argus_bev.models.lidar.detector import grids_from_config
 from argus_bev.models.lidar.pillar_encoder import pillarize
 
 FOV_IMAGE_HW = (370, 1224)
-CAMERA_KEYS = ("rgb_feat", "depth", "valid", "confidence", "P", "T_lidar_from_rect", "presence", "image")
+CAMERA_KEYS = ("rgb_feat", "depth", "valid", "confidence", "P", "T_lidar_from_rect", "presence", "image",
+               "thermal", "thermal_K", "T_thermal_from_lidar")
 FOV_CACHE_DIR = "velodyne_fov"   # <root>/training/velodyne_fov/NNNNNN.npy + manifest.json (prepare_lidar_cache.py)
 
 

@@ -1,0 +1,8 @@
+# Control: same fusion model, schedule and initialisation, LiDAR only (measures the effect of 6 more epochs).
+_base_: fusion_base.yaml
+experiment:
+  name: stf_lidar_only
+fusion:
+  modalities: [lidar]
+paths:
+  output_dir: checkpoints/stf_lidar_only

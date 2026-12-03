@@ -1,0 +1,9 @@
+22:05:57 | INFO    | train_detector | device=cuda:0 train=3526 val=808 out=/mnt/wsl/project_ws/argus-bev/checkpoints/stf_lidar_thermal_attention
+22:05:57 | INFO    | train_detector | initialised 141 tensors from checkpoints/stf_pillars_car_r46/latest.pt; 81 new
+22:13:42 | INFO    | train_detector | epoch 0: train loss 2.8750 (8.5 fr/s, peak 354 MB) | val loss 2.7766 | 3d_moderate_iou0.7 10.34
+22:19:26 | INFO    | train_detector | epoch 1: train loss 2.3431 (11.9 fr/s, peak 353 MB) | val loss 2.8108 | 3d_moderate_iou0.7 16.74
+22:25:06 | INFO    | train_detector | epoch 2: train loss 2.1809 (11.9 fr/s, peak 353 MB) | val loss 2.5935 | 3d_moderate_iou0.7 21.65
+22:30:47 | INFO    | train_detector | epoch 3: train loss 2.0346 (12.3 fr/s, peak 353 MB) | val loss 2.4242 | 3d_moderate_iou0.7 27.89
+22:36:36 | INFO    | train_detector | epoch 4: train loss 1.9029 (11.7 fr/s, peak 353 MB) | val loss 2.2958 | 3d_moderate_iou0.7 27.54
+22:42:10 | INFO    | train_detector | epoch 5: train loss 1.7726 (12.4 fr/s, peak 353 MB) | val loss 2.2528 | 3d_moderate_iou0.7 31.77
+22:42:10 | INFO    | train_detector | done: best 3d_moderate_iou0.7 = 31.77 at epoch 5

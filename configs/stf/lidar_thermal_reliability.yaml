@@ -1,0 +1,10 @@
+# Phase 7 reliability-guided attention with thermal, trained with thermal dropout (p = 0.2) so the
+# model also works when thermal is missing.
+_base_: fusion_base.yaml
+experiment:
+  name: stf_lidar_thermal_reliability
+fusion:
+  type: reliability_attention
+  thermal_dropout: 0.2
+paths:
+  output_dir: checkpoints/stf_lidar_thermal_reliability

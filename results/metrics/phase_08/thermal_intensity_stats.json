@@ -1,0 +1,65 @@
+{
+  "val_clear_day": {
+    "n_frames": 150,
+    "missing": 0,
+    "dtype": "uint8",
+    "flat_or_low_contrast": 0,
+    "p1_median": 58.0,
+    "p99_median": 129.0,
+    "std_median": 13.09937165206642
+  },
+  "val_clear_night": {
+    "n_frames": 150,
+    "missing": 6,
+    "dtype": "uint8",
+    "flat_or_low_contrast": 1,
+    "p1_median": 60.0,
+    "p99_median": 140.0,
+    "std_median": 14.481097448239867
+  },
+  "light_fog_day": {
+    "n_frames": 150,
+    "missing": 0,
+    "dtype": "uint8",
+    "flat_or_low_contrast": 7,
+    "p1_median": 51.0,
+    "p99_median": 78.0,
+    "std_median": 6.5104628768391475
+  },
+  "dense_fog_day": {
+    "n_frames": 150,
+    "missing": 0,
+    "dtype": "uint8",
+    "flat_or_low_contrast": 1,
+    "p1_median": 50.0,
+    "p99_median": 75.0,
+    "std_median": 5.597555024149234
+  },
+  "snow_day": {
+    "n_frames": 150,
+    "missing": 0,
+    "dtype": "uint8",
+    "flat_or_low_contrast": 9,
+    "p1_median": 59.0,
+    "p99_median": 104.5,
+    "std_median": 4.817101566190463
+  },
+  "snow_night": {
+    "n_frames": 150,
+    "missing": 0,
+    "dtype": "uint8",
+    "flat_or_low_contrast": 14,
+    "p1_median": 53.0,
+    "p99_median": 79.5,
+    "std_median": 5.144190270414191
+  },
+  "rain": {
+    "n_frames": 150,
+    "missing": 0,
+    "dtype": "uint8",
+    "flat_or_low_contrast": 3,
+    "p1_median": 54.5,
+    "p99_median": 97.5,
+    "std_median": 12.11510510977125
+  }
+}

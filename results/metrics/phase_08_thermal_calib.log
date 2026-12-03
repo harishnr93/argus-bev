@@ -1,0 +1,75 @@
+pedestrian targets: fit 455 / 1086 (in reference view), val 304 / 668  (13s)
+grid best: f=1347 pitch=-1.0 yaw=-1.0 score=0.5043  (1896s)
+refined: f=1331.6 cx=326.0 cy=240.0 rot=[-1.0, -1.0, 0.06] score=0.5308  (1952s)
+edge check on val frames ...  (1957s)
+{
+  "params": {
+    "f_px": 1331.5659483805168,
+    "cx": 326.0,
+    "cy": 240.0,
+    "rotation_correction_deg": [
+      -1.0,
+      -1.0,
+      0.0625
+    ],
+    "rotation_correction_norm_deg": 1.4155939566132654,
+    "implied_lens_mm": 22.63662112246879,
+    "fit_score": 0.5307512335435609,
+    "n_fit_targets": 455
+  },
+  "validation": {
+    "n_val_targets": 304,
+    "n_val_edge_frames": 116,
+    "warm_contrast_estimate": 0.5300176694725574,
+    "warm_contrast_nominal": {
+      "10mm": 0.0729900612736808,
+      "19mm": 0.28887007802222514,
+      "35mm": 0.011777680947737316
+    },
+    "improvement_over_best_nominal": {
+      "vs": "19mm",
+      "mean": 0.24114759145033213,
+      "ci95": [
+        0.15226743984540111,
+        0.33159062470905504
+      ]
+    },
+    "frac_box_warmer_than_shifted_control": 0.5433333333333333,
+    "median_box_contrast": 0.37659469451479766,
+    "median_shifted_control": 0.343574469484195,
+    "perturbation_scores": {
+      "f-": 0.5281200043744937,
+      "f+": 0.5134024023287455,
+      "cx-": 0.5115284620999824,
+      "cx+": 0.5323727279732636,
+      "cy-": 0.5085555345690966,
+      "cy+": 0.49320113347444294,
+      "rx-": 0.318292898933211,
+      "rx+": 0.4180252797260995,
+      "ry-": 0.497035251341829,
+      "ry+": 0.4752190724309899,
+      "rz-": 0.5273679710859875,
+      "rz+": 0.5187262694415388
+    },
+    "perturbation_win_rate": 0.9166666666666666,
+    "edge_check": {
+      "estimate": {
+        "edge_score": 0.09869614370359943,
+        "edge_dist_px_median": 6.196899890899658
+      },
+      "nominal_10mm": {
+        "edge_score": 0.06594651526418226,
+        "edge_dist_px_median": 6.393799781799316
+      },
+      "nominal_19mm": {
+        "edge_score": 0.08142266178439403,
+        "edge_dist_px_median": 6.393799781799316
+      },
+      "nominal_35mm": {
+        "edge_score": 0.05755066492691122,
+        "edge_dist_px_median": 7.0
+      }
+    }
+  }
+}
+saved configs/stf/thermal_calibration_estimated.json  (1969s)

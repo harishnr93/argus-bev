@@ -3,7 +3,7 @@
 Files (dataset root): ``calib_tf_tree_full.json`` (list of ROS ``geometry_msgs/TransformStamped``),
 ``calib_cam_stereo_left.json`` / ``calib_cam_stereo_right.json`` (ROS ``CameraInfo``).
 
-Conventions (verified on the released files, see docs/phases/phase_08_stf.md):
+Conventions (verified on the released files, see docs/phases/phase_08_thermal_stf.md):
 
 * A tf entry ``parent -> child`` stores the child's pose in the parent frame, i.e. ``T_parent<-child``
   (``p_parent = R p_child + t``). Quaternions are stored un-normalised in some entries (the official

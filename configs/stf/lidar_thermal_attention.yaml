@@ -1,0 +1,8 @@
+# Phase 6 local window cross-attention with thermal keys.
+_base_: fusion_base.yaml
+experiment:
+  name: stf_lidar_thermal_attention
+fusion:
+  type: attention
+paths:
+  output_dir: checkpoints/stf_lidar_thermal_attention

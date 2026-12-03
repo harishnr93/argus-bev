@@ -37,7 +37,7 @@ from torch import Tensor, nn
 
 from argus_bev.fusion.attention_fusion import AttentionFusion
 
-CUE_CHANNELS = {"lidar": 2, "rgb": 3, "depth": 4}
+CUE_CHANNELS = {"lidar": 2, "rgb": 3, "depth": 4, "thermal": 3}   # thermal: mean intensity, mean contrast, log(1+n)/5
 
 
 def masked_softmax(logits: Tensor, valid: Tensor, dim: int = 1) -> tuple[Tensor, Tensor]:

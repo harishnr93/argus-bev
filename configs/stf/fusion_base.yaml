@@ -1,0 +1,39 @@
+# Phase 8: LiDAR + thermal fusion on Seeing Through Fog. Every variant: same STF split (clear-weather
+# train / val), same 144 x 144 BEV and LiDAR branch as the STF LiDAR baseline, initialised from it
+# (checkpoints/stf_pillars_car_r46/latest.pt), 6 epochs, same schedule and head; only the fusion differs.
+# Thermal uses the ESTIMATED calibration (STF releases none) - see docs/phases/phase_08_thermal_stf.md.
+_base_: pillars_car.yaml
+
+model:
+  type: fusion
+
+fusion:
+  type: concat
+  modalities: [lidar, thermal]
+  embed_channels: 32
+  out_channels: 64
+  pixel_step: 2                 # camera lifting (unused without rgb/depth; kept for the shared model)
+  reduce: mean
+  min_depth: 2.0
+  thermal_channels: [16, 32, 32]
+  thermal_min_depth: 1.0
+  thermal_calibration: configs/stf/thermal_calibration_estimated.json
+  thermal_dropout: 0.0          # training-time probability of removing thermal (presence 0)
+  drop_thermal: false           # evaluation: run every frame without thermal
+  attention:
+    heads: 2
+    layers: 1
+    window: 4
+    ffn_ratio: 2
+    relative_position: true
+    modality_embedding: true
+  reliability:
+    hidden: 16
+    entropy_weight: 0.0
+    key_bias: true
+    gate: true
+
+train:
+  epochs: 6
+  lr: 0.001
+  init_from: checkpoints/stf_pillars_car_r46/latest.pt

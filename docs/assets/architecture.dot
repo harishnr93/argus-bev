@@ -9,7 +9,7 @@ digraph ARGUS {
     lidar  [label="LiDAR\npoint cloud", fillcolor="#dbeafe", color="#2563eb"]
     rgb    [label="RGB\n(left camera)", fillcolor="#dcfce7", color="#16a34a"]
     stereo [label="Stereo pair", fillcolor="#fef9c3", color="#ca8a04"]
-    ir     [label="Thermal IR\n(optional, planned)", fillcolor="#f3f4f6", color="#9ca3af", style="rounded,filled,dashed", fontcolor="#6b7280"]
+    ir     [label="Thermal IR\n(optional; STF only, Phase 8)", fillcolor="#f3f4f6", color="#9ca3af", style="rounded,filled,dashed", fontcolor="#6b7280"]
     { rank=same; lidar; rgb; stereo; ir }
   }
 

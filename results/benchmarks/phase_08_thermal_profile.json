@@ -1,0 +1,141 @@
+{
+  "device": {
+    "python": "3.10.12",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "torch_cuda_build": "12.8",
+    "cudnn": 91002,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+    "gpu_compute_capability": "7.5",
+    "gpu_total_mb": 4095.7,
+    "gpu_free_mb_at_start": 3268.8,
+    "bf16_supported": true
+  },
+  "worst_frame": "2018-02-04_10-09-26_00300",
+  "n_pillars": 3191,
+  "batch_size": 1,
+  "variants": {
+    "lidar_only": {
+      "parameters": 2170921,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 51.53930721282959,
+        "latency_ms_min": 42.682430267333984,
+        "peak_allocated_mb": 268.9072265625,
+        "peak_reserved_mb": 318.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 17.038874483108522,
+        "latency_ms_min": 15.482815742492676,
+        "peak_allocated_mb": 108.02490234375,
+        "peak_reserved_mb": 124.0,
+        "status": "ok",
+        "error": null
+      }
+    },
+    "lidar_thermal_concat": {
+      "parameters": 2225513,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 73.86293497085572,
+        "latency_ms_min": 59.810367584228516,
+        "peak_allocated_mb": 306.1162109375,
+        "peak_reserved_mb": 370.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 27.775283288955688,
+        "latency_ms_min": 22.29657554626465,
+        "peak_allocated_mb": 108.890625,
+        "peak_reserved_mb": 124.0,
+        "status": "ok",
+        "error": null
+      },
+      "thermal_parameters": 34496,
+      "thermal_encoder_ms_median": 1.4346239566802979,
+      "thermal_branch_ms_median": 9.24675178527832
+    },
+    "lidar_thermal_attention": {
+      "parameters": 2214667,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 79.80875701904297,
+        "latency_ms_min": 69.66681671142578,
+        "peak_allocated_mb": 345.482421875,
+        "peak_reserved_mb": 412.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 29.830279207229616,
+        "latency_ms_min": 26.814016342163086,
+        "peak_allocated_mb": 114.25830078125,
+        "peak_reserved_mb": 126.0,
+        "status": "ok",
+        "error": null
+      },
+      "thermal_parameters": 34496,
+      "thermal_encoder_ms_median": 1.6118719577789307,
+      "thermal_branch_ms_median": 9.585280418395996
+    },
+    "lidar_thermal_reliability": {
+      "parameters": 2224957,
+      "train_step": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 88.96226558685302,
+        "latency_ms_min": 77.31814575195312,
+        "peak_allocated_mb": 362.78515625,
+        "peak_reserved_mb": 414.0,
+        "status": "ok",
+        "error": null
+      },
+      "inference": {
+        "device": "cuda",
+        "iterations": 40,
+        "latency_ms_mean": 45.416401863098145,
+        "latency_ms_min": 37.13734436035156,
+        "peak_allocated_mb": 115.5556640625,
+        "peak_reserved_mb": 130.0,
+        "status": "ok",
+        "error": null
+      },
+      "thermal_parameters": 34496,
+      "thermal_encoder_ms_median": 1.849503993988037,
+      "thermal_branch_ms_median": 9.774687767028809
+    }
+  },
+  "metadata": {
+    "timestamp_utc": "2026-12-02T22:44:53+00:00",
+    "git": {
+      "commit": "079fd5979cff52cb14a57818e72d8f678d09ddf0",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3222.8,
+      "bf16_supported": true
+    }
+  }
+}

@@ -4,7 +4,7 @@
 #   * camera FOV = rectified left camera 1024 x 1920 (handled by StfLidarDetection)
 #   * official splits by recording; clear weather for training/validation (adverse weather = test only)
 # Results are NOT comparable with KITTI numbers (different sensor rig, labels, classes, splits); see
-# docs/phases/phase_08_stf.md.
+# docs/phases/phase_08_thermal_stf.md.
 _base_: ../detection/pillars_car.yaml
 
 experiment:

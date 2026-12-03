@@ -1,0 +1,7 @@
+_base_: fusion_base.yaml
+experiment:
+  name: stf_lidar_thermal_concat
+fusion:
+  type: concat
+paths:
+  output_dir: checkpoints/stf_lidar_thermal_concat

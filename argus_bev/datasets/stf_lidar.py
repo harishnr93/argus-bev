@@ -1,6 +1,6 @@
 """STF (Seeing Through Fog) samples for the LiDAR detector: same pipeline as KITTI, STF geometry.
 
-Differences from KITTI handled here (all measured on the release, see docs/phases/phase_08_stf.md):
+Differences from KITTI handled here (all measured on the release, see docs/phases/phase_08_thermal_stf.md):
   * HDL64 (strongest return) scans are float32 (N, 5); intensity is 0..255 (KITTI reflectance 0..1),
     so it is divided by 255 to keep the pillar features in the KITTI range.
   * Camera FOV = rectified left camera, 1024 x 1920, f = 2355.7 (horizontal FOV ~44 deg vs ~81 deg in KITTI).
@@ -55,7 +55,12 @@ class StfLidarMixin:
         return p
 
     def cached_points(self, fid: str) -> Tensor:
-        return torch.from_numpy(np.load(self.root / STF_FOV_CACHE_DIR / f"{fid}.npy"))
+        path = self.root / STF_FOV_CACHE_DIR / f"{fid}.npy"
+        try:
+            return torch.from_numpy(np.load(path))
+        except (EOFError, ValueError) as e:
+            raise RuntimeError(f"corrupt FOV cache file {path}; rebuild with "
+                               "`python scripts/prepare_stf.py --fov-cache`") from e
 
     def eval_kwargs(self, frame: StfKittiFrame) -> dict[str, Any]:
         return frame.eval_kwargs

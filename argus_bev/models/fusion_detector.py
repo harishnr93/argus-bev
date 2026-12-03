@@ -10,8 +10,16 @@ All camera features are lifted with the same pixels (sub-grid of the network ima
 stereo depth) into the same BEV grid as the LiDAR backbone output (bev.grid). LiDAR submodules use
 the PillarDetector names (pfn, backbone), so a Phase 4 checkpoint initialises them directly.
 
-Presence masks: ``batch["presence"]`` (B, 3) for (lidar, rgb, depth). A modality with presence 0
-contributes zero embeddings and a zero mask; camera cells with no lifted sample are masked too.
+Presence masks: ``batch["presence"]`` (B, 3) for (lidar, rgb, depth) or (B, 4) with thermal. A
+modality with presence 0 contributes zero embeddings and a zero mask; camera cells with no lifted
+sample are masked too. A 3-entry presence vector (KITTI) means thermal is absent.
+
+Thermal (Phase 8, optional sensor): ThermalEncoder (trainable, stride 8) -> 1x1 proj (E). Thermal has
+no depth of its own, so it is anchored to LiDAR: every LiDAR point in a pillar is projected into the
+thermal image with the *estimated* thermal calibration (``T_thermal_from_lidar`` already undoes the
+sample's augmentation), the feature map is sampled there (bilinear), and the samples are averaged
+per BEV cell together with [log(1 + n) / 5, mean normalised intensity] -> 3x3 conv (E). Cells without a
+point that projects into the thermal image are masked.
 """
 
 from __future__ import annotations
@@ -29,11 +37,12 @@ from argus_bev.fusion.attention_fusion import AttentionFusion
 from argus_bev.fusion.fixed_weight_fusion import FixedWeightFusion
 from argus_bev.fusion.reliability_fusion import ReliabilityAttentionFusion
 from argus_bev.models.encoders.depth import DepthEncoder, encode_depth_input
+from argus_bev.models.encoders.thermal import ThermalEncoder, thermal_input
 from argus_bev.models.heads.center_head import CenterHead
 from argus_bev.models.lidar.bev_backbone import BEVBackbone
 from argus_bev.models.lidar.pillar_encoder import PillarFeatureNet, scatter_to_bev
 
-MODALITY_INDEX = {"lidar": 0, "rgb": 1, "depth": 2}
+MODALITY_INDEX = {"lidar": 0, "rgb": 1, "depth": 2, "thermal": 3}
 RGB_IN_CHANNELS = 128          # ResNet-18 layer2
 
 
@@ -65,6 +74,12 @@ class FusionDetector(nn.Module):
             self.depth_reduce = projection(self.depth_encoder.out_channels, E)
             self.depth_bev = conv3(E + 4, E)
             in_ch["depth"] = E
+        if "thermal" in self.modalities:
+            self.thermal_encoder = ThermalEncoder(channels=tuple(fz.get("thermal_channels", (16, 32, 32))))
+            self.thermal_reduce = projection(self.thermal_encoder.out_channels, E)
+            self.thermal_bev_conv = conv3(E + 2, E)
+            self.thermal_min_depth = float(fz.get("thermal_min_depth", 1.0))
+            in_ch["thermal"] = E
         if fz["type"] == "concat":
             self.fusion = ConcatFusion(in_ch, E, Fo)
         elif fz["type"] == "fixed_weight":
@@ -91,6 +106,60 @@ class FusionDetector(nn.Module):
         self.head = CenterHead(Fo, self.num_classes, int(m["head_channels"]))
 
     # ------------------------------------------------------------------ per-modality BEV maps
+    @staticmethod
+    def presence(batch: Mapping[str, Any], m: str) -> Tensor:
+        """(B,) presence of modality m; 0 when the batch's presence vector has no entry for it."""
+        pres = batch["presence"].float()
+        k = MODALITY_INDEX[m]
+        return pres[:, k] if pres.shape[1] > k else pres.new_zeros(pres.shape[0])
+
+    def thermal_bev(self, batch: Mapping[str, Any]) -> dict[str, Tensor]:
+        """LiDAR-anchored thermal BEV features (B, E, H, W), count / mask (B, 1, H, W), cues (B, 3, H, W)."""
+        B = int(batch["batch_size"])
+        H, W = self.head_grid.shape_hw
+        th = batch["thermal"].float()                                    # (B, 1, Ht, Wt) normalised
+        fmap = self.thermal_reduce(self.thermal_encoder(th))              # (B, E, Ht/8, Wt/8)
+        pix = thermal_input(th)                                           # (B, 2, Ht, Wt) intensity, contrast
+        Ht, Wt = th.shape[-2:]
+        pres = self.presence(batch, "thermal")
+        E = fmap.shape[1]
+        feats, stats, cues, counts = [], [], [], []
+        npts = batch["num_points"]
+        slot = torch.arange(batch["voxels"].shape[1], device=npts.device)[None] < npts[:, None]
+        for b in range(B):
+            empty = fmap.new_zeros(E, H, W), fmap.new_zeros(2, H, W), fmap.new_zeros(3, H, W), fmap.new_zeros(H, W)
+            if pres[b] <= 0:
+                for lst, v in zip((feats, stats, cues, counts), empty):
+                    lst.append(v)
+                continue
+            sel = batch["batch_index"] == b
+            pts = batch["voxels"][sel][slot[sel]][:, :3].float()          # augmented LiDAR frame
+            T, K = batch["T_thermal_from_lidar"][b].float(), batch["thermal_K"][b].float()
+            pc = pts @ T[:3, :3].T + T[:3, 3]
+            z = pc[:, 2]
+            zs = torch.where(z > self.thermal_min_depth, z, torch.ones_like(z))
+            u = K[0, 0] * pc[:, 0] / zs + K[0, 2]
+            v = K[1, 1] * pc[:, 1] / zs + K[1, 2]
+            ok = (z > self.thermal_min_depth) & (u >= 0) & (u <= Wt - 1) & (v >= 0) & (v <= Ht - 1)
+            if not bool(ok.any()):
+                for lst, val in zip((feats, stats, cues, counts), empty):
+                    lst.append(val)
+                continue
+            grid = torch.stack([(u[ok] + 0.5) / Wt * 2 - 1, (v[ok] + 0.5) / Ht * 2 - 1], -1)[None, None]
+            f = torch.nn.functional.grid_sample(fmap[b:b + 1], grid, mode="bilinear", align_corners=False)[0, :, 0]
+            q = torch.nn.functional.grid_sample(pix[b:b + 1], grid, mode="bilinear", align_corners=False)[0, :, 0]
+            agg = aggregate_points(pts[ok], torch.cat([f, q], 0).T, self.head_grid, "mean")
+            cnt = agg.count.float()
+            logn = torch.log1p(cnt)[None] / 5.0
+            feats.append(agg.features[:E])
+            stats.append(torch.cat([logn, agg.features[E:E + 1]]))
+            cues.append(torch.cat([agg.features[E:E + 2], logn]))
+            counts.append(cnt)
+        count = torch.stack(counts)[:, None]
+        mask = (count > 0).float() * pres.view(B, 1, 1, 1)
+        out = self.thermal_bev_conv(torch.cat([torch.stack(feats), torch.stack(stats)], 1))
+        return {"thermal": out, "count": count, "mask": mask, "cues": torch.stack(cues) * mask}
+
     def lidar_bev(self, batch: Mapping[str, Any]) -> Tensor:
         feats = self.pfn(batch["voxels"], batch["num_points"], batch["coords"])
         canvas = scatter_to_bev(feats, batch["coords"], batch["batch_index"], int(batch["batch_size"]), self.pillar_grid)
@@ -219,6 +288,10 @@ class FusionDetector(nn.Module):
                     feats[m] = cam[m]
                     masks[m] = cam["mask"] * pres[:, MODALITY_INDEX[m]].view(B, 1, 1, 1)
             feats["_count"] = cam["count"]
+        if "thermal" in self.modalities:
+            thm = self.thermal_bev(batch)
+            feats["thermal"], masks["thermal"] = thm["thermal"], thm["mask"]
+            feats["_thermal_count"] = thm["count"]
         res: dict[str, Any] = {"feats": feats, "masks": masks}
         if self.needs_cues:
             lc, lvalid = self.lidar_cues(batch)
@@ -228,6 +301,9 @@ class FusionDetector(nn.Module):
                 if m in self.modalities:
                     res["cues"][m] = cam[f"{m}_cues"] * masks[m]
                     res["cell_valid"][m] = masks[m]
+            if "thermal" in self.modalities:
+                res["cues"]["thermal"] = thm["cues"]
+                res["cell_valid"]["thermal"] = masks["thermal"]
         return res
 
     def forward(self, batch: Mapping[str, Any], return_bev: bool = False) -> dict[str, Any]:

@@ -3,7 +3,7 @@
 **Uncertainty-Aware Multimodal Transformer Fusion for Robust 3D Object Detection**
 
 ARGUS-BEV is a lightweight, reproducible 3D object detection stack in Bird's-Eye-View (BEV). It
-fuses LiDAR, RGB and stereo-derived depth on one BEV grid and learns how much to trust each sensor
+fuses LiDAR, RGB, stereo-derived depth and (on Seeing Through Fog) real thermal infrared on one BEV grid and learns how much to trust each sensor
 in every cell. It is built and measured on a **4 GB GTX 1650 Ti** at batch size 1. Every number here
 was measured on that hardware with the scripts in this repository: KITTI-style AP|R40 from our own
 evaluator on a reduced range (not the official devkit), single training runs unless stated otherwise.
@@ -24,9 +24,9 @@ evaluator on a reduced range (not the official devkit), single training runs unl
 | 5 | Image/depth → BEV lifting, concat and fixed-weight fusion | Fixed weight 57.3 % vs LiDAR-only 55.4 % 3D mod. | [phase_05](docs/phases/phase_05_bev_fusion.md) |
 | 6 | Local cross-modal window attention (LiDAR queries) | 60.7 % vs concat 60.0 % / fixed 58.7 % at 128×128 BEV | [phase_06](docs/phases/phase_06_attention.md) |
 | 7 | Reliability-guided fusion, controlled degradation, modality dropout | Modality-dropout training: **+11.1 AP [6.8, 14.3]** with depth missing and +5.5 [2.4, 7.9] with no cameras (vs plain attention); learned reliability weights track LiDAR density but **not** camera quality | [phase_07](docs/phases/phase_07_reliability.md) |
-| — | Thermal IR (optional sensor) | Deferred: KITTI has no thermal; Seeing Through Fog verified as candidate (no FIR intrinsics released) | [thermal_deferred](docs/thermal_deferred.md) |
+| 8 | Real thermal IR on Seeing Through Fog: estimated FIR calibration, thermal CNN, LiDAR-anchored thermal BEV, LiDAR + thermal fusion in 6 weather splits | **No measurable thermal gain**: every paired CI vs LiDAR-only includes 0 or is negative (dense fog +0.2 to +1.4, CIs include 0); learned thermal weight ≈ 0.07; fog/snow collapse thermal contrast. STF AP is not comparable with KITTI | [phase_08](docs/phases/phase_08_thermal_stf.md) |
 
-Tests: **247/247 pass on CUDA; 243 + 4 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
+Tests: **280/280 pass on CUDA; 276 + 4 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
 run-to-run variance could explain, unless a confidence interval says otherwise.
 
 ## Architecture
@@ -43,7 +43,17 @@ checks, measured GPU numbers) before the next one starts.
 
 ## Gallery
 
-All panels are rendered from real KITTI frames by the scripts in `scripts/visualize_*.py`.
+All panels are rendered from real frames (KITTI; Seeing Through Fog for thermal) by the scripts in `scripts/visualize_*.py`.
+
+<p align="center">
+  <img src="results/visualizations/phase_08/thermal_fusion.gif" width="100%" alt="LiDAR + thermal fusion in dense fog"><br>
+  <sub>Real consecutive dense-fog frames from Seeing Through Fog: RGB, thermal, BEV detections and the learned thermal weight (<a href="docs/phases/phase_08_thermal_stf.md">Phase 8</a>)</sub>
+</p>
+
+<p align="center">
+  <img src="results/visualizations/phase_08/rgb_thermal_pairs.png" width="100%" alt="Real RGB and thermal pairs"><br>
+  <sub>Real RGB / thermal pairs in clear weather, dense fog and snow (<a href="docs/phases/phase_08_thermal_stf.md">Phase 8</a>)</sub>
+</p>
 
 <p align="center">
   <img src="results/visualizations/phase_06/attention_evolution.gif" width="100%" alt="Local cross-modal attention during training"><br>
@@ -83,6 +93,9 @@ pytest -q
 # Phase 7 controlled comparison and robustness evaluation (needs the full camera cache):
 CONFIG_DIR=configs/reliability PREFIX=p7_ bash scripts/run_fusion_experiments.sh fixed attention reliability reliability_dropout
 python scripts/evaluate_robustness.py && python scripts/visualize_reliability.py
+# Phase 8 thermal on Seeing Through Fog (registration required; see the phase doc for data preparation):
+python scripts/calibrate_thermal.py && bash scripts/run_thermal_experiments.sh
+python scripts/analyze_thermal_results.py && python scripts/visualize_thermal.py data && python scripts/visualize_thermal.py models
 ```
 
 More: [setup and data](docs/setup.md) · [coordinate conventions](docs/conventions_summary.md)
@@ -91,11 +104,11 @@ More: [setup and data](docs/setup.md) · [coordinate conventions](docs/conventio
 ## Repository layout
 
 ```
-argus_bev/  bev/ (grid, lifting, aggregation)  calibration/  datasets/ (KITTI, LiDAR, fusion, robust)
+argus_bev/  bev/ (grid, lifting, aggregation)  calibration/  datasets/ (KITTI, LiDAR, fusion, robust, STF)
             depth/ (SGBM)  evaluation/ (decode, NMS, AP|R40)  features/  fusion/ (concat, fixed weight,
             window attention, reliability)  geometry/  losses/  models/  ops/  robustness/  training/
             utils/  visualization/
-configs/    base.yaml  detection/  fusion/ (P5)  attention/ (P6)  reliability/ (P7)  features/  splits/
+configs/    base.yaml  detection/  fusion/ (P5)  attention/ (P6)  reliability/ (P7)  stf/ (P8)  features/  splits/
 scripts/    data download and validation, feature caching, training runners, evaluation, profiling, plots
 tests/      unit/ + integration/ (real-data tests skip when the data is absent)
 docs/       setup, conventions, phases/phase_0N_*.md

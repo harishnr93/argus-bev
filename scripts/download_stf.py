@@ -68,12 +68,14 @@ def main() -> int:
     ap.add_argument("--links", type=Path, required=True, help="file containing the portal's key/url JSON")
     ap.add_argument("--out", type=Path, default=Path("data/seeingthroughfog"))
     ap.add_argument("--subset", nargs="+", default=["core", "extra"], choices=sorted(SUBSETS))
+    ap.add_argument("--folders", nargs="+", default=None,
+                    help="download only these archive folders (overrides --subset), e.g. cam_stereo_right_lut")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true", help="only list files and sizes")
     args = ap.parse_args()
 
     links = parse_links(args.links)
-    folders = {f for s in args.subset for f in SUBSETS[s]}
+    folders = set(args.folders) if args.folders else {f for s in args.subset for f in SUBSETS[s]}
     todo = {k: u for k, u in links.items() if not k.endswith("/") and not k.endswith(".DS_Store")
             and (k.count("/") == 1 or k.split("/")[1] in folders)}
     if not todo:

@@ -89,13 +89,15 @@ def build_fov_cache(root: Path) -> None:
     t0 = time.time()
     for k, fid in enumerate(ids):
         dst = out / f"{fid}.npy"
-        if dst.exists():
+        if dst.exists() and dst.stat().st_size > 128:   # 128 B = .npy header; 0-byte files were left by an interrupted run
             continue
         fr = StfKittiFrame(fid, root, calib)
         pts = torch.from_numpy(fr.points.copy())
         pts[:, 3] *= INTENSITY_SCALE
         fov = pts[fov_mask(pts, fr, calib.image_hw)].numpy().astype(np.float32)
-        np.save(dst, fov)
+        tmp = dst.with_suffix(".tmp.npy")
+        np.save(tmp, fov)
+        tmp.replace(dst)                                  # atomic: a crash never leaves a truncated cache file
         n_full += len(pts); n_fov += len(fov)
         if (k + 1) % 1000 == 0:
             print(f"  FOV cache {k + 1}/{len(ids)}  {time.time() - t0:.0f}s", flush=True)

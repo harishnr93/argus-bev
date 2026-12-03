@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
@@ -24,6 +25,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from argus_bev.datasets.kitti_lidar import collate, to_device  # noqa: E402
 from argus_bev.evaluation.decode import decode_detections  # noqa: E402
 from argus_bev.training.train_detector import Trainer, build_dataset, frame_ids  # noqa: E402
+from argus_bev.utils.config import set_by_path  # noqa: E402
 from argus_bev.utils.device import apply_vram_budget, describe_environment, select_device  # noqa: E402
 from argus_bev.utils.logging import get_logger  # noqa: E402
 from argus_bev.utils.metadata import build_run_metadata, write_json  # noqa: E402
@@ -85,15 +87,28 @@ def main() -> int:
     ap.add_argument("--val-limit", type=int, default=None)
     ap.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     ap.add_argument("--out-dir", default=None)
+    ap.add_argument("--split", default="val", help="config split to evaluate (val / test)")
+    ap.add_argument("--stf-splits", nargs="*", default=None,
+                    help="STF: evaluate on these split files instead (e.g. dense_fog_day dense_fog_night)")
+    ap.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE",
+                    help="override the checkpoint config, e.g. fusion.drop_thermal=true")
+    ap.add_argument("--tag", default=None, help="suffix for the output file names")
     args = ap.parse_args()
 
     ck_path = Path(args.checkpoint)
     ck = torch.load(ck_path, map_location="cpu", weights_only=False)
     cfg = ck["config"]
+    for item in args.set:
+        key, _, raw = item.partition("=")
+        set_by_path(cfg, key.strip(), yaml.safe_load(raw))
+    split = args.split
+    if args.stf_splits:
+        cfg["dataset"]["splits"]["eval"] = list(args.stf_splits)
+        split = "eval"
     device = select_device(args.device)
     apply_vram_budget(device, cfg["runtime"]["vram_budget_mb"])
     root = Path(args.root)
-    val_ids = frame_ids(root, cfg, "val", args.val_limit)
+    val_ids = frame_ids(root, cfg, split, args.val_limit)
     trainer = Trainer(cfg, root, ck_path.parent, device, val_ids[:1], val_ids)
     trainer.model.load_state_dict(ck["model"])
     log.info("evaluating %s (epoch %d) on %d val frames", ck_path, ck["epoch"] - 1, len(val_ids))
@@ -102,8 +117,9 @@ def main() -> int:
     wall = time.perf_counter() - t0
     preds = res.pop("predictions")
     out_dir = Path(args.out_dir or REPO_ROOT / "results/detection" / cfg["experiment"]["name"])
-    name = ck_path.stem
-    report = {"checkpoint": str(ck_path), "epoch": ck["epoch"] - 1, "val_frames": len(val_ids), "eval_wall_s": wall,
+    name = ck_path.stem + (f"_{args.tag}" if args.tag else "")
+    report = {"checkpoint": str(ck_path), "epoch": ck["epoch"] - 1, "val_frames": len(val_ids),
+              "split": args.stf_splits or split, "overrides": args.set, "eval_wall_s": wall,
               "ap": res["ap"], "ap_details": res["ap_details"], "val_loss": res["val_loss"],
               "latency_full_pipeline_ms_median": res["val_latency_ms_median"], "peak_alloc_mb": res["val_peak_alloc_mb"],
               "stages": stage_latency(trainer, val_ids), "device": describe_environment(),

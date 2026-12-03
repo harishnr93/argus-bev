@@ -139,7 +139,7 @@ def stf_boxes_camera(objs: Sequence[StfObject]) -> Tensor:
     """KITTI-style camera boxes ``(x, y, z, h, w, l, ry)`` [bottom centre, yaw about camera y].
 
     Convention verified against LiDAR point membership on real frames (scripts/validate_stf.py,
-    docs/phases/phase_08_stf.md): ``location`` is the bottom centre and ``ry = orient3d``,
+    docs/phases/phase_08_thermal_stf.md): ``location`` is the bottom centre and ``ry = orient3d``,
     exactly as in KITTI ``label_2``.
     """
     if not objs:
@@ -152,6 +152,9 @@ class StfFrame:
     frame_id: str
     root: Path
     calib_obj: StfCalibration | None = None
+
+    def __post_init__(self) -> None:
+        self.root = Path(self.root)
 
     def path(self, modality: str) -> Path:
         sub, ext = MODALITIES[modality]
