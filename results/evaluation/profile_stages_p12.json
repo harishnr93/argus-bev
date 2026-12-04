@@ -1,0 +1,162 @@
+{
+ "device": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "mode": "stages",
+ "results": [
+  {
+   "run": "p12_start_32m",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 7.53339184820652,
+    "decode_nms": 2.622607946395874,
+    "depth_encoder": 0.2633119970560074,
+    "detection_head": 1.1565600037574768,
+    "fusion": 6.350415945053101,
+    "host_to_device_copy": 1.245311975479126,
+    "lidar_bev_backbone": 4.997712135314941,
+    "lidar_pillar_encoder": 1.9368640184402466,
+    "model_forward": 26.89420795440674,
+    "rgb_encoder": 2.14630389213562
+   },
+   "end_to_end_ms": {
+    "median": 30.941439628601074,
+    "p90": 37.751547241210936,
+    "mean": 33.386994043986
+   },
+   "peak_allocated_mb": 90.57666015625,
+   "peak_reserved_mb": 116.0,
+   "parameters": {
+    "registered": 2173438,
+    "frozen_rgb_encoder": 683072,
+    "total": 2856510,
+    "trainable": 2173438
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p12_start_32m",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 9.340271532535553,
+    "decode_nms": 3.0660480260849,
+    "depth_encoder": 0.3256960064172745,
+    "detection_head": 5.242511987686157,
+    "fusion": 12.726783752441406,
+    "host_to_device_copy": 1.2728959918022156,
+    "lidar_bev_backbone": 27.343600273132324,
+    "lidar_pillar_encoder": 1.8966879844665527,
+    "model_forward": 67.04747009277344,
+    "rgb_encoder": 9.028271675109863
+   },
+   "end_to_end_ms": {
+    "median": 71.94638061523438,
+    "p90": 89.98777542114259,
+    "mean": 76.41050364176432
+   },
+   "peak_allocated_mb": 79.1484375,
+   "peak_reserved_mb": 90.0,
+   "parameters": {
+    "registered": 2173438,
+    "frozen_rgb_encoder": 683072,
+    "total": 2856510,
+    "trainable": 2173438
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_nll_nb",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 7.436800144612789,
+    "decode_nms": 3.015552043914795,
+    "depth_encoder": 0.2314240038394928,
+    "detection_head": 2.108224034309387,
+    "fusion": 6.7271199226379395,
+    "host_to_device_copy": 2.209023952484131,
+    "lidar_bev_backbone": 4.921855926513672,
+    "lidar_pillar_encoder": 3.428463935852051,
+    "model_forward": 29.154656410217285,
+    "rgb_encoder": 2.150399923324585
+   },
+   "end_to_end_ms": {
+    "median": 34.362192153930664,
+    "p90": 37.68882598876953,
+    "mean": 35.10563503901164
+   },
+   "peak_allocated_mb": 155.67529296875,
+   "peak_reserved_mb": 338.0,
+   "parameters": {
+    "registered": 2282785,
+    "frozen_rgb_encoder": 683072,
+    "total": 2965857,
+    "trainable": 2282785
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_nll_nb",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 9.08223982155323,
+    "decode_nms": 3.3669281005859375,
+    "depth_encoder": 0.4917439967393875,
+    "detection_head": 8.6485595703125,
+    "fusion": 14.615952014923096,
+    "host_to_device_copy": 2.2260639667510986,
+    "lidar_bev_backbone": 27.501999855041504,
+    "lidar_pillar_encoder": 3.225775957107544,
+    "model_forward": 73.93468856811523,
+    "rgb_encoder": 9.118368148803711
+   },
+   "end_to_end_ms": {
+    "median": 79.81756973266602,
+    "p90": 83.29804153442383,
+    "mean": 81.12962608337402
+   },
+   "peak_allocated_mb": 109.16015625,
+   "peak_reserved_mb": 210.0,
+   "parameters": {
+    "registered": 2282785,
+    "frozen_rgb_encoder": 683072,
+    "total": 2965857,
+    "trainable": 2282785
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  }
+ ]
+}

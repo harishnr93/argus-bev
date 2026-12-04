@@ -1,0 +1,123 @@
+[
+ {
+  "name": "python",
+  "status": "ok",
+  "detail": "3.10.12 (Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35)"
+ },
+ {
+  "name": "torch",
+  "status": "ok",
+  "detail": "2.10.0+cu128 (CUDA build 12.8, cuDNN 91002)"
+ },
+ {
+  "name": "numpy",
+  "status": "ok",
+  "detail": "2.2.6"
+ },
+ {
+  "name": "opencv",
+  "status": "ok",
+  "detail": "5.1.0"
+ },
+ {
+  "name": "torchvision",
+  "status": "ok",
+  "detail": "0.25.0+cu128"
+ },
+ {
+  "name": "checkpoint",
+  "status": "ok",
+  "detail": "p11_rd_nll_nb epoch 5, 2.288 M parameters + buffers, modalities ['lidar', 'rgb', 'depth'], region x[0.0,40.96) y[-20.48,20.48) m",
+  "git": "08fadc6e10e4bd349f5bee8456c4c733f369d550"
+ },
+ {
+  "name": "cuda",
+  "status": "ok",
+  "detail": "NVIDIA GeForce GTX 1650 Ti, compute capability 7.5, 16 SMs"
+ },
+ {
+  "name": "tensor_cores",
+  "status": "warn",
+  "detail": "none (GTX 16xx / pre-Volta): FP16 autocast is not expected to help"
+ },
+ {
+  "name": "vram",
+  "status": "ok",
+  "detail": "total 4096 MB, free 3291 MB, configured budget 3200 MB"
+ },
+ {
+  "name": "amp_auto",
+  "status": "ok",
+  "detail": "conv block FP32 19.04 ms vs FP16 74.71 ms -> FP32",
+  "decision": {
+   "setting": "auto",
+   "fp32_ms": 19.040270010009408,
+   "fp16_ms": 74.70823498442769,
+   "speedup": 0.2548617299549132,
+   "resolved": false,
+   "min_speedup": 1.2
+  }
+ },
+ {
+  "name": "dataset_root",
+  "status": "ok",
+  "detail": "/mnt/wsl/project_ws/argus-bev/data/kitti_native/object"
+ },
+ {
+  "name": "kitti/calib",
+  "status": "ok",
+  "detail": "7481 files"
+ },
+ {
+  "name": "kitti/velodyne",
+  "status": "warn",
+  "detail": "missing - the camera-FOV LiDAR cache velodyne_fov/ is used instead"
+ },
+ {
+  "name": "kitti/velodyne_fov",
+  "status": "ok",
+  "detail": "7482 files"
+ },
+ {
+  "name": "kitti/image_2",
+  "status": "ok",
+  "detail": "7481 files"
+ },
+ {
+  "name": "kitti/image_3",
+  "status": "ok",
+  "detail": "7481 files"
+ },
+ {
+  "name": "kitti/label_2",
+  "status": "ok",
+  "detail": "7481 files"
+ },
+ {
+  "name": "camera_cache",
+  "status": "ok",
+  "detail": "7481 frames, spec ef03da870557dcc6"
+ },
+ {
+  "name": "drive_mapping",
+  "status": "ok",
+  "detail": "present (sequence inference available)"
+ },
+ {
+  "name": "forward_cuda",
+  "status": "ok",
+  "detail": "frame 000008: 8 detections, 104.2 ms forward+decode, peak 102 MB allocated / 194 MB reserved"
+ },
+ {
+  "name": "forward_cpu",
+  "status": "ok",
+  "detail": "frame 000008: 8 detections, 358.0 ms forward+decode"
+ },
+ {
+  "name": "cpu_gpu_agreement",
+  "status": "ok",
+  "detail": "8 detections; max centre offset 0.000 cm, max score difference 2.98e-07",
+  "centre_m": 0.0,
+  "score": 2.980232238769531e-07
+ }
+]

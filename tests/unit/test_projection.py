@@ -9,27 +9,27 @@ from argus_bev.geometry.projection import (
     project_points, split_projection, stereo_baseline,
 )
 from argus_bev.geometry.transforms import transform_points
-from tests.kitti_fixtures import CALIB_000000
+from tests.kitti_fixtures import CALIB_SYNTH
 
 D = torch.float64
-CAL = KittiCalibration.from_text(CALIB_000000)
+CAL = KittiCalibration.from_text(CALIB_SYNTH)
 
 
 def test_projection_against_hand_computed_kitti_example() -> None:
-    """Frame 000000 P2; expected values computed by hand from the P2 entries (see test docstring)."""
+    """Synthetic P2 (fx = fy = 720, cx = 620, cy = 180, P2[0,3] = 43.2); expected values computed by hand."""
     uv, depth, valid = project_points(CAL.P2, torch.tensor([[1.0, -0.5, 10.0]], dtype=D))
     # u = (fx*1 + cx*10 + P2[0,3]) / (10 + P2[2,3]), v analog, w = 10 + P2[2,3]
-    assert uv[0, 0].item() == pytest.approx(679.0239380899991, abs=1e-9)
-    assert uv[0, 1].item() == pytest.approx(145.04734511532226, abs=1e-9)
-    assert depth[0].item() == pytest.approx(10.004981016, abs=1e-12)
+    assert uv[0, 0].item() == pytest.approx((720 * 1 + 620 * 10 + 43.2) / 10, abs=1e-9)
+    assert uv[0, 1].item() == pytest.approx((720 * -0.5 + 180 * 10) / 10, abs=1e-9)
+    assert depth[0].item() == pytest.approx(10.0, abs=1e-12)
     assert bool(valid[0])
 
 
 def test_split_projection_and_baseline_hand_computed() -> None:
     K, t2 = split_projection(CAL.P2)
     assert torch.allclose(K, CAL.P2[:, :3])
-    assert t2[0].item() == pytest.approx(0.06046165505191448, abs=1e-12)    # (P2[0,3] - cx*P2[2,3]) / fx
-    assert stereo_baseline(CAL.P2, CAL.P3) == pytest.approx(0.5357352420363782, abs=1e-12)
+    assert t2[0].item() == pytest.approx(43.2 / 720, abs=1e-12)    # (P2[0,3] - cx*P2[2,3]) / fx
+    assert stereo_baseline(CAL.P2, CAL.P3) == pytest.approx(0.54, abs=1e-12)
 
 
 def test_stereo_disparity_matches_baseline() -> None:
@@ -118,5 +118,5 @@ def test_backproject_depth_map_skips_invalid() -> None:
 
 def test_float32_support() -> None:
     uv, depth, valid = project_points(CAL.P2.float(), torch.tensor([[1.0, -0.5, 10.0]]))
-    assert uv.dtype == torch.float32 and uv[0, 0].item() == pytest.approx(679.0239, abs=1e-3)
+    assert uv.dtype == torch.float32 and uv[0, 0].item() == pytest.approx(696.32, abs=1e-3)
     assert not math.isnan(depth.item()) and bool(valid[0])

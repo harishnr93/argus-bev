@@ -38,6 +38,7 @@ from argus_bev.datasets.kitti_lidar import to_device  # noqa: E402
 from argus_bev.evaluation.decode import decode_detections  # noqa: E402
 from argus_bev.evaluation.kitti_eval import _in_range, evaluate, match_frame, prepare_frame  # noqa: E402
 from argus_bev.robustness import benchmark as B  # noqa: E402
+from argus_bev.utils.config import set_by_path  # noqa: E402
 from argus_bev.training.train_detector import build_model, frame_ids, make_loader  # noqa: E402
 from argus_bev.uncertainty.parameterization import UncertaintySpec  # noqa: E402
 from argus_bev.utils.device import describe_environment  # noqa: E402
@@ -201,6 +202,8 @@ def main() -> int:
             log.warning("skip %s: %s missing", m["name"], ck_path)
             continue
         model, cfg, path, epoch = load_model(m["run"], device)
+        for key, val in (suite.get("overrides") or {}).items():       # Phase 12: e.g. evaluate KITTI models on AV2
+            set_by_path(cfg, key, val)
         mods = model_modalities(cfg)
         if ids is None:
             ids = suite_frames(root, cfg, suite["split"], suite.get("frames"))

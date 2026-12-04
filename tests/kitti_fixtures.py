@@ -1,7 +1,8 @@
-"""Helpers to build tiny synthetic KITTI trees and load the real frame-000000 calibration fixture.
+"""Helpers to build tiny synthetic KITTI-layout trees.
 
-``tests/fixtures/kitti_calib_000000.txt`` / ``kitti_label_000000.txt`` are verbatim copies of the
-KITTI object training files for frame 000000 (CC BY-NC-SA 3.0), used as known calibration examples.
+``tests/fixtures/kitti_calib_synthetic.txt`` / ``kitti_label_synthetic.txt`` are made-up values in the KITTI file
+format (fx = fy = 720 px, 0.54 m stereo baseline, small rotations; one pedestrian and one car whose 2D boxes are the
+projections of their 3D boxes). They contain no KITTI data.
 """
 
 from __future__ import annotations
@@ -12,13 +13,13 @@ import cv2
 import numpy as np
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-CALIB_000000 = (FIXTURES / "kitti_calib_000000.txt").read_text()
-LABEL_000000 = (FIXTURES / "kitti_label_000000.txt").read_text()
+CALIB_SYNTH = (FIXTURES / "kitti_calib_synthetic.txt").read_text()
+LABEL_SYNTH = (FIXTURES / "kitti_label_synthetic.txt").read_text()
 
 
-def write_frame(root: Path, fid: str, points: np.ndarray | None = None, labels: str = LABEL_000000,
+def write_frame(root: Path, fid: str, points: np.ndarray | None = None, labels: str = LABEL_SYNTH,
                 image_hw: tuple[int, int] = (370, 1224), right_hw: tuple[int, int] | None = None,
-                calib: str = CALIB_000000, skip: tuple[str, ...] = (), split: str = "training") -> None:
+                calib: str = CALIB_SYNTH, skip: tuple[str, ...] = (), split: str = "training") -> None:
     """Write one synthetic frame in KITTI layout; modalities in ``skip`` are omitted."""
     base = root / split
     if "velodyne" not in skip:

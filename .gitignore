@@ -1,5 +1,6 @@
 # Environments
 .venv/
+.venv-py123d/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -24,3 +25,14 @@ results/**/*.mp4
 # local notes / signed dataset download links (contain credentials)
 others_/
 third_party/
+
+# Renderings of Seeing Through Fog sensor data (images / point clouds). The STF terms allow research use only and
+# no redistribution, so these are generated locally and never committed. Aggregate STF metric plots are committed.
+results/visualizations/phase_08/rgb_thermal_pairs.png
+results/visualizations/phase_08/thermal_lidar_projection.png
+results/visualizations/phase_08/thermal_bev_features.png
+results/visualizations/phase_08/detections_rgb_vs_thermal.png
+results/visualizations/phase_08/thermal_fusion.gif
+results/visualizations/phase_10/stf/failure_cases/
+results/visualizations/phase_10/stf/thermal_failure.gif
+results/visualizations/phase_12/demo_thermal_stf.png

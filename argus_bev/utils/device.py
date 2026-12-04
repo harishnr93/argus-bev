@@ -67,3 +67,48 @@ def apply_vram_budget(device: torch.device, budget_mb: float) -> float | None:
     fraction = min(1.0, budget_mb * 2**20 / total)
     torch.cuda.set_per_process_memory_fraction(fraction, index)
     return fraction
+
+
+_AMP_DECISION: dict[str, Any] = {}
+
+
+def resolve_amp(setting: Any, device: torch.device, min_speedup: float = 1.2) -> tuple[bool, dict[str, Any]]:
+    """Resolve ``runtime.amp`` (true | false | "auto") to a bool and a record of how it was decided.
+
+    ``auto`` times a representative 3x3 conv block (forward + backward) in FP32 and under FP16 autocast on this
+    device and enables AMP only if FP16 is at least ``min_speedup`` x faster. On the GTX 1650 Ti (no tensor cores)
+    FP16 is slower, so ``auto`` resolves to FP32 there. CPU always resolves to FP32.
+    """
+    if isinstance(setting, str) and setting.lower() == "auto":
+        if device.type != "cuda":
+            return False, {"setting": "auto", "resolved": False, "reason": "cpu"}
+        key = str(device)
+        if key not in _AMP_DECISION:
+            import time
+            net = torch.nn.Sequential(*[torch.nn.Sequential(torch.nn.Conv2d(64, 64, 3, padding=1), torch.nn.BatchNorm2d(64),
+                                                            torch.nn.ReLU()) for _ in range(4)]).to(device)
+            x = torch.randn(1, 64, 128, 128, device=device)
+
+            def bench(fp16: bool) -> float:
+                ts = []
+                for i in range(25):
+                    torch.cuda.synchronize(device)
+                    t0 = time.perf_counter()
+                    with torch.autocast("cuda", dtype=torch.float16, enabled=fp16):
+                        y = net(x).float().sum()
+                    y.backward()
+                    torch.cuda.synchronize(device)
+                    if i >= 5:
+                        ts.append(time.perf_counter() - t0)
+                return float(sorted(ts)[len(ts) // 2] * 1e3)
+
+            t32, t16 = bench(False), bench(True)
+            del net, x
+            torch.cuda.empty_cache()
+            _AMP_DECISION[key] = {"setting": "auto", "fp32_ms": t32, "fp16_ms": t16, "speedup": t32 / t16,
+                                  "resolved": t32 / t16 >= min_speedup, "min_speedup": min_speedup}
+            _log.info("runtime.amp=auto: conv block fp32 %.2f ms, fp16 %.2f ms -> %s", t32, t16,
+                      "FP16 autocast" if _AMP_DECISION[key]["resolved"] else "FP32")
+        d = _AMP_DECISION[key]
+        return bool(d["resolved"]), dict(d)
+    return bool(setting) and device.type == "cuda", {"setting": bool(setting), "resolved": bool(setting) and device.type == "cuda"}

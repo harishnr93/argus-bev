@@ -3,20 +3,20 @@ import torch
 
 from argus_bev.calibration.kitti import CalibrationError, KittiCalibration
 from argus_bev.geometry.transforms import to_homogeneous_4x4
-from tests.kitti_fixtures import CALIB_000000
+from tests.kitti_fixtures import CALIB_SYNTH
 
-CAL = KittiCalibration.from_text(CALIB_000000)
+CAL = KittiCalibration.from_text(CALIB_SYNTH)
 
 
-def test_parse_real_file() -> None:
-    assert CAL.P2[0, 0].item() == pytest.approx(707.0493)
-    assert CAL.P2[0, 3].item() == pytest.approx(45.75831)
+def test_parse_kitti_format_file() -> None:
+    assert CAL.P2[0, 0].item() == pytest.approx(720.0)
+    assert CAL.P2[0, 3].item() == pytest.approx(43.2)
     assert CAL.Tr_velo_to_cam.shape == (3, 4) and CAL.Tr_imu_to_velo is not None
     assert torch.allclose(CAL.T_rect_from_lidar, to_homogeneous_4x4(CAL.R0_rect) @ to_homogeneous_4x4(CAL.Tr_velo_to_cam))
     assert torch.allclose(CAL.T_lidar_from_rect @ CAL.T_rect_from_lidar, torch.eye(4, dtype=torch.float64), atol=1e-6)
 
 
-def test_real_calibration_passes_validation() -> None:
+def test_fixture_calibration_passes_validation() -> None:
     rep = CAL.validate((375, 1242))
     assert rep.ok, rep.failures
     assert {c.name for c in rep.checks} >= {"stereo baseline 2->3", "LiDAR->camera axes match convention"}
@@ -26,7 +26,7 @@ def test_camera_positions_in_lidar_frame() -> None:
     c0, c2, c3 = (CAL.camera_center_lidar(i) for i in (0, 2, 3))
     assert 0.2 < c0[0].item() < 0.4                     # cameras ~0.27 m ahead of the LiDAR
     assert c2[1] > c0[1] > c3[1]                         # cam2 left of cam0, cam3 right (LiDAR +y = left)
-    assert (c2 - c3).norm().item() == pytest.approx(0.5357, abs=1e-3)
+    assert (c2 - c3).norm().item() == pytest.approx(0.54, abs=1e-6)
 
 
 @pytest.mark.parametrize("text, match", [
@@ -40,15 +40,15 @@ def test_malformed_files_raise(text: str, match: str) -> None:
 
 
 def test_missing_key_and_nan() -> None:
-    lines = [ln for ln in CALIB_000000.splitlines() if not ln.startswith("R0_rect")]
+    lines = [ln for ln in CALIB_SYNTH.splitlines() if not ln.startswith("R0_rect")]
     with pytest.raises(CalibrationError, match="missing"):
         KittiCalibration.from_text("\n".join(lines))
     with pytest.raises(CalibrationError, match="non-finite"):
-        KittiCalibration.from_text(CALIB_000000.replace("7.070493000000e+02", "nan", 1))
+        KittiCalibration.from_text(CALIB_SYNTH.replace("7.200000000000e+02", "nan", 1))
 
 
 def test_extra_keys_and_blank_lines_tolerated() -> None:
-    cal = KittiCalibration.from_text("\n\nFOO: 1 2\n" + CALIB_000000)
+    cal = KittiCalibration.from_text("\n\nFOO: 1 2\n" + CALIB_SYNTH)
     assert torch.equal(cal.P2, CAL.P2)
 
 

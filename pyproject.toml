@@ -27,14 +27,18 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
+[project.scripts]
+argus-bev = "argus_bev.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["argus_bev*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# dash (pulled in by open3d) auto-registers a pytest plugin we do not use
-addopts = "-ra -p no:dash"
+# dash (pulled in by open3d) and a sourced ROS 2 workspace (launch_testing etc.; needs `lark`) auto-register pytest
+# plugins we do not use; the ROS 2 adapter test only needs rclpy
+addopts = "-ra -p no:dash -p no:launch_testing -p no:launch_ros -p no:launch_pytest"
 markers = [
     "cuda: requires a CUDA-capable GPU (skipped automatically otherwise)",
 ]

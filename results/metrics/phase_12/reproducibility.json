@@ -1,0 +1,591 @@
+{
+ "environment": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "git": {
+  "commit": "b2c8d962d933c804cc2c47e54b18bac8e86fda36",
+  "dirty": true
+ },
+ "packages": {
+  "torch": "2.10.0+cu128",
+  "torchvision": "0.25.0+cu128",
+  "numpy": "2.2.6",
+  "opencv-python-headless": "5.1.0.95",
+  "scipy": "1.15.3",
+  "matplotlib": "3.10.9",
+  "PyYAML": "6.0.4",
+  "Pillow": "12.3.0",
+  "pytest": "9.2.0"
+ },
+ "determinism": "seeded (python, numpy, torch, CUDA; per-sample corruption seeds keyed by frame id); experiment.deterministic false: CUDA scatter/index ops are non-deterministic - reruns agree to within run-to-run noise, not bit-exactly",
+ "splits": {
+  "kitti_drive_seed42_train": {
+   "frames": 3667,
+   "sha256": "f6b1016ba1b289335f49ac863170be527558226aa80f47da0ff9f1a71f2d277b",
+   "file": "configs/splits/kitti_drive_seed42_train.txt"
+  },
+  "kitti_drive_seed42_val": {
+   "frames": 3814,
+   "sha256": "3a563f204433a1e43f456fc5fe9456ac821c93f7b41261ec6674cc7ef0f7c8d9",
+   "file": "configs/splits/kitti_drive_seed42_val.txt"
+  },
+  "av2_subset_train": {
+   "frames": 1886,
+   "sha256": "60cf304142081146bfe8e15b9ea395a744eff460eff8dee5c520ea619fc705fc",
+   "file": "configs/splits/av2_subset_train.txt"
+  },
+  "av2_subset_val": {
+   "frames": 352,
+   "sha256": "d5cea7a35114989447caf6e57220bec6be551cfb56199547d0f98783847e4148",
+   "file": "configs/splits/av2_subset_val.txt"
+  }
+ },
+ "checkpoints": {
+  "p10_lidar_only": {
+   "description": "KITTI LiDAR-only reference (Phase 10/11)",
+   "status": "trained",
+   "path": "checkpoints/p10_lidar_only/latest.pt",
+   "sha256": "2aa4edf67611d6fdac0a422525e8cd73945630950671cfed9a7dcc635841dae9",
+   "seed": 42,
+   "epochs_trained": 6,
+   "epochs_planned": 6,
+   "best_epoch_val_subset": 5,
+   "best_val_3d_moderate_own_evaluator": 54.43346373544432,
+   "trained_at_utc": "2026-12-03T22:24:44+00:00",
+   "git_at_training": {
+    "commit": "0950c85db2281a016d6512f5f7c43bb922e92b91",
+    "dirty": true
+   },
+   "amp_decision": null,
+   "hyperparameters": {
+    "epochs": 6,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "grad_accumulation_steps": 4,
+    "grad_clip_norm": 10.0,
+    "warmup_fraction": 0.3,
+    "init_from": "checkpoints/pillars_car_r46/latest.pt",
+    "augment": {
+     "flip_y": true,
+     "rotation": [
+      -0.7854,
+      0.7854
+     ],
+     "scaling": [
+      0.95,
+      1.05
+     ]
+    },
+    "val_limit": 1000
+   },
+   "batch_size": 1,
+   "amp_setting": false,
+   "dataset": {
+    "split_name": "kitti_drive_seed42",
+    "classes": [
+     "Car"
+    ]
+   },
+   "bev": {
+    "point_range": [
+     0.0,
+     -20.48,
+     -3.0,
+     40.96,
+     20.48,
+     1.0
+    ],
+    "pillar_size": 0.16,
+    "max_points_per_pillar": 100,
+    "max_pillars": 12000
+   },
+   "fusion": {
+    "type": "concat",
+    "modalities": [
+     "lidar"
+    ],
+    "embed_channels": 32,
+    "out_channels": 64,
+    "attention": {
+     "heads": 2,
+     "layers": 1,
+     "window": 4,
+     "ffn_ratio": 2,
+     "relative_position": true,
+     "modality_embedding": true
+    },
+    "max_depth": null,
+    "depth_channels": [
+     16,
+     32,
+     32
+    ]
+   },
+   "modality_dropout": 0.0,
+   "uncertainty": null,
+   "state_dict_float_values": 2170921
+  },
+  "p11_rd_nll_nb": {
+   "description": "KITTI final model (Phase 11)",
+   "status": "trained",
+   "path": "checkpoints/p11_rd_nll_nb/latest.pt",
+   "sha256": "d394acbe59fbd3a88a10219cb37218977085c52432154449339c1f860e6a05ac",
+   "seed": 42,
+   "epochs_trained": 6,
+   "epochs_planned": 6,
+   "best_epoch_val_subset": 5,
+   "best_val_3d_moderate_own_evaluator": 60.95653915871206,
+   "trained_at_utc": "2026-12-04T11:43:20+00:00",
+   "git_at_training": {
+    "commit": "08fadc6e10e4bd349f5bee8456c4c733f369d550",
+    "dirty": true
+   },
+   "amp_decision": null,
+   "hyperparameters": {
+    "epochs": 6,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "grad_accumulation_steps": 4,
+    "grad_clip_norm": 10.0,
+    "warmup_fraction": 0.3,
+    "init_from": "checkpoints/pillars_car_r46/latest.pt",
+    "augment": {
+     "flip_y": true,
+     "rotation": [
+      -0.7854,
+      0.7854
+     ],
+     "scaling": [
+      0.95,
+      1.05
+     ]
+    },
+    "val_limit": 1000
+   },
+   "batch_size": 1,
+   "amp_setting": false,
+   "dataset": {
+    "split_name": "kitti_drive_seed42",
+    "classes": [
+     "Car"
+    ]
+   },
+   "bev": {
+    "point_range": [
+     0.0,
+     -20.48,
+     -3.0,
+     40.96,
+     20.48,
+     1.0
+    ],
+    "pillar_size": 0.16,
+    "max_points_per_pillar": 100,
+    "max_pillars": 12000
+   },
+   "fusion": {
+    "type": "reliability_attention",
+    "modalities": [
+     "lidar",
+     "rgb",
+     "depth"
+    ],
+    "embed_channels": 32,
+    "out_channels": 64,
+    "attention": {
+     "heads": 2,
+     "layers": 1,
+     "window": 4,
+     "ffn_ratio": 2,
+     "relative_position": true,
+     "modality_embedding": true
+    },
+    "max_depth": null,
+    "depth_channels": [
+     16,
+     32,
+     32
+    ]
+   },
+   "modality_dropout": 0.2,
+   "uncertainty": {
+    "enabled": true,
+    "components": [
+     "x",
+     "y",
+     "z"
+    ]
+   },
+   "state_dict_float_values": 2282785
+  },
+  "p12_start_32m": {
+   "description": "KITTI Phase 12 recommended starting configuration (32 m)",
+   "status": "trained",
+   "path": "checkpoints/p12_start_32m/latest.pt",
+   "sha256": "62008b2fddecacadc32ceae3fb111c9d93d435f43d903b0f77e3201b18777301",
+   "seed": 42,
+   "epochs_trained": 30,
+   "epochs_planned": 30,
+   "best_epoch_val_subset": 28,
+   "best_val_3d_moderate_own_evaluator": 63.11852495018243,
+   "trained_at_utc": "2026-12-04T19:58:13+00:00",
+   "git_at_training": {
+    "commit": "b2c8d962d933c804cc2c47e54b18bac8e86fda36",
+    "dirty": true
+   },
+   "amp_decision": {
+    "setting": "auto",
+    "fp32_ms": 7.119048008462414,
+    "fp16_ms": 23.719299002550542,
+    "speedup": 0.30013736947693526,
+    "resolved": false,
+    "min_speedup": 1.2
+   },
+   "hyperparameters": {
+    "epochs": 30,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "grad_accumulation_steps": 4,
+    "grad_clip_norm": 5.0,
+    "warmup_fraction": 0.3,
+    "init_from": null,
+    "augment": {
+     "flip_y": true,
+     "rotation": [
+      -0.7854,
+      0.7854
+     ],
+     "scaling": [
+      0.95,
+      1.05
+     ]
+    },
+    "val_limit": 1000
+   },
+   "batch_size": 1,
+   "amp_setting": "auto",
+   "dataset": {
+    "split_name": "kitti_drive_seed42",
+    "classes": [
+     "Car"
+    ]
+   },
+   "bev": {
+    "point_range": [
+     0.0,
+     -16.0,
+     -3.0,
+     32.0,
+     16.0,
+     2.0
+    ],
+    "pillar_size": 0.125,
+    "max_points_per_pillar": 16,
+    "max_pillars": 9000
+   },
+   "fusion": {
+    "type": "reliability_attention",
+    "modalities": [
+     "lidar",
+     "rgb",
+     "depth"
+    ],
+    "embed_channels": 32,
+    "out_channels": 32,
+    "attention": {
+     "heads": 2,
+     "layers": 1,
+     "window": 4,
+     "ffn_ratio": 2,
+     "relative_position": true,
+     "modality_embedding": true
+    },
+    "max_depth": 32.0,
+    "depth_channels": [
+     16,
+     16,
+     16
+    ]
+   },
+   "modality_dropout": 0.15,
+   "uncertainty": {
+    "enabled": false
+   },
+   "state_dict_float_values": 2173438
+  },
+  "stf_lidar_thermal_reliability": {
+   "description": "Seeing Through Fog LiDAR + thermal (Phase 8)",
+   "status": "trained",
+   "path": "checkpoints/stf_lidar_thermal_reliability/latest.pt",
+   "sha256": "09c237812fbc1d5d8b13610e62643f8c9919da45b515d6bba82e6606ac5256d2",
+   "seed": 42,
+   "epochs_trained": 6,
+   "epochs_planned": 6,
+   "best_epoch_val_subset": 5,
+   "best_val_3d_moderate_own_evaluator": 31.96965151056828,
+   "trained_at_utc": "2026-12-02T22:30:54+00:00",
+   "git_at_training": {
+    "commit": "079fd5979cff52cb14a57818e72d8f678d09ddf0",
+    "dirty": true
+   },
+   "amp_decision": null,
+   "hyperparameters": {
+    "epochs": 6,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "grad_accumulation_steps": 4,
+    "grad_clip_norm": 10.0,
+    "warmup_fraction": 0.3,
+    "init_from": "checkpoints/stf_pillars_car_r46/latest.pt",
+    "augment": {
+     "flip_y": true,
+     "rotation": [
+      -0.7854,
+      0.7854
+     ],
+     "scaling": [
+      0.95,
+      1.05
+     ]
+    },
+    "val_limit": null
+   },
+   "batch_size": 1,
+   "amp_setting": false,
+   "dataset": {
+    "split_name": "kitti_drive_seed42",
+    "classes": [
+     "Car"
+    ]
+   },
+   "bev": {
+    "point_range": [
+     0.0,
+     -23.04,
+     -3.6,
+     46.08,
+     23.04,
+     1.0
+    ],
+    "pillar_size": 0.16,
+    "max_points_per_pillar": 100,
+    "max_pillars": 12000
+   },
+   "fusion": {
+    "type": "reliability_attention",
+    "modalities": [
+     "lidar",
+     "thermal"
+    ],
+    "embed_channels": 32,
+    "out_channels": 64,
+    "attention": {
+     "heads": 2,
+     "layers": 1,
+     "window": 4,
+     "ffn_ratio": 2,
+     "relative_position": true,
+     "modality_embedding": true
+    },
+    "max_depth": null,
+    "depth_channels": null
+   },
+   "modality_dropout": null,
+   "uncertainty": null,
+   "state_dict_float_values": 2224957
+  },
+  "av2_lidar_only_ft": {
+   "description": "Argoverse 2 (py123d) LiDAR-only fine-tuned",
+   "status": "trained",
+   "path": "checkpoints/av2_lidar_only_ft/latest.pt",
+   "sha256": "a20f7c1563cb0fe3d2a59489cf0efea1b50715796b20855d83f31225d3686106",
+   "seed": 42,
+   "epochs_trained": 6,
+   "epochs_planned": 6,
+   "best_epoch_val_subset": 5,
+   "best_val_3d_moderate_own_evaluator": 36.209448172253126,
+   "trained_at_utc": "2026-12-04T16:52:03+00:00",
+   "git_at_training": {
+    "commit": "b2c8d962d933c804cc2c47e54b18bac8e86fda36",
+    "dirty": true
+   },
+   "amp_decision": {
+    "setting": false,
+    "resolved": false
+   },
+   "hyperparameters": {
+    "epochs": 6,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "grad_accumulation_steps": 4,
+    "grad_clip_norm": 10.0,
+    "warmup_fraction": 0.3,
+    "init_from": "checkpoints/p10_lidar_only/latest.pt",
+    "augment": {
+     "flip_y": true,
+     "rotation": [
+      -0.7854,
+      0.7854
+     ],
+     "scaling": [
+      0.95,
+      1.05
+     ]
+    },
+    "val_limit": 1000
+   },
+   "batch_size": 1,
+   "amp_setting": false,
+   "dataset": {
+    "split_name": "av2_subset",
+    "classes": [
+     "Car"
+    ]
+   },
+   "bev": {
+    "point_range": [
+     0.0,
+     -20.48,
+     -3.0,
+     40.96,
+     20.48,
+     1.0
+    ],
+    "pillar_size": 0.16,
+    "max_points_per_pillar": 100,
+    "max_pillars": 12000
+   },
+   "fusion": {
+    "type": "concat",
+    "modalities": [
+     "lidar"
+    ],
+    "embed_channels": 32,
+    "out_channels": 64,
+    "attention": {
+     "heads": 2,
+     "layers": 1,
+     "window": 4,
+     "ffn_ratio": 2,
+     "relative_position": true,
+     "modality_embedding": true
+    },
+    "max_depth": null,
+    "depth_channels": [
+     16,
+     32,
+     32
+    ]
+   },
+   "modality_dropout": 0.0,
+   "uncertainty": null,
+   "state_dict_float_values": 2170921
+  },
+  "av2_rd_nll_nb_ft": {
+   "description": "Argoverse 2 (py123d) final model fine-tuned",
+   "status": "trained",
+   "path": "checkpoints/av2_rd_nll_nb_ft/latest.pt",
+   "sha256": "d01bac5a46985cbb672eb3dd1b049baf87bbf70ca6c66a51ea1373e3d12a19e0",
+   "seed": 42,
+   "epochs_trained": 6,
+   "epochs_planned": 6,
+   "best_epoch_val_subset": 4,
+   "best_val_3d_moderate_own_evaluator": 37.39220739407152,
+   "trained_at_utc": "2026-12-04T17:28:38+00:00",
+   "git_at_training": {
+    "commit": "b2c8d962d933c804cc2c47e54b18bac8e86fda36",
+    "dirty": true
+   },
+   "amp_decision": {
+    "setting": false,
+    "resolved": false
+   },
+   "hyperparameters": {
+    "epochs": 6,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "grad_accumulation_steps": 4,
+    "grad_clip_norm": 10.0,
+    "warmup_fraction": 0.3,
+    "init_from": "checkpoints/p11_rd_nll_nb/latest.pt",
+    "augment": {
+     "flip_y": true,
+     "rotation": [
+      -0.7854,
+      0.7854
+     ],
+     "scaling": [
+      0.95,
+      1.05
+     ]
+    },
+    "val_limit": 1000
+   },
+   "batch_size": 1,
+   "amp_setting": false,
+   "dataset": {
+    "split_name": "av2_subset",
+    "classes": [
+     "Car"
+    ]
+   },
+   "bev": {
+    "point_range": [
+     0.0,
+     -20.48,
+     -3.0,
+     40.96,
+     20.48,
+     1.0
+    ],
+    "pillar_size": 0.16,
+    "max_points_per_pillar": 100,
+    "max_pillars": 12000
+   },
+   "fusion": {
+    "type": "reliability_attention",
+    "modalities": [
+     "lidar",
+     "rgb",
+     "depth"
+    ],
+    "embed_channels": 32,
+    "out_channels": 64,
+    "attention": {
+     "heads": 2,
+     "layers": 1,
+     "window": 4,
+     "ffn_ratio": 2,
+     "relative_position": true,
+     "modality_embedding": true
+    },
+    "max_depth": null,
+    "depth_channels": [
+     16,
+     32,
+     32
+    ]
+   },
+   "modality_dropout": 0.2,
+   "uncertainty": {
+    "enabled": true,
+    "components": [
+     "x",
+     "y",
+     "z"
+    ]
+   },
+   "state_dict_float_values": 2282785
+  }
+ }
+}

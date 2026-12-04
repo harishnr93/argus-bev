@@ -29,7 +29,7 @@ def synthetic_tree(root: Path, n: int = 4) -> list[str]:
         car = np.column_stack([rng.uniform(x - 2, x + 2, 400), rng.uniform(y - 0.85, y + 0.85, 400),
                                rng.uniform(-1.6, -0.1, 400), rng.uniform(0, 1, 400)])
         ground = np.column_stack([rng.uniform(3, 20, 1500), rng.uniform(-6, 6, 1500), np.full(1500, -1.7), rng.uniform(0, 1, 1500)])
-        # KITTI label: camera x = -y_lidar, bottom y ~ 1.65, z ~ x_lidar - 0.27 (frame-000000 calibration)
+        # KITTI label: camera x = -y_lidar, bottom y ~ 1.65, z ~ x_lidar - 0.27 (synthetic fixture calibration)
         label = f"Car 0.00 0 0.0 500 150 700 250 1.50 1.70 4.00 {-y:.2f} 1.65 {x - 0.27:.2f} 0.00\n"
         fid = f"{k:06d}"
         write_frame(root, fid, points=np.vstack([car, ground]).astype(np.float32), labels=label)

@@ -63,6 +63,8 @@ class FusionDetector(nn.Module):
         # Phase 11: one scatter for all mean-reduced camera channels (same result; off = reference path)
         self.fused_aggregation = self.reduce == "mean" and bool(fz.get("fused_aggregation", True))
         self.min_depth = float(fz.get("min_depth", 2.0))
+        md = fz.get("max_depth")               # Phase 12: optional stereo range limit applied when lifting (cache unchanged)
+        self.max_depth = None if md is None else float(md)
         self.num_classes = len(det["classes"])
         self.pfn = PillarFeatureNet(self.pillar_grid, int(m["pillar_channels"]))
         self.backbone = BEVBackbone(int(m["pillar_channels"]), bb["layers"], bb["strides"], bb["channels"], bb["up_channels"])
@@ -187,7 +189,7 @@ class FusionDetector(nn.Module):
         for b in range(B):
             cam_present = bool(batch["presence"][b, MODALITY_INDEX["rgb"]] > 0) or bool(batch["presence"][b, MODALITY_INDEX["depth"]] > 0)
             pts = lift_valid_pixels(batch["depth"][b].float(), batch["valid"][b], batch["confidence"][b].float(),
-                                    batch["P"][b], batch["T_lidar_from_rect"][b], self.pixel_step) if cam_present else None
+                                    batch["P"][b], batch["T_lidar_from_rect"][b], self.pixel_step, self.max_depth) if cam_present else None
             if self.fused_aggregation and pts is not None and pts.xyz.shape[0] > 0:
                 self._camera_bev_fused(pts, b, rgb_maps, dmap if need_depth else None, cue_maps, image_hw, out)
                 continue

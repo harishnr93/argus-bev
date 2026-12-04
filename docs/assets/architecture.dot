@@ -1,49 +1,49 @@
 // ARGUS-BEV architecture. Render: dot -Tsvg docs/assets/architecture.dot -o docs/assets/architecture.svg
 digraph ARGUS {
-  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.42, fontname="Helvetica", splines=spline]
-  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, penwidth=1.2, margin="0.14,0.07"]
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.22, ranksep=0.28, fontname="Helvetica", splines=ortho, newrank=true]
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15, penwidth=1.4, margin="0.10,0.06"]
   edge  [fontname="Helvetica", fontsize=9, color="#555555", arrowsize=0.7]
 
   subgraph cluster_in {
-    label="Sensors"; style="rounded,dashed"; color="#999999"; fontsize=11; fontcolor="#444444"
-    lidar  [label="LiDAR\npoint cloud", fillcolor="#dbeafe", color="#2563eb"]
+    label="Sensors"; style="rounded,dashed"; color="#999999"; fontsize=14; fontcolor="#444444"
+    lidar  [label="LiDAR\npoints", fillcolor="#dbeafe", color="#2563eb"]
     rgb    [label="RGB\n(left camera)", fillcolor="#dcfce7", color="#16a34a"]
     stereo [label="Stereo pair", fillcolor="#fef9c3", color="#ca8a04"]
-    ir     [label="Thermal IR\n(optional; STF only, Phase 8)", fillcolor="#f3f4f6", color="#9ca3af", style="rounded,filled,dashed", fontcolor="#6b7280"]
-    { rank=same; lidar; rgb; stereo; ir }
+    ir     [label="Thermal IR\n(optional, STF)\npresence = 0\non KITTI", fillcolor="#f3f4f6", color="#9ca3af", style="rounded,filled,dashed", fontcolor="#6b7280"]
+    { rank=same; lidar; ir; stereo; rgb }
   }
 
-  pillars  [label="Pillarization\n+ PillarNet", fillcolor="#dbeafe", color="#2563eb"]
-  backbone [label="BEV backbone", fillcolor="#dbeafe", color="#2563eb"]
-  resnet   [label="Frozen ResNet-18\n(cached features)", fillcolor="#dcfce7", color="#16a34a"]
-  sgbm     [label="SGBM stereo\n+ LR check", fillcolor="#fef9c3", color="#ca8a04"]
-  lift     [label="Lift valid pixels\nby stereo depth", fillcolor="#fff7ed", color="#ea580c"]
+  pillars  [label="Pillars +\nPillarNet", fillcolor="#dbeafe", color="#2563eb"]
+  backbone [label="BEV\nbackbone", fillcolor="#dbeafe", color="#2563eb"]
+  resnet   [label="Frozen\nResNet-18\n(cached)", fillcolor="#dcfce7", color="#16a34a"]
+  sgbm     [label="SGBM\nstereo depth\n+ LR check", fillcolor="#fef9c3", color="#ca8a04"]
+  lift     [label="Lift pixels\nby stereo\ndepth", fillcolor="#fff7ed", color="#ea580c"]
 
   lbev [label="LiDAR BEV\n(queries)", fillcolor="#bfdbfe", color="#2563eb"]
-  rbev [label="RGB BEV",   fillcolor="#bbf7d0", color="#16a34a"]
-  dbev [label="Depth BEV", fillcolor="#fde68a", color="#ca8a04"]
+  rbev [label="RGB BEV\n(keys,\nvalues)",   fillcolor="#bbf7d0", color="#16a34a"]
+  dbev [label="Depth BEV\n(keys,\nvalues)", fillcolor="#fde68a", color="#ca8a04"]
 
-  cues [label="Quality cues\n+ presence masks", fillcolor="#f5f3ff", color="#7c3aed"]
-  rel  [label="Reliability net\n→ masked softmax\nover valid modalities", fillcolor="#ede9fe", color="#7c3aed"]
-  attn [label="4×4 window cross-attention\nkeys biased by log w\nupdate gated by w\n+ LiDAR residual", fillcolor="#fee2e2", color="#dc2626"]
-  head [label="Center head", fillcolor="#e5e7eb", color="#374151"]
+  cues [label="Quality cues\n+ presence\nmasks", fillcolor="#f5f3ff", color="#7c3aed"]
+  rel  [label="Reliability\nnet → per-cell\nweights w_m", fillcolor="#ede9fe", color="#7c3aed"]
+  attn [label="4×4 window\ncross-attention\nkeys + log w\ngate w\n+ LiDAR residual", fillcolor="#fee2e2", color="#dc2626"]
+  head [label="Center\nhead", fillcolor="#e5e7eb", color="#374151"]
   out  [label="3D boxes\n+ scores", shape=box, style="rounded,filled,bold", fillcolor="#111827", fontcolor="white", color="#111827"]
 
   lidar -> pillars -> backbone -> lbev
   rgb -> resnet -> lift
   stereo -> sgbm
-  sgbm -> lift [label=" depth"]
+  sgbm -> lift
   lift -> rbev
   lift -> dbev
-  ir -> cues [style=dashed, color="#9ca3af", label=" presence = 0\n on KITTI", fontcolor="#6b7280"]
+  ir -> cues [style=dashed, color="#9ca3af", fontcolor="#6b7280"]
 
   lbev -> cues [style=dotted]
   rbev -> cues [style=dotted]
   dbev -> cues [style=dotted]
   cues -> rel
-  rel  -> attn [label=" w_m(cell)", color="#7c3aed", fontcolor="#7c3aed"]
-  lbev -> attn [label=" queries"]
-  rbev -> attn [label=" keys/values"]
+  rel  -> attn [color="#7c3aed", penwidth=1.4]
+  lbev -> attn
+  rbev -> attn
   dbev -> attn
   attn -> head -> out
 

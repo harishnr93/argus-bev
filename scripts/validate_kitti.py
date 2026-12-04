@@ -32,7 +32,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from argus_bev.calibration.kitti import CalibrationError, KittiCalibration  # noqa: E402
 from argus_bev.datasets.kitti import (  # noqa: E402
-    KittiFrame, discover_kitti, make_split, parse_label_file, read_drive_mapping, validate_frame, write_split_file,
+    KittiFrame, discover_kitti, make_split, parse_label_file, read_split_file, read_drive_mapping, validate_frame, write_split_file,
 )
 from argus_bev.depth.stereo import compute_disparity  # noqa: E402
 from argus_bev.geometry.boxes import (  # noqa: E402
@@ -208,18 +208,32 @@ def check_stereo_alignment(root: Path, ids: list[str], max_deg: float, step_deg:
 
 
 # --------------------------------------------------------------------------- 6. splits
-def check_splits(root: Path, ids: list[str], seed: int, val_fraction: float, out_dir: Path) -> dict[str, Any]:
+def _rel(path: Path) -> str:
+    return str(path.relative_to(REPO_ROOT)) if path.is_relative_to(REPO_ROOT) else str(path)
+
+
+def check_splits(root: Path, ids: list[str], seed: int, val_fraction: float, out_dir: Path,
+                 overwrite: bool = False, write: bool = True) -> dict[str, Any]:
     groups = read_drive_mapping(root / "devkit")
     train, val = make_split(ids, val_fraction, seed, groups)
     train2, val2 = make_split(ids, val_fraction, seed, groups)
     dt, dv = {groups[i] for i in train}, {groups[i] for i in val}
     name = f"kitti_drive_seed{seed}"
-    write_split_file(train, out_dir / f"{name}_train.txt")
-    write_split_file(val, out_dir / f"{name}_val.txt")
-    return {"seed": seed, "val_fraction_requested": val_fraction, "n_train": len(train), "n_val": len(val),
+    written, kept = [], []
+    for split, lst in (("train", train), ("val", val)):     # never silently replace a split other runs depend on
+        path = out_dir / f"{name}_{split}.txt"
+        if not write:                                       # check only (e.g. another dataset root)
+            continue
+        if path.is_file() and read_split_file(path) != lst and not overwrite:
+            kept.append(_rel(path))
+            log.warning("%s exists with different frames (other dataset root?) - not overwritten (--overwrite-splits)", path)
+            continue
+        write_split_file(lst, path)
+        written.append(_rel(path))
+    return {"written": written, "existing_differs_not_overwritten": kept,"seed": seed, "val_fraction_requested": val_fraction, "n_train": len(train), "n_val": len(val),
             "drives_train": len(dt), "drives_val": len(dv), "drives_in_both": len(dt & dv),
             "deterministic": train == train2 and val == val2,
-            "files": [str((out_dir / f"{name}_{s}.txt").relative_to(REPO_ROOT)) for s in ("train", "val")],
+            "files": [_rel(out_dir / f"{name}_{s}.txt") for s in ("train", "val")] if write else [],
             "pass": not (dt & dv) and train == train2 and len(set(train) | set(val)) == len(ids)}
 
 
@@ -239,7 +253,8 @@ def make_plots(rep: dict[str, Any], out_dir: Path) -> list[str]:
                 label=f"{names[axis]}: min at {st['argmin_deg'][axis]:+.2f} deg")
     ax.axvline(0, color="0.4", ls=":")
     ax.set(xlabel="rotation added to Tr_velo_to_cam [deg]", ylabel="stereo/LiDAR depth outliers [%]  (>10% rel. error)",
-           title=f"LiDAR-camera alignment: error is minimal at the KITTI calibration ({st['frames']} frames)")
+           title=(f"LiDAR-camera alignment sweep ({st['frames']} frames): "
+                  + ("minimum at the given calibration" if st["pass"] else "minimum NOT within the tolerance")))
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -279,6 +294,10 @@ def make_plots(rep: dict[str, Any], out_dir: Path) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(REPO_ROOT / "data/kitti/object"))
+    ap.add_argument("--overwrite-splits", action="store_true",
+                    help="replace existing configs/splits/kitti_drive_seed<seed>_*.txt even if their frames differ")
+    ap.add_argument("--no-write-splits", action="store_true",
+                    help="only check that a drive-disjoint split exists; write no split files (other dataset roots)")
     ap.add_argument("--stereo-frames", type=int, default=20, help="frames used for the stereo/extrinsic sweep")
     ap.add_argument("--max-deg", type=float, default=1.0)
     ap.add_argument("--step-deg", type=float, default=0.1)
@@ -304,7 +323,8 @@ def main() -> int:
     log.info("stereo/LiDAR: identity outliers %.3f, median rel err %.4f, argmin %s",
              rep["stereo_lidar"]["identity"]["median_outlier_rate"], rep["stereo_lidar"]["identity"]["median_rel_error"],
              rep["stereo_lidar"]["argmin_deg"])
-    rep["splits"] = check_splits(root, all_ids, args.seed, args.val_fraction, REPO_ROOT / "configs/splits")
+    rep["splits"] = check_splits(root, all_ids, args.seed, args.val_fraction, REPO_ROOT / "configs/splits",
+                                 args.overwrite_splits, write=not args.no_write_splits)
     log.info("splits: %s", {k: v for k, v in rep["splits"].items() if k != "files"})
 
     gates = {k: rep[k]["pass"] for k in ("discovery", "calibration", "label_2d3d", "lidar_in_box", "stereo_lidar", "splits")}

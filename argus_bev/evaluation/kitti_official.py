@@ -14,6 +14,10 @@ Protocol (KITTI object devkit ``evaluate_object.cpp``, unchanged):
 port of ``cleanData`` / ``computeStatistics`` / ``getThresholds`` / ``eval_class`` used to cross-check the binary
 (tests and ``scripts/evaluate_kitti.py --validate``) and where no compiler is available.
 
+Attribution: the Python port follows ``evaluate_object.cpp`` of the KITTI object development kit by A. Geiger,
+P. Lenz and R. Urtasun (https://www.cvlibs.net/datasets/kitti/eval_object.php). It is a derivative of that code and is
+subject to the KITTI devkit terms, not to this repository's MIT licence. The devkit itself is not redistributed.
+
 Region: the devkit has no detection region. ``filter_gt_lines`` writes ground truth restricted to the model's
 declared BEV region (object centre in the LiDAR frame; DontCare kept) and predictions are restricted the same way,
 so a car outside the region is neither a TP nor a FN. Numbers are therefore NOT comparable with the KITTI leaderboard.

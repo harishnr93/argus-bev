@@ -1,0 +1,83 @@
+# Phase 12: the recommended STARTING configuration (user spec), mapped onto this code base and trained from scratch.
+# 32 m x 32 m region at 0.25 m BEV cells (128 x 128): a memory-conscious experimental region, NOT the full KITTI range.
+# Epochs, learning rate and the other settings are starting values, not tuned or verified optimal.
+#
+# Spec key                               -> config key here                                  value
+# project.seed                           -> experiment.seed                                  42
+# hardware.mixed_precision: auto         -> runtime.amp: auto (measured FP16-vs-FP32 decision, recorded in the checkpoint)
+# hardware.batch_size / grad. accum.     -> runtime.batch_size / train.grad_accumulation_steps  1 / 4
+# hardware.num_workers                   -> runtime.num_workers                              2
+# bev x/y/z range, resolution 0.25       -> detection.point_range, pillar 0.125 m (head stride 2 -> 0.25 m, 128 x 128)
+# bev.channels 32                        -> fusion.out_channels                              32
+# lidar.max_points_per_pillar 16         -> detection.max_points_per_pillar                  16
+# lidar.max_pillars 4000                 -> detection.max_pillars                            9000  (ADJUSTED, see below)
+# lidar.encoder_channels 32              -> model.pillar_channels                            32
+# rgb resnet18 / pretrained / frozen     -> frozen ImageNet ResNet-18 layer2, recomputed online from the image
+# rgb.cache_features                     -> Phase 3 cache supplies stereo depth; RGB features are online because the
+#                                           training-time degradations change the image
+# depth.method stereo_sgbm               -> cached OpenCV SGBM depth (Phase 3)
+# depth.encoder_channels 16              -> fusion.depth_channels [16, 16, 16]
+# depth.max_depth_m 32                   -> fusion.max_depth 32 (pixels beyond 32 m are not lifted)
+# thermal.enabled false                  -> modalities [lidar, rgb, depth]
+# fusion reliability_transformer         -> fusion.type reliability_attention (Phase 7), E 32, 2 heads, 1 layer, 4x4 windows
+# fusion.modality_dropout 0.15           -> robustness.train.modality_dropout                0.15
+# fusion.lidar_residual                  -> always on: the LiDAR stream is the residual path of the attention block
+# detection center_based, no uncertainty -> CenterHead, uncertainty disabled
+# training adamw 2e-4, wd 0.01, 30 ep, clip 5 -> train.lr / weight_decay / epochs / grad_clip_norm (OneCycle schedule)
+# training.save_best_checkpoint          -> best.pt by 3D AP|R40 moderate on the first 1000 val frames (always saved)
+# evaluation bev_ap, ap_3d, save_predictions -> scripts/evaluate_kitti.py (official devkit; KITTI-format predictions kept)
+#
+# ADJUSTMENT from profiling (scratch measurement on 250 training frames, 0.125 m pillars, 32 m region):
+#   non-empty pillars per frame: median 5435, p95 7266, max 8382 -> max_pillars 4000 is exceeded in 95 % of frames and
+#   drops 15 % of the in-range points (the sparse, mostly distant pillars are cut first). Raised to 9000 (> measured max).
+#   max_points_per_pillar 16 drops 5.7 % of the points on average, all in dense near pillars: kept as specified.
+_base_: ../reliability/base.yaml
+
+experiment:
+  name: p12_start_32m
+  seed: 42
+
+runtime:
+  amp: auto
+  batch_size: 1
+  num_workers: 2
+
+detection:
+  point_range: [0.0, -16.0, -3.0, 32.0, 16.0, 2.0]
+  pillar_size: 0.125
+  max_points_per_pillar: 16
+  max_pillars: 9000
+
+model:
+  pillar_channels: 32
+
+fusion:
+  type: reliability_attention
+  modalities: [lidar, rgb, depth]
+  embed_channels: 32
+  out_channels: 32
+  depth_channels: [16, 16, 16]
+  max_depth: 32.0
+  attention:
+    heads: 2
+    layers: 1
+    window: 4
+
+robustness:
+  train:
+    modality_dropout: 0.15
+
+uncertainty:
+  enabled: false
+
+train:
+  init_from: null
+  epochs: 30
+  lr: 0.0002
+  weight_decay: 0.01
+  grad_accumulation_steps: 4
+  grad_clip_norm: 5.0
+  save_every_epoch: false
+
+paths:
+  output_dir: checkpoints/p12_start_32m

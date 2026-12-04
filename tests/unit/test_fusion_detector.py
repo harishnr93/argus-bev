@@ -12,10 +12,10 @@ from argus_bev.models.fusion_detector import FusionDetector
 from argus_bev.models.lidar.pillar_encoder import pillarize
 from argus_bev.models.heads.center_head import build_targets
 from argus_bev.utils.config import load_config
-from tests.kitti_fixtures import CALIB_000000
+from tests.kitti_fixtures import CALIB_SYNTH
 
 REPO = Path(__file__).resolve().parents[2]
-CAL = KittiCalibration.from_text(CALIB_000000)
+CAL = KittiCalibration.from_text(CALIB_SYNTH)
 SMALL = ["detection.point_range=[0.0,-10.24,-3.0,20.48,10.24,1.0]", "detection.pillar_size=0.32", "detection.max_points_per_pillar=8",
          "model.pillar_channels=8", "model.backbone.layers=[1,1,1]", "model.backbone.channels=[8,16,16]",
          "model.backbone.up_channels=[8,8,8]", "model.head_channels=8", "fusion.embed_channels=8", "fusion.out_channels=16"]

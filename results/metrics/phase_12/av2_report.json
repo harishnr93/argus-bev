@@ -1,0 +1,1522 @@
+{
+ "note": "AP|R40, Car IoU 0.7, official KITTI devkit, each model in its own BEV region; AV2 levels use a LiDAR-point-count occlusion proxy (KITTI-style, not official AV2 metrics)",
+ "export": {
+  "source": "av2_dump",
+  "class_map": {
+   "REGULAR_VEHICLE": "Car",
+   "LARGE_VEHICLE": "Van",
+   "BOX_TRUCK": "Truck",
+   "TRUCK": "Truck",
+   "TRUCK_CAB": "Truck",
+   "BUS": "Misc",
+   "ARTICULATED_BUS": "Misc",
+   "SCHOOL_BUS": "Misc",
+   "VEHICULAR_TRAILER": "Misc",
+   "PEDESTRIAN": "Pedestrian",
+   "OFFICIAL_SIGNALER": "Pedestrian",
+   "BICYCLIST": "Cyclist",
+   "MOTORCYCLIST": "Cyclist",
+   "WHEELED_RIDER": "Cyclist"
+  },
+  "logs": {
+   "00a6ffc1-6ce9-3bc3-a060-6006e9893a1a": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.31230467557907104,
+    "baseline_m": 0.4988000711537955,
+    "crop_top": 477,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Truck": 21,
+     "Misc": 128,
+     "Van": 35,
+     "Pedestrian": 1453,
+     "Car": 319
+    },
+    "location": "PIT"
+   },
+   "01bb304d-7bd8-35f8-bbef-7086b688e35e": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.31157222390174866,
+    "baseline_m": 0.4981983927967567,
+    "crop_top": 476,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 191,
+     "Car": 1354,
+     "Truck": 127,
+     "Misc": 58,
+     "Van": 96
+    },
+    "location": "WDC"
+   },
+   "022af476-9937-3e70-be52-f65420d52703": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.3010253608226776,
+    "baseline_m": 0.49908859388103666,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Cyclist": 126,
+     "Car": 529
+    },
+    "location": "MIA"
+   },
+   "0322b098-7e42-34db-bcec-9a4d072191e9": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.3254150152206421,
+    "baseline_m": 0.49949272197625344,
+    "crop_top": 490,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Misc": 79,
+     "Van": 179,
+     "Pedestrian": 400,
+     "Car": 769
+    },
+    "location": "PIT"
+   },
+   "03b2cf2d-fb61-36fe-936f-36bbf197a8ac": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.26005855202674866,
+    "baseline_m": 0.4992809199836717,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 1286,
+     "Car": 2413
+    },
+    "location": "PIT"
+   },
+   "03fba633-8085-30bc-b675-687a715536ac": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.3511718213558197,
+    "baseline_m": 0.49855256702914563,
+    "crop_top": 490,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 351,
+     "Car": 1018
+    },
+    "location": "PIT"
+   },
+   "04973bcf-fc64-367c-9642-6d6c5f363b61": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.3802489936351776,
+    "baseline_m": 0.49898827571302967,
+    "crop_top": 486,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Car": 858
+    },
+    "location": "MIA"
+   },
+   "0526e68e-2ff1-3e53-b0f8-45df02e45a93": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.29523923993110657,
+    "baseline_m": 0.49926223011611714,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Misc": 79,
+     "Pedestrian": 705,
+     "Car": 762,
+     "Truck": 36
+    },
+    "location": "PIT"
+   },
+   "05853f69-f948-3d04-8d64-d4e721c0e1a5": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.35146477818489075,
+    "baseline_m": 0.4991364495660501,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Truck": 84,
+     "Pedestrian": 1225,
+     "Car": 877
+    },
+    "location": "PIT"
+   },
+   "05fb81ab-5e46-3f63-a59f-82fc66d5a477": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.34963375329971313,
+    "baseline_m": 0.49883154876169955,
+    "crop_top": 477,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Misc": 20,
+     "Pedestrian": 2132,
+     "Car": 727,
+     "Van": 78,
+     "Truck": 51
+    },
+    "location": "PIT"
+   },
+   "067b1c50-6567-3840-ab56-1ca2a0ed9c30": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.39492180943489075,
+    "baseline_m": 0.4991364495660501,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Misc": 241,
+     "Pedestrian": 1819,
+     "Car": 1029
+    },
+    "location": "PIT"
+   },
+   "06852209-b868-306b-b492-ee6dbc914cf8": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.32426753640174866,
+    "baseline_m": 0.4995710372455622,
+    "crop_top": 487,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Car": 478,
+     "Truck": 152,
+     "Pedestrian": 138
+    },
+    "location": "ATX"
+   },
+   "069cc46d-38bb-309d-88cf-296a3d0c0820": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.3833007514476776,
+    "baseline_m": 0.4976092942476034,
+    "crop_top": 474,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 124,
+     "Car": 2200,
+     "Van": 29,
+     "Misc": 46
+    },
+    "location": "PAO"
+   },
+   "06e5ac08-f4cb-34ae-9406-3496f7cadc62": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.30644527077674866,
+    "baseline_m": 0.499218118841281,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Cyclist": 79,
+     "Car": 1212,
+     "Truck": 38
+    },
+    "location": "WDC"
+   },
+   "072c8e90-a51c-3429-9cdf-4dababb4e9d8": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.3652343451976776,
+    "baseline_m": 0.4996609115738663,
+    "crop_top": 476,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Misc": 212,
+     "Van": 81,
+     "Pedestrian": 670,
+     "Car": 427,
+     "Cyclist": 63
+    },
+    "location": "DTW"
+   },
+   "0749e9e0-ca52-3546-b324-d704138b11b5": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.28229978680610657,
+    "baseline_m": 0.49896681710990476,
+    "crop_top": 483,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Car": 1424,
+     "Truck": 198
+    },
+    "location": "PIT"
+   },
+   "074d2237-ed1b-34d7-a2fc-68edbce50bb2": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.31145015358924866,
+    "baseline_m": 0.49846961894970804,
+    "crop_top": 484,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Truck": 60,
+     "Pedestrian": 2645,
+     "Car": 1747,
+     "Misc": 79
+    },
+    "location": "MIA"
+   },
+   "07e4fccb-eb2d-31e5-bbcb-6550d0860f64": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.33696284890174866,
+    "baseline_m": 0.4999392540915468,
+    "crop_top": 485,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Van": 42,
+     "Pedestrian": 97,
+     "Car": 1046,
+     "Misc": 46
+    },
+    "location": "MIA"
+   },
+   "080b1ce2-9477-39ee-8233-b7f33e1dfe56": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.3192382752895355,
+    "baseline_m": 0.4982492190858658,
+    "crop_top": 476,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 607,
+     "Car": 1986,
+     "Misc": 72,
+     "Cyclist": 52,
+     "Truck": 16
+    },
+    "location": "WDC"
+   },
+   "08734a1b-0289-3aa3-a6ba-8c7121521e26": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.32734373211860657,
+    "baseline_m": 0.4999392540915468,
+    "crop_top": 485,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 160,
+     "Car": 771,
+     "Misc": 30
+    },
+    "location": "MIA"
+   },
+   "087695bd-c662-3e86-83b4-aedc3b8eec36": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.32268065214157104,
+    "baseline_m": 0.4989955980968093,
+    "crop_top": 486,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Truck": 74,
+     "Car": 1408,
+     "Misc": 73,
+     "Van": 231,
+     "Pedestrian": 99
+    },
+    "location": "PIT"
+   },
+   "087fec73-1a0c-399a-9292-cc2cf99dc97f": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.31538084149360657,
+    "baseline_m": 0.49883154876169955,
+    "crop_top": 477,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Truck": 132,
+     "Pedestrian": 710,
+     "Car": 582,
+     "Misc": 6,
+     "Cyclist": 4
+    },
+    "location": "PIT"
+   },
+   "08bcc06e-3adf-3651-aa4d-d791004418ca": {
+    "split": "train",
+    "frames": 79,
+    "ground_z_ego": -0.3309325873851776,
+    "baseline_m": 0.4984771463489006,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Truck": 188,
+     "Car": 758,
+     "Misc": 47,
+     "Pedestrian": 32
+    },
+    "location": "PIT"
+   },
+   "094c4119-eb33-3dfb-a18d-492cbdc8413a": {
+    "split": "train",
+    "frames": 78,
+    "ground_z_ego": -0.31782224774360657,
+    "baseline_m": 0.49828149866594884,
+    "crop_top": 475,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Van": 34,
+     "Pedestrian": 236,
+     "Car": 1749,
+     "Cyclist": 2
+    },
+    "location": "MIA"
+   },
+   "02678d04-cc9f-3148-9f95-1ba66347dff9": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.35380852222442627,
+    "baseline_m": 0.4996209960761709,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Cyclist": 39,
+     "Pedestrian": 152,
+     "Car": 309,
+     "Truck": 18
+    },
+    "location": "PIT"
+   },
+   "02a00399-3857-444e-8db3-a8f58489c394": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3063964247703552,
+    "baseline_m": 0.49884558949689606,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Car": 207,
+     "Pedestrian": 9
+    },
+    "location": "MIA"
+   },
+   "04994d08-156c-3018-9717-ba0e29be8153": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3497314155101776,
+    "baseline_m": 0.49928260271885727,
+    "crop_top": 490,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 567,
+     "Car": 825
+    },
+    "location": "PIT"
+   },
+   "05fa5048-f355-3274-b565-c0ddc547b315": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3653564155101776,
+    "baseline_m": 0.49878838047331325,
+    "crop_top": 484,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Car": 351,
+     "Misc": 32,
+     "Truck": 40
+    },
+    "location": "PIT"
+   },
+   "070bbf42-31d3-3aa9-aca4-c262afc9077d": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.34218746423721313,
+    "baseline_m": 0.4984944994991563,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 406,
+     "Car": 614,
+     "Truck": 32,
+     "Cyclist": 20,
+     "Van": 42
+    },
+    "location": "PIT"
+   },
+   "0aa4e8f5-2f9a-39a1-8f80-c2fdde4405a2": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3357909619808197,
+    "baseline_m": 0.4984944994991563,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 76,
+     "Car": 133
+    },
+    "location": "PIT"
+   },
+   "0b5142c1-420b-3fea-9e98-b87327ae22c6": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3127441108226776,
+    "baseline_m": 0.4982492190858658,
+    "crop_top": 476,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 32,
+     "Car": 552,
+     "Misc": 38
+    },
+    "location": "WDC"
+   },
+   "0bae3b5e-417d-3b03-abaa-806b433233b8": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3421386480331421,
+    "baseline_m": 0.49988854490559836,
+    "crop_top": 486,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Van": 27,
+     "Pedestrian": 217,
+     "Car": 284,
+     "Truck": 2
+    },
+    "location": "DTW"
+   },
+   "0c3bad78-9f1e-395d-a376-2eb7499229fd": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3405761420726776,
+    "baseline_m": 0.4982492190858658,
+    "crop_top": 476,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 45,
+     "Car": 355,
+     "Van": 52,
+     "Misc": 22
+    },
+    "location": "WDC"
+   },
+   "0fb7276f-ecb5-3e5b-87a8-cc74c709c715": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3231200873851776,
+    "baseline_m": 0.49950329496083096,
+    "crop_top": 488,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Truck": 11,
+     "Pedestrian": 84,
+     "Car": 490,
+     "Cyclist": 10
+    },
+    "location": "MIA"
+   },
+   "11ba4e81-c26f-3cd1-827d-b6913bcef64e": {
+    "split": "val",
+    "frames": 32,
+    "ground_z_ego": -0.3125976324081421,
+    "baseline_m": 0.49752564113437064,
+    "crop_top": 472,
+    "crop_h": 618,
+    "scale": 0.6064453125,
+    "labels": {
+     "Pedestrian": 348,
+     "Car": 678,
+     "Van": 25
+    },
+    "location": "MIA"
+   }
+  }
+ },
+ "detection": [
+  {
+   "model": "LiDAR-only",
+   "kitti_run": "p10_lidar_only",
+   "ft_run": "av2_lidar_only_ft",
+   "kitti": {
+    "3d": {
+     "easy": 65.70307749999999,
+     "moderate": 57.661379999999994,
+     "hard": 51.554877499999996
+    },
+    "bev": {
+     "easy": 92.5858925,
+     "moderate": 86.59643,
+     "hard": 81.06250500000002
+    },
+    "frames": 3814,
+    "region": [
+     0.0,
+     -20.48,
+     40.96,
+     20.48
+    ],
+    "n_gt_car": 8538,
+    "latency_ms_median": 46.18971198215149
+   },
+   "av2_zs": {
+    "3d": {
+     "easy": 7.043917499999999,
+     "moderate": 6.455885,
+     "hard": 6.4033074999999995
+    },
+    "bev": {
+     "easy": 53.7057725,
+     "moderate": 52.32549499999999,
+     "hard": 50.7392775
+    },
+    "frames": 352,
+    "region": [
+     0.0,
+     -20.48,
+     40.96,
+     20.48
+    ],
+    "n_gt_car": 1440,
+    "latency_ms_median": 30.294238007627428
+   },
+   "av2_ft": {
+    "3d": {
+     "easy": 40.08094,
+     "moderate": 37.317605,
+     "hard": 37.308324999999996
+    },
+    "bev": {
+     "easy": 74.91092499999999,
+     "moderate": 73.1454875,
+     "hard": 71.016865
+    },
+    "frames": 352,
+    "region": [
+     0.0,
+     -20.48,
+     40.96,
+     20.48
+    ],
+    "n_gt_car": 1440,
+    "latency_ms_median": 29.755846015177667
+   }
+  },
+  {
+   "model": "Final fusion (LiDAR+RGB+stereo, NLL)",
+   "kitti_run": "p11_rd_nll_nb",
+   "ft_run": "av2_rd_nll_nb_ft",
+   "kitti": {
+    "3d": {
+     "easy": 73.5051375,
+     "moderate": 63.48240750000001,
+     "hard": 58.248467500000004
+    },
+    "bev": {
+     "easy": 92.6096125,
+     "moderate": 88.20065249999999,
+     "hard": 81.252475
+    },
+    "frames": 3814,
+    "region": [
+     0.0,
+     -20.48,
+     40.96,
+     20.48
+    ],
+    "n_gt_car": 8538,
+    "latency_ms_median": 39.13033800199628
+   },
+   "av2_zs": {
+    "3d": {
+     "easy": 7.2947049999999996,
+     "moderate": 7.335434999999999,
+     "hard": 7.1618925
+    },
+    "bev": {
+     "easy": 50.04596749999999,
+     "moderate": 47.9006475,
+     "hard": 47.269707499999996
+    },
+    "frames": 352,
+    "region": [
+     0.0,
+     -20.48,
+     40.96,
+     20.48
+    ],
+    "n_gt_car": 1440,
+    "latency_ms_median": 63.685136003186926
+   },
+   "av2_ft": {
+    "3d": {
+     "easy": 39.9909275,
+     "moderate": 38.1034525,
+     "hard": 38.0076225
+    },
+    "bev": {
+     "easy": 75.55516499999999,
+     "moderate": 73.566915,
+     "hard": 71.42196999999999
+    },
+    "frames": 352,
+    "region": [
+     0.0,
+     -20.48,
+     40.96,
+     20.48
+    ],
+    "n_gt_car": 1440,
+    "latency_ms_median": 65.7929950102698
+   }
+  },
+  {
+   "model": "Phase 12 start config (32 m region, not comparable; same region: final 75.2)",
+   "kitti_run": "p12_start_32m",
+   "ft_run": null,
+   "kitti": {
+    "3d": {
+     "easy": 68.14484,
+     "moderate": 64.71509,
+     "hard": 59.62585
+    },
+    "bev": {
+     "easy": 92.60073250000002,
+     "moderate": 92.2333725,
+     "hard": 86.926785
+    },
+    "frames": 3814,
+    "region": [
+     0.0,
+     -16.0,
+     32.0,
+     16.0
+    ],
+    "n_gt_car": 6548,
+    "latency_ms_median": 34.30566799943335
+   },
+   "av2_zs": {
+    "3d": {
+     "easy": 6.5871575,
+     "moderate": 6.695985,
+     "hard": 6.73536
+    },
+    "bev": {
+     "easy": 48.3743425,
+     "moderate": 48.41764250000001,
+     "hard": 47.1461075
+    },
+    "frames": 352,
+    "region": [
+     0.0,
+     -16.0,
+     32.0,
+     16.0
+    ],
+    "n_gt_car": 1012,
+    "latency_ms_median": 35.660856985487044
+   },
+   "av2_ft": {
+    "3d": null,
+    "bev": null,
+    "frames": null,
+    "region": null,
+    "n_gt_car": null,
+    "latency_ms_median": null
+   }
+  }
+ ],
+ "robustness_av2": [
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "clean",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "rgb_dark:1",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "rgb_dark:2",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "rgb_dark:3",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "rgb_drop",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "depth_noise:1",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "depth_noise:2",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "depth_noise:3",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "depth_drop",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "camera_drop",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "lidar_dropout:1",
+   "ap_3d_moderate_iou0.7": "4.653297016004943",
+   "ap_bev_moderate_iou0.7": "48.06430276972613",
+   "retention_3d": "0.7622085495451397",
+   "retention_3d_ci_lo": "0.6405864669230646",
+   "retention_3d_ci_hi": "0.8839250880703287"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "lidar_dropout:2",
+   "ap_3d_moderate_iou0.7": "3.217198705218257",
+   "ap_bev_moderate_iou0.7": "41.45906230437031",
+   "retention_3d": "0.526976109684958",
+   "retention_3d_ci_lo": "0.3891739752193068",
+   "retention_3d_ci_hi": "0.653232892977611"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "lidar_dropout:3",
+   "ap_3d_moderate_iou0.7": "0.5650684931506849",
+   "ap_bev_moderate_iou0.7": "19.34825268440467",
+   "retention_3d": "0.0925580368234942",
+   "retention_3d_ci_lo": "0.04721445320139334",
+   "retention_3d_ci_hi": "0.2103777566853703"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "lidar_fov:1",
+   "ap_3d_moderate_iou0.7": "4.406984391722132",
+   "ap_bev_moderate_iou0.7": "38.295553164325085",
+   "retention_3d": "0.7218626211757438",
+   "retention_3d_ci_lo": "0.611166413132022",
+   "retention_3d_ci_hi": "0.867040150987578"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "lidar_fov:2",
+   "ap_3d_moderate_iou0.7": "3.4053858851910106",
+   "ap_bev_moderate_iou0.7": "22.263338182034282",
+   "retention_3d": "0.5578011090341658",
+   "retention_3d_ci_lo": "0.37813109894931884",
+   "retention_3d_ci_hi": "0.6807431335753462"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "lidar_fov:3",
+   "ap_3d_moderate_iou0.7": "0.975609756097561",
+   "ap_bev_moderate_iou0.7": "7.365143474470262",
+   "retention_3d": "0.15980456320745193",
+   "retention_3d_ci_lo": "0.07756170268234877",
+   "retention_3d_ci_hi": "0.29508241106349886"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "calib_rot:1",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "calib_rot:2",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_lidar_only",
+   "label": "KITTI LiDAR-only, zero-shot",
+   "condition": "calib_rot:3",
+   "ap_3d_moderate_iou0.7": "6.105018132874361",
+   "ap_bev_moderate_iou0.7": "51.604455208056265",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "clean",
+   "ap_3d_moderate_iou0.7": "7.025171217403823",
+   "ap_bev_moderate_iou0.7": "46.55786547910676",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "rgb_dark:1",
+   "ap_3d_moderate_iou0.7": "6.562642272079615",
+   "ap_bev_moderate_iou0.7": "45.97595800751321",
+   "retention_3d": "0.9341611853988183",
+   "retention_3d_ci_lo": "0.8455648982806646",
+   "retention_3d_ci_hi": "0.9719727685858792"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "rgb_dark:2",
+   "ap_3d_moderate_iou0.7": "6.41540819271155",
+   "ap_bev_moderate_iou0.7": "45.51718839957196",
+   "retention_3d": "0.9132031083909136",
+   "retention_3d_ci_lo": "0.8136048737995545",
+   "retention_3d_ci_hi": "0.9580662386778247"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "rgb_dark:3",
+   "ap_3d_moderate_iou0.7": "6.532555474937821",
+   "ap_bev_moderate_iou0.7": "45.2471862666798",
+   "retention_3d": "0.9298784716811429",
+   "retention_3d_ci_lo": "0.8227510561777676",
+   "retention_3d_ci_hi": "0.9787173601367536"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "rgb_drop",
+   "ap_3d_moderate_iou0.7": "7.156726867374457",
+   "ap_bev_moderate_iou0.7": "46.8878676505115",
+   "retention_3d": "1.0187263265050002",
+   "retention_3d_ci_lo": "0.8887090104171769",
+   "retention_3d_ci_hi": "1.1446781671261854"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "depth_noise:1",
+   "ap_3d_moderate_iou0.7": "6.477773515280158",
+   "ap_bev_moderate_iou0.7": "46.132242094915746",
+   "retention_3d": "0.9220805180139143",
+   "retention_3d_ci_lo": "0.8152310943690678",
+   "retention_3d_ci_hi": "0.9747013952796895"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "depth_noise:2",
+   "ap_3d_moderate_iou0.7": "6.750933186308066",
+   "ap_bev_moderate_iou0.7": "46.36795108220362",
+   "retention_3d": "0.9609635092712938",
+   "retention_3d_ci_lo": "0.8517684264355844",
+   "retention_3d_ci_hi": "1.0209245659016195"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "depth_noise:3",
+   "ap_3d_moderate_iou0.7": "6.460989589251804",
+   "ap_bev_moderate_iou0.7": "46.152869589887445",
+   "retention_3d": "0.9196914052778753",
+   "retention_3d_ci_lo": "0.8115984153955708",
+   "retention_3d_ci_hi": "0.982733424916233"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "depth_drop",
+   "ap_3d_moderate_iou0.7": "4.742327547841045",
+   "ap_bev_moderate_iou0.7": "44.92376505094459",
+   "retention_3d": "0.6750479669581048",
+   "retention_3d_ci_lo": "0.5612864073574497",
+   "retention_3d_ci_hi": "0.7651880534770855"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "camera_drop",
+   "ap_3d_moderate_iou0.7": "7.226797936229143",
+   "ap_bev_moderate_iou0.7": "47.536557235309104",
+   "retention_3d": "1.0287006127802008",
+   "retention_3d_ci_lo": "0.9473556170395279",
+   "retention_3d_ci_hi": "1.168884570085549"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "lidar_dropout:1",
+   "ap_3d_moderate_iou0.7": "4.84172600899161",
+   "ap_bev_moderate_iou0.7": "43.05239091484177",
+   "retention_3d": "0.6891968692516631",
+   "retention_3d_ci_lo": "0.5467887172112508",
+   "retention_3d_ci_hi": "0.7957840744413205"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "lidar_dropout:2",
+   "ap_3d_moderate_iou0.7": "1.943801253581153",
+   "ap_bev_moderate_iou0.7": "36.45424844709903",
+   "retention_3d": "0.2766909436691981",
+   "retention_3d_ci_lo": "0.1874474632977136",
+   "retention_3d_ci_hi": "0.3691968155470304"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "lidar_dropout:3",
+   "ap_3d_moderate_iou0.7": "0.15082266910420475",
+   "ap_bev_moderate_iou0.7": "16.75900622375343",
+   "retention_3d": "0.021468895837095596",
+   "retention_3d_ci_lo": "0.008458794874429994",
+   "retention_3d_ci_hi": "0.038620762356229785"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "lidar_fov:1",
+   "ap_3d_moderate_iou0.7": "4.590404033011512",
+   "ap_bev_moderate_iou0.7": "34.69438537847323",
+   "retention_3d": "0.6534223709223577",
+   "retention_3d_ci_lo": "0.5087484151117991",
+   "retention_3d_ci_hi": "0.7424604529180635"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "lidar_fov:2",
+   "ap_3d_moderate_iou0.7": "2.898807531976145",
+   "ap_bev_moderate_iou0.7": "20.90169662605785",
+   "retention_3d": "0.41263158466441047",
+   "retention_3d_ci_lo": "0.2636240797947063",
+   "retention_3d_ci_hi": "0.514030558515291"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "lidar_fov:3",
+   "ap_3d_moderate_iou0.7": "0.6722689075630252",
+   "ap_bev_moderate_iou0.7": "7.05179261713606",
+   "retention_3d": "0.09569430932837314",
+   "retention_3d_ci_lo": "0.030061450428603902",
+   "retention_3d_ci_hi": "0.17564615706978462"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "calib_rot:1",
+   "ap_3d_moderate_iou0.7": "6.841344224813987",
+   "ap_bev_moderate_iou0.7": "46.65671488426785",
+   "retention_3d": "0.973833094325953",
+   "retention_3d_ci_lo": "0.8944709506672058",
+   "retention_3d_ci_hi": "1.0456169351269993"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "calib_rot:2",
+   "ap_3d_moderate_iou0.7": "6.632600808828829",
+   "ap_bev_moderate_iou0.7": "46.50398871792745",
+   "retention_3d": "0.9441194532593797",
+   "retention_3d_ci_lo": "0.8533357174290525",
+   "retention_3d_ci_hi": "1.0162287062465205"
+  },
+  {
+   "model": "zs_final",
+   "label": "KITTI final fusion, zero-shot",
+   "condition": "calib_rot:3",
+   "ap_3d_moderate_iou0.7": "6.603192676529954",
+   "ap_bev_moderate_iou0.7": "46.196943566089566",
+   "retention_3d": "0.9399333442822746",
+   "retention_3d_ci_lo": "0.8528443175566134",
+   "retention_3d_ci_hi": "1.0401029084664575"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "clean",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "rgb_dark:1",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "rgb_dark:2",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "rgb_dark:3",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "rgb_drop",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "depth_noise:1",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "depth_noise:2",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "depth_noise:3",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "depth_drop",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "camera_drop",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "lidar_dropout:1",
+   "ap_3d_moderate_iou0.7": "39.03850537029817",
+   "ap_bev_moderate_iou0.7": "71.13303424844905",
+   "retention_3d": "1.0781303593633034",
+   "retention_3d_ci_lo": "0.9963421848846055",
+   "retention_3d_ci_hi": "1.1139654482888934"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "lidar_dropout:2",
+   "ap_3d_moderate_iou0.7": "36.48150066514827",
+   "ap_bev_moderate_iou0.7": "66.57073893297814",
+   "retention_3d": "1.0075133012688002",
+   "retention_3d_ci_lo": "0.9154980576386679",
+   "retention_3d_ci_hi": "1.0703528414593324"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "lidar_dropout:3",
+   "ap_3d_moderate_iou0.7": "15.280444255695858",
+   "ap_bev_moderate_iou0.7": "46.82333108250045",
+   "retention_3d": "0.422001577682288",
+   "retention_3d_ci_lo": "0.3540627329583625",
+   "retention_3d_ci_hi": "0.4776506813785886"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "lidar_fov:1",
+   "ap_3d_moderate_iou0.7": "27.800146251576365",
+   "ap_bev_moderate_iou0.7": "56.396252717346094",
+   "retention_3d": "0.7677594565740797",
+   "retention_3d_ci_lo": "0.6945114860794946",
+   "retention_3d_ci_hi": "0.8272387634694648"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "lidar_fov:2",
+   "ap_3d_moderate_iou0.7": "17.025417429449917",
+   "ap_bev_moderate_iou0.7": "35.0303389245399",
+   "retention_3d": "0.47019267867485187",
+   "retention_3d_ci_lo": "0.3873049605134341",
+   "retention_3d_ci_hi": "0.5247479017674237"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "lidar_fov:3",
+   "ap_3d_moderate_iou0.7": "4.8785018759397945",
+   "ap_bev_moderate_iou0.7": "12.241477129369775",
+   "retention_3d": "0.1347300807439019",
+   "retention_3d_ci_lo": "0.08464070947715253",
+   "retention_3d_ci_hi": "0.18740330422672197"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "calib_rot:1",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "calib_rot:2",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_lidar_only",
+   "label": "LiDAR-only, AV2 fine-tuned",
+   "condition": "calib_rot:3",
+   "ap_3d_moderate_iou0.7": "36.209448172253126",
+   "ap_bev_moderate_iou0.7": "71.86994326704182",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "clean",
+   "ap_3d_moderate_iou0.7": "36.97754274679952",
+   "ap_bev_moderate_iou0.7": "72.00346787788253",
+   "retention_3d": "1.0",
+   "retention_3d_ci_lo": "1.0",
+   "retention_3d_ci_hi": "1.0"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "rgb_dark:1",
+   "ap_3d_moderate_iou0.7": "38.66533357915106",
+   "ap_bev_moderate_iou0.7": "71.78545659876089",
+   "retention_3d": "1.0456436719959608",
+   "retention_3d_ci_lo": "1.0007208453007304",
+   "retention_3d_ci_hi": "1.0636390143236745"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "rgb_dark:2",
+   "ap_3d_moderate_iou0.7": "38.926126826181914",
+   "ap_bev_moderate_iou0.7": "71.80165199399555",
+   "retention_3d": "1.052696418816284",
+   "retention_3d_ci_lo": "1.00346491942037",
+   "retention_3d_ci_hi": "1.0790838228235808"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "rgb_dark:3",
+   "ap_3d_moderate_iou0.7": "37.29618578299546",
+   "ap_bev_moderate_iou0.7": "72.08752615682108",
+   "retention_3d": "1.0086172041873582",
+   "retention_3d_ci_lo": "0.9569522078224381",
+   "retention_3d_ci_hi": "1.0616955336132696"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "rgb_drop",
+   "ap_3d_moderate_iou0.7": "39.2796499643495",
+   "ap_bev_moderate_iou0.7": "70.50863770860244",
+   "retention_3d": "1.0622569009875389",
+   "retention_3d_ci_lo": "0.9980932128645448",
+   "retention_3d_ci_hi": "1.1313868360992638"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "depth_noise:1",
+   "ap_3d_moderate_iou0.7": "36.88230788100285",
+   "ap_bev_moderate_iou0.7": "71.9644815793725",
+   "retention_3d": "0.9974245215143477",
+   "retention_3d_ci_lo": "0.9507864428569233",
+   "retention_3d_ci_hi": "1.0503803171535973"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "depth_noise:2",
+   "ap_3d_moderate_iou0.7": "37.20632099006899",
+   "ap_bev_moderate_iou0.7": "71.7904893180157",
+   "retention_3d": "1.006186950951176",
+   "retention_3d_ci_lo": "0.9791916687061145",
+   "retention_3d_ci_hi": "1.0620643345092475"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "depth_noise:3",
+   "ap_3d_moderate_iou0.7": "36.852976375970314",
+   "ap_bev_moderate_iou0.7": "71.50687598682597",
+   "retention_3d": "0.9966312966850673",
+   "retention_3d_ci_lo": "0.947286542471677",
+   "retention_3d_ci_hi": "1.0510617234042232"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "depth_drop",
+   "ap_3d_moderate_iou0.7": "33.14715583567925",
+   "ap_bev_moderate_iou0.7": "71.35160271925542",
+   "retention_3d": "0.8964131571059627",
+   "retention_3d_ci_lo": "0.8311705050753844",
+   "retention_3d_ci_hi": "0.937337781728207"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "camera_drop",
+   "ap_3d_moderate_iou0.7": "41.56512996163923",
+   "ap_bev_moderate_iou0.7": "72.32267510095902",
+   "retention_3d": "1.124064144722996",
+   "retention_3d_ci_lo": "1.0529854443034012",
+   "retention_3d_ci_hi": "1.1774846495862872"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "lidar_dropout:1",
+   "ap_3d_moderate_iou0.7": "37.7288436142441",
+   "ap_bev_moderate_iou0.7": "69.50498203247125",
+   "retention_3d": "1.020317760771424",
+   "retention_3d_ci_lo": "0.9637451614438195",
+   "retention_3d_ci_hi": "1.0794068833390822"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "lidar_dropout:2",
+   "ap_3d_moderate_iou0.7": "36.31193413102536",
+   "ap_bev_moderate_iou0.7": "66.78295418637215",
+   "retention_3d": "0.9819996525909832",
+   "retention_3d_ci_lo": "0.9142594043084966",
+   "retention_3d_ci_hi": "1.0506277381522728"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "lidar_dropout:3",
+   "ap_3d_moderate_iou0.7": "23.100378368789656",
+   "ap_bev_moderate_iou0.7": "47.91843505903982",
+   "retention_3d": "0.6247137222439973",
+   "retention_3d_ci_lo": "0.5552060416055845",
+   "retention_3d_ci_hi": "0.6897606588322831"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "lidar_fov:1",
+   "ap_3d_moderate_iou0.7": "30.10087411971058",
+   "ap_bev_moderate_iou0.7": "56.94662975342294",
+   "retention_3d": "0.8140312168881441",
+   "retention_3d_ci_lo": "0.738485491203386",
+   "retention_3d_ci_hi": "0.8585249637883469"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "lidar_fov:2",
+   "ap_3d_moderate_iou0.7": "16.946806778694725",
+   "ap_bev_moderate_iou0.7": "33.976896585520336",
+   "retention_3d": "0.45829997127544403",
+   "retention_3d_ci_lo": "0.3908597420824933",
+   "retention_3d_ci_hi": "0.5261507625863772"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "lidar_fov:3",
+   "ap_3d_moderate_iou0.7": "5.5395658263305325",
+   "ap_bev_moderate_iou0.7": "13.654557421427684",
+   "retention_3d": "0.14980892224943726",
+   "retention_3d_ci_lo": "0.11478482149204139",
+   "retention_3d_ci_hi": "0.21124707226509137"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "calib_rot:1",
+   "ap_3d_moderate_iou0.7": "37.17276993452997",
+   "ap_bev_moderate_iou0.7": "72.09721465500166",
+   "retention_3d": "1.0052796149562249",
+   "retention_3d_ci_lo": "0.9809645187470828",
+   "retention_3d_ci_hi": "1.0534212202777724"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "calib_rot:2",
+   "ap_3d_moderate_iou0.7": "37.63814326022328",
+   "ap_bev_moderate_iou0.7": "71.96516349429878",
+   "retention_3d": "1.0178649110879856",
+   "retention_3d_ci_lo": "0.9730228540382797",
+   "retention_3d_ci_hi": "1.0674214508132724"
+  },
+  {
+   "model": "ft_final",
+   "label": "Final fusion, AV2 fine-tuned",
+   "condition": "calib_rot:3",
+   "ap_3d_moderate_iou0.7": "37.23410092482372",
+   "ap_bev_moderate_iou0.7": "71.7519880570585",
+   "retention_3d": "1.0069382159810065",
+   "retention_3d_ci_lo": "0.9489814355993939",
+   "retention_3d_ci_hi": "1.054733972973792"
+  }
+ ]
+}

@@ -6,9 +6,9 @@ import torch
 from argus_bev.calibration.kitti import KittiCalibration
 from argus_bev.features.preprocess import check_network_hw, prepare_image, resize_nearest
 from argus_bev.geometry.projection import image_resize_matrix, project_points, resize_projection, split_projection, stereo_baseline
-from tests.kitti_fixtures import CALIB_000000
+from tests.kitti_fixtures import CALIB_SYNTH
 
-CAL = KittiCalibration.from_text(CALIB_000000)
+CAL = KittiCalibration.from_text(CALIB_SYNTH)
 D = torch.float64
 
 

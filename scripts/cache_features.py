@@ -34,11 +34,12 @@ from argus_bev.utils.seed import seed_everything  # noqa: E402
 log = get_logger("cache_features")
 
 
-def frames_for_split(root: Path, split: str, split_dir: Path, seed: int) -> list[tuple[str, str]]:
+def frames_for_split(root: Path, split: str, split_dir: Path, seed: int, split_name: str | None = None) -> list[tuple[str, str]]:
     have = set(discover_kitti(root).complete_ids(["image_2", "image_3", "calib"]))
     out = []
+    prefix = split_name or f"kitti_drive_seed{seed}"
     for name in (("train", "val") if split == "all" else (split,)):
-        ids = read_split_file(split_dir / f"kitti_drive_seed{seed}_{name}.txt")
+        ids = read_split_file(split_dir / f"{prefix}_{name}.txt")
         out += [(i, name) for i in ids if i in have]
     return sorted(out)
 
@@ -54,6 +55,7 @@ def main() -> int:
     ap.add_argument("--root", default=str(REPO_ROOT / "data/kitti/object"))
     ap.add_argument("--split", choices=["train", "val", "all"], default="all")
     ap.add_argument("--split-seed", type=int, default=42)
+    ap.add_argument("--split-name", default=None, help="split file prefix (default kitti_drive_seed<seed>; e.g. av2_subset)")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--device", choices=["auto", "cuda", "cpu"], default=None)
     ap.add_argument("--no-pretrained", action="store_true", help="random encoder weights (offline tests only)")
@@ -69,7 +71,7 @@ def main() -> int:
     device = select_device(cfg["runtime"]["device"])
     apply_vram_budget(device, cfg["runtime"]["vram_budget_mb"])
     root = Path(args.root)
-    frames = frames_for_split(root, args.split, REPO_ROOT / "configs/splits", args.split_seed)[: args.limit]
+    frames = frames_for_split(root, args.split, REPO_ROOT / "configs/splits", args.split_seed, args.split_name)[: args.limit]
     if not frames:
         log.error("no frames with image_2, image_3 and calib for split %s under %s", args.split, root)
         return 1
@@ -77,6 +79,7 @@ def main() -> int:
     extractor = FeatureExtractor.from_config(cfg, device, pretrained=False if args.no_pretrained else None)
     cache_dir = Path(args.cache_dir or REPO_ROOT / cfg["features"]["cache_dir"])
     cache = FeatureCache(cache_dir, extractor.spec(), overwrite=args.overwrite)
+    cache.manifest["dataset_root"] = str(Path(root).resolve())  # frame ids repeat across datasets (KITTI / AV2 export)
     log.info("device=%s  frames=%d  cache=%s  spec=%s", device, len(frames), cache_dir, cache.hash)
 
     if device.type == "cuda":

@@ -394,10 +394,9 @@ sees identical inputs.
 | `kitti/camera_failure.gif` | clean → occlusion 10 / 25 / 50 % → camera lost |
 | `kitti/lidar_failure.gif` | clean → range loss V = 400 / 200 / 100 m → LiDAR lost |
 | `kitti/calibration_drift.gif` | clean → assumed-calibration errors and physical rotations, distinguished in the title |
-| `stf/thermal_failure.gif` | clean → thermal noise → contrast collapse → thermal lost → LiDAR range collapse |
+| `stf/thermal_failure.gif` (local only: shows STF data, which may not be redistributed) | clean → thermal noise → contrast collapse → thermal lost → LiDAR range collapse |
 
 <p align="center"><img src="../../results/visualizations/phase_10/kitti/calibration_drift.gif" width="100%" alt="Calibration drift"></p>
-<p align="center"><img src="../../results/visualizations/phase_10/stf/thermal_failure.gif" width="100%" alt="Thermal failure on Seeing Through Fog"></p>
 
 ## Commands
 

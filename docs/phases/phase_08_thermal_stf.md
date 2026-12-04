@@ -2,9 +2,10 @@
 
 # Phase 8: Real thermal infrared on Seeing Through Fog (LiDAR + thermal fusion)
 
-| | |
-|:-:|:-:|
-| <img src="../../results/visualizations/phase_08/thermal_fusion.gif" width="420"><br><sub>22 consecutive real dense-fog frames: RGB, thermal, BEV detections and the learned per-cell thermal weight</sub> | <img src="../../results/visualizations/phase_08/rgb_thermal_pairs.png" width="420"><br><sub>Real RGB / thermal pairs: clear day, clear night, dense fog, snow at night</sub> |
+<p align="center"><img src="../../results/visualizations/phase_08/benchmark_weather.png" width="100%" alt="AP per weather split"><br>
+<sub>3D / BEV AP per weather split, same frames for every model (95 % frame-bootstrap CIs)</sub></p>
+
+> Figures that show STF images or point clouds are generated locally and not distributed (STF terms: research use only, no redistribution); the commands are in [Commands](#commands).
 
 KITTI has no thermal camera. Phase 8 therefore uses **Seeing Through Fog (STF / DENSE)**, which records a
 real far-infrared camera next to LiDAR and stereo RGB. **No thermal image is synthesised anywhere.**
@@ -102,8 +103,8 @@ thermal camera is **not** assumed to share the RGB camera's intrinsics or extrin
 - **Files:** [thermal_calibration.json](../../results/metrics/phase_08/thermal_calibration.json);
   the calibration used by the models is [configs/stf/thermal_calibration_estimated.json](../../configs/stf/thermal_calibration_estimated.json).
 
-<img src="../../results/visualizations/phase_08/thermal_lidar_projection.png" width="860"><br>
-<sub>LiDAR points projected into real thermal images with the nominal 19 mm lens vs the estimated calibration (val frames)</sub>
+The LiDAR → thermal projection figure (nominal 19 mm lens vs the estimated calibration) is generated locally as
+`thermal_lidar_projection.png`.
 
 ## Thermal intensity: bit depth and weather
 
@@ -123,8 +124,8 @@ thermal camera is **not** assumed to share the RGB camera's intrinsics or extrin
 | Snow day / night | 4.8 / 5.1 |
 
 Fog and snow shrink the used grey-level range from about 62–75 levels to 21–27. Some dense-fog frames
-contain only fixed-pattern stripe noise ([rgb_thermal_pairs.png](../../results/visualizations/phase_08/rgb_thermal_pairs.png)).
-Others still show pedestrians and hot vehicles ([thermal_fusion.gif](../../results/visualizations/phase_08/thermal_fusion.gif)).
+contain only fixed-pattern stripe noise (local figure `rgb_thermal_pairs.png`).
+Others still show pedestrians and hot vehicles (local figure `thermal_fusion.gif`).
 Details: [thermal_intensity_stats.json](../../results/metrics/phase_08/thermal_intensity_stats.json).
 
 <img src="../../results/visualizations/phase_08/thermal_intensity_distributions.png" width="860"><br>
@@ -294,17 +295,14 @@ LiDAR-only AP falls from 31 to 12.
 
 | File | Shows |
 |---|---|
-| [rgb_thermal_pairs.png](../../results/visualizations/phase_08/rgb_thermal_pairs.png) | Real RGB / thermal pairs (clear day, clear night, dense fog day, snow night); thermal shown as fed to the model |
+| `rgb_thermal_pairs.png` (local only) | Real RGB / thermal pairs (clear day, clear night, dense fog day, snow night); thermal shown as fed to the model |
 | [thermal_intensity_distributions.png](../../results/visualizations/phase_08/thermal_intensity_distributions.png) | Raw intensity histograms and per-image std per weather split |
-| [thermal_lidar_projection.png](../../results/visualizations/phase_08/thermal_lidar_projection.png) | LiDAR → thermal projection: nominal 19 mm vs estimated calibration |
-| [thermal_bev_features.png](../../results/visualizations/phase_08/thermal_bev_features.png) | Thermal BEV intensity, features, validity mask and learned thermal weight |
-| [detections_rgb_vs_thermal.png](../../results/visualizations/phase_08/detections_rgb_vs_thermal.png) | LiDAR-only vs LiDAR + thermal detections drawn on RGB and on thermal |
-| [thermal_fusion.gif](../../results/visualizations/phase_08/thermal_fusion.gif) | 22 consecutive real dense-fog frames (`2018-10-08_08-50-46`): RGB, thermal, BEV detections, w_thermal |
+| `thermal_lidar_projection.png` (local only) | LiDAR → thermal projection: nominal 19 mm vs estimated calibration |
+| `thermal_bev_features.png` (local only) | Thermal BEV intensity, features, validity mask and learned thermal weight |
+| `detections_rgb_vs_thermal.png` (local only) | LiDAR-only vs LiDAR + thermal detections drawn on RGB and on thermal |
+| `thermal_fusion.gif` (local only) | 22 consecutive real dense-fog frames (`2018-10-08_08-50-46`): RGB, thermal, BEV detections, w_thermal |
 | [benchmark_weather.png](../../results/visualizations/phase_08/benchmark_weather.png) | AP per weather split with CIs |
 
-| | |
-|:-:|:-:|
-| <img src="../../results/visualizations/phase_08/thermal_bev_features.png" width="420"><br><sub>Thermal BEV features and learned thermal weight</sub> | <img src="../../results/visualizations/phase_08/detections_rgb_vs_thermal.png" width="420"><br><sub>Detections on RGB and on thermal</sub> |
 
 ## Commands
 

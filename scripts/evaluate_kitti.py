@@ -12,7 +12,8 @@
 3. Ground truth is restricted to the same region (object centre, LiDAR frame) and evaluated with the official
    devkit binary (third_party/kitti_devkit, see scripts/build_kitti_devkit.py): Car at IoU 0.7, Easy / Moderate / Hard,
    2D / AOS / BEV / 3D, AP|R40 (primary) and AP|R11.
-   KITTI models are also evaluated in the common 40.96 m region so models with different ranges are comparable.
+   KITTI models are also evaluated in the common 40.96 m region so models with different ranges are comparable
+   (only when the model's region contains it); --extra-region adds further regions, e.g. r32=0,-16,32,16.
 -> results/evaluation/<name>.json
 """
 
@@ -95,6 +96,8 @@ def main() -> int:
     ap.add_argument("--validate", action="store_true", help="also evaluate with the Python port and record the max difference")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE")
+    ap.add_argument("--extra-region", nargs="*", default=[], metavar="NAME=X0,Y0,X1,Y1",
+                    help="additional evaluation regions (LiDAR frame, m), e.g. r32=0,-16,32,16 for the Phase 12 32 m model")
     args = ap.parse_args()
 
     ck_path = args.checkpoint if args.checkpoint.is_absolute() else REPO_ROOT / args.checkpoint
@@ -115,8 +118,15 @@ def main() -> int:
     x0, y0, _, x1, y1, _ = cfg["detection"]["point_range"]
     native = (x0, y0, x1, y1)
     regions = {"native": native}
-    if not stf and tuple(round(v, 3) for v in native) != COMMON_REGION:
-        regions["common"] = COMMON_REGION
+    covers = lambda big, small: big[0] <= small[0] and big[1] <= small[1] and big[2] >= small[2] and big[3] >= small[3]  # noqa: E731
+    if not stf and tuple(round(v, 3) for v in native) != COMMON_REGION and covers(native, COMMON_REGION):
+        regions["common"] = COMMON_REGION          # only if the model sees the whole common region (else not comparable)
+    for item in args.extra_region:
+        rn, _, v = item.partition("=")
+        reg = tuple(float(x) for x in v.split(","))
+        if len(reg) != 4 or not covers(native, reg):
+            raise SystemExit(f"--extra-region {item}: needs 4 values inside the model region {native}")
+        regions[rn] = reg
     log.info("%s: %d val frames, region %s, fp16=%s", run, len(ids), native, args.fp16)
 
     loader = make_loader(trainer.val_ds, False, 0, 0, int(cfg["runtime"]["num_workers"]))

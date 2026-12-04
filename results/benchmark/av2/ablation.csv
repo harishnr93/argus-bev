@@ -1,0 +1,17 @@
+model,condition,ap_3d_mod,ap_bev_mod,retention_3d,delta_3d_vs_ref
+zs_lidar_only,clean,6.11,51.60,1.000,-30.10
+zs_lidar_only,rgb_drop,6.11,51.60,1.000,-30.10
+zs_lidar_only,depth_drop,6.11,51.60,1.000,-30.10
+zs_lidar_only,camera_drop,6.11,51.60,1.000,-30.10
+zs_final,clean,7.03,46.56,1.000,-29.18
+zs_final,rgb_drop,7.16,46.89,1.019,-29.05
+zs_final,depth_drop,4.74,44.92,0.675,-31.47
+zs_final,camera_drop,7.23,47.54,1.029,-28.98
+ft_lidar_only,clean,36.21,71.87,1.000,
+ft_lidar_only,rgb_drop,36.21,71.87,1.000,
+ft_lidar_only,depth_drop,36.21,71.87,1.000,
+ft_lidar_only,camera_drop,36.21,71.87,1.000,
+ft_final,clean,36.98,72.00,1.000,0.77
+ft_final,rgb_drop,39.28,70.51,1.062,3.07
+ft_final,depth_drop,33.15,71.35,0.896,-3.06
+ft_final,camera_drop,41.57,72.32,1.124,5.36

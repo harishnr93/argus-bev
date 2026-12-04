@@ -67,7 +67,7 @@ def load_pretrained(model: torch.nn.Module, path: Path) -> dict[str, list[str]]:
     model.load_state_dict(ok, strict=False)
     return {"loaded": sorted(ok), "skipped_shape_or_name": sorted(set(src) - set(ok)), "newly_initialised": sorted(set(dst) - set(ok))}
 from argus_bev.utils.config import load_config, save_config
-from argus_bev.utils.device import apply_vram_budget, select_device
+from argus_bev.utils.device import apply_vram_budget, resolve_amp, select_device
 from argus_bev.utils.logging import get_logger
 from argus_bev.utils.metadata import build_run_metadata, write_json
 from argus_bev.utils.profiling import OutOfMemoryError, release_cuda_memory
@@ -131,7 +131,7 @@ class Trainer:
         self.scheduler = torch.optim.lr_scheduler.OneCycleLR(
             self.optimizer, max_lr=float(t["lr"]), total_steps=max(1, int(t["epochs"]) * self.steps_per_epoch),
             pct_start=float(t["warmup_fraction"]), anneal_strategy="cos")
-        self.use_amp = bool(cfg["runtime"]["amp"]) and device.type == "cuda"
+        self.use_amp, self.amp_decision = resolve_amp(cfg["runtime"]["amp"], device)
         self.scaler = torch.amp.GradScaler("cuda", enabled=self.use_amp)
         self.code_weights = torch.tensor(cfg["loss"]["code_weights"], dtype=torch.float32, device=device)
         self.unc_spec = UncertaintySpec.from_config(cfg)
@@ -145,7 +145,7 @@ class Trainer:
         return {"model": self.model.state_dict(), "optimizer": self.optimizer.state_dict(),
                 "scheduler": self.scheduler.state_dict(), "scaler": self.scaler.state_dict(),
                 "epoch": self.epoch, "global_step": self.global_step, "best": self.best, "best_epoch": self.best_epoch,
-                "history": self.history, "config": self.cfg,
+                "history": self.history, "config": self.cfg, "amp_decision": self.amp_decision,
                 "rng": {"torch": torch.get_rng_state(), "numpy": np.random.get_state(), "python": random.getstate(),
                         "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None},
                 "metadata": build_run_metadata(None, REPO_ROOT)}

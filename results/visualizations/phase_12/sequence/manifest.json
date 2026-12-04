@@ -1,0 +1,438 @@
+{
+ "command": ".venv/bin/argus-bev demo --thermal-frame 2018-02-03_22-10-20_00200 --out results/visualizations/phase_12",
+ "args": {
+  "cmd": "sequence",
+  "checkpoint": "checkpoints/p11_rd_nll_nb/latest.pt",
+  "root": null,
+  "device": "auto",
+  "precision": "fp32",
+  "out": "results/visualizations/phase_12/sequence",
+  "min_score": 0.3,
+  "gif_width": 1100,
+  "ms": 900,
+  "available": null,
+  "condition": "clean",
+  "drop": null,
+  "drive": "auto",
+  "n": 20,
+  "split": "val",
+  "devkit": null,
+  "export": [
+   "kitti",
+   "json"
+  ],
+  "gif": "results/visualizations/phase_12/sequence_final_model.gif",
+  "save_frames": false
+ },
+ "model": {
+  "name": "p11_rd_nll_nb",
+  "checkpoint": "/mnt/wsl/project_ws/argus-bev/checkpoints/p11_rd_nll_nb/latest.pt",
+  "epoch": 5,
+  "dataset": "kitti",
+  "modalities": [
+   "lidar",
+   "rgb",
+   "depth"
+  ],
+  "fusion": "reliability_attention",
+  "uncertainty": [
+   "x",
+   "y",
+   "z"
+  ],
+  "parameters": 2282785,
+  "region_xy": [
+   0.0,
+   -20.48,
+   40.96,
+   20.48
+  ],
+  "bev_cells": [
+   128,
+   128
+  ],
+  "device": "cuda:0",
+  "precision": "fp32"
+ },
+ "environment": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 2842.8,
+  "bf16_supported": true
+ },
+ "created": "2026-12-04 19:04:29",
+ "frames": [
+  {
+   "frame_id": "005920",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 2,
+   "latency_ms": 68.42,
+   "load_ms": 83.0,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/005920.txt",
+    "json": "results/visualizations/phase_12/sequence/json/005920.json"
+   }
+  },
+  {
+   "frame_id": "003289",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 5,
+   "latency_ms": 132.73,
+   "load_ms": 82.1,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/003289.txt",
+    "json": "results/visualizations/phase_12/sequence/json/003289.json"
+   }
+  },
+  {
+   "frame_id": "005915",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 8,
+   "latency_ms": 192.67,
+   "load_ms": 74.1,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/005915.txt",
+    "json": "results/visualizations/phase_12/sequence/json/005915.json"
+   }
+  },
+  {
+   "frame_id": "000274",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 70.82,
+   "load_ms": 53.3,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/000274.txt",
+    "json": "results/visualizations/phase_12/sequence/json/000274.json"
+   }
+  },
+  {
+   "frame_id": "005314",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 15,
+   "latency_ms": 81.95,
+   "load_ms": 69.0,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/005314.txt",
+    "json": "results/visualizations/phase_12/sequence/json/005314.json"
+   }
+  },
+  {
+   "frame_id": "002317",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 18,
+   "latency_ms": 62.29,
+   "load_ms": 70.4,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/002317.txt",
+    "json": "results/visualizations/phase_12/sequence/json/002317.json"
+   }
+  },
+  {
+   "frame_id": "001464",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 17,
+   "latency_ms": 75.78,
+   "load_ms": 64.1,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/001464.txt",
+    "json": "results/visualizations/phase_12/sequence/json/001464.json"
+   }
+  },
+  {
+   "frame_id": "005171",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 16,
+   "latency_ms": 60.52,
+   "load_ms": 81.2,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/005171.txt",
+    "json": "results/visualizations/phase_12/sequence/json/005171.json"
+   }
+  },
+  {
+   "frame_id": "006189",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 13,
+   "latency_ms": 61.75,
+   "load_ms": 86.9,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/006189.txt",
+    "json": "results/visualizations/phase_12/sequence/json/006189.json"
+   }
+  },
+  {
+   "frame_id": "004269",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 77.51,
+   "load_ms": 63.5,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/004269.txt",
+    "json": "results/visualizations/phase_12/sequence/json/004269.json"
+   }
+  },
+  {
+   "frame_id": "005382",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 11,
+   "latency_ms": 60.5,
+   "load_ms": 81.6,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/005382.txt",
+    "json": "results/visualizations/phase_12/sequence/json/005382.json"
+   }
+  },
+  {
+   "frame_id": "004616",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 11,
+   "latency_ms": 67.53,
+   "load_ms": 62.5,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/004616.txt",
+    "json": "results/visualizations/phase_12/sequence/json/004616.json"
+   }
+  },
+  {
+   "frame_id": "003959",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 14,
+   "latency_ms": 79.52,
+   "load_ms": 72.1,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/003959.txt",
+    "json": "results/visualizations/phase_12/sequence/json/003959.json"
+   }
+  },
+  {
+   "frame_id": "001429",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 10,
+   "latency_ms": 64.32,
+   "load_ms": 59.5,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/001429.txt",
+    "json": "results/visualizations/phase_12/sequence/json/001429.json"
+   }
+  },
+  {
+   "frame_id": "002060",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 8,
+   "latency_ms": 123.9,
+   "load_ms": 63.3,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/002060.txt",
+    "json": "results/visualizations/phase_12/sequence/json/002060.json"
+   }
+  },
+  {
+   "frame_id": "001963",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 10,
+   "latency_ms": 78.48,
+   "load_ms": 69.0,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/001963.txt",
+    "json": "results/visualizations/phase_12/sequence/json/001963.json"
+   }
+  },
+  {
+   "frame_id": "000540",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 14,
+   "latency_ms": 84.91,
+   "load_ms": 80.1,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/000540.txt",
+    "json": "results/visualizations/phase_12/sequence/json/000540.json"
+   }
+  },
+  {
+   "frame_id": "006932",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 14,
+   "latency_ms": 59.94,
+   "load_ms": 77.6,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/006932.txt",
+    "json": "results/visualizations/phase_12/sequence/json/006932.json"
+   }
+  },
+  {
+   "frame_id": "001368",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 15,
+   "latency_ms": 61.75,
+   "load_ms": 59.9,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/001368.txt",
+    "json": "results/visualizations/phase_12/sequence/json/001368.json"
+   }
+  },
+  {
+   "frame_id": "006224",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 11,
+   "latency_ms": 59.77,
+   "load_ms": 78.4,
+   "notes": [],
+   "files": {
+    "kitti": "results/visualizations/phase_12/sequence/kitti/006224.txt",
+    "json": "results/visualizations/phase_12/sequence/json/006224.json"
+   }
+  }
+ ],
+ "drive": "2011_09_26_drive_0104_sync",
+ "sequence": [
+  "005920",
+  "003289",
+  "005915",
+  "000274",
+  "005314",
+  "002317",
+  "001464",
+  "005171",
+  "006189",
+  "004269",
+  "005382",
+  "004616",
+  "003959",
+  "001429",
+  "002060",
+  "001963",
+  "000540",
+  "006932",
+  "001368",
+  "006224"
+ ],
+ "ordering": "KITTI object frames of one raw drive sorted by raw frame index (devkit mapping); sparse, not 10 Hz",
+ "gif": "results/visualizations/phase_12/sequence_final_model.gif"
+}

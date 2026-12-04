@@ -1,0 +1,13 @@
+# Phase 12 (py123d integration): KITTI LiDAR-only reference (p10_lidar_only) fine-tuned on the Argoverse 2 subset
+# exported through py123d (scripts/export_py123d_kitti.py). Same protocol as Phases 7/10/11: init from the KITTI
+# checkpoint, 6 epochs, OneCycle lr 1e-3, degradation mix; only the data differs.
+_base_: ../benchmark/lidar_only.yaml
+experiment:
+  name: av2_lidar_only_ft
+train:
+  init_from: checkpoints/p10_lidar_only/latest.pt
+fusion:
+  feature_cache_dir: data/av2_native/cache/features/av2_rgb_stereo_192x624
+paths:
+  split_name: av2_subset
+  output_dir: checkpoints/av2_lidar_only_ft

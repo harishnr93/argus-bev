@@ -1,0 +1,24 @@
+# Phase 12: robustness on the Argoverse 2 subset (py123d -> KITTI format, scripts/run_av2_py123d.sh).
+# KITTI-trained models are evaluated zero-shot (domain transfer) next to the same models fine-tuned on AV2 train logs.
+# All AV2 val frames of the subset; KITTI-specific conditions (calib_wrong: another KITTI recording day) are excluded.
+name: av2
+dataset_root: data/av2_native/object
+split: val
+frames: null               # every frame of the val logs
+seed: 2026
+bootstrap: 1000
+reference: ft_lidar_only
+overrides:                 # applied to every model's config (frame list and camera cache of the AV2 export)
+  paths.split_name: av2_subset
+  fusion.feature_cache_dir: data/av2_native/cache/features/av2_rgb_stereo_192x624
+models:
+  - {name: zs_lidar_only, run: p10_lidar_only,    label: "KITTI LiDAR-only, zero-shot"}
+  - {name: zs_final,      run: p11_rd_nll_nb,     label: "KITTI final fusion, zero-shot"}
+  - {name: ft_lidar_only, run: av2_lidar_only_ft, label: "LiDAR-only, AV2 fine-tuned"}
+  - {name: ft_final,      run: av2_rd_nll_nb_ft,  label: "Final fusion, AV2 fine-tuned"}
+conditions:
+  - clean
+  - [rgb_dark, rgb_drop]
+  - [depth_noise, depth_drop, camera_drop]
+  - [lidar_dropout, lidar_fov]
+  - [calib_rot]

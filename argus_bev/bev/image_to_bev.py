@@ -80,11 +80,13 @@ class LiftedPoints:
 
 
 def lift_valid_pixels(depth_map: Tensor, valid_map: Tensor, conf_map: Tensor, P: Tensor, T_lidar_from_rect: Tensor,
-                      step: int) -> LiftedPoints:
-    """Sub-sample the network image, keep pixels with valid stereo depth, lift them to 3D."""
+                      step: int, max_depth: float | None = None) -> LiftedPoints:
+    """Sub-sample the network image, keep pixels with valid stereo depth (optionally <= ``max_depth`` m), lift them to 3D."""
     uv = pixel_subgrid(tuple(depth_map.shape), step, depth_map.device)
     z = sample_map_nearest(depth_map.float(), uv)
     ok = sample_map_nearest(valid_map, uv).bool() & torch.isfinite(z) & (z > 0)
+    if max_depth is not None:
+        ok &= z <= max_depth
     uv, z = uv[ok], z[ok]
     conf = sample_map_nearest(conf_map.float(), uv) if uv.numel() else z.new_zeros(0)
     return LiftedPoints(xyz=lift_pixels(uv, z, P, T_lidar_from_rect), uv=uv, depth=z, confidence=conf)

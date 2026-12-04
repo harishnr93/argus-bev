@@ -1,0 +1,546 @@
+{
+  "discovery": {
+    "files_per_modality": {
+      "velodyne": 2238,
+      "image_2": 2238,
+      "image_3": 2238,
+      "calib": 2238,
+      "label_2": 2238
+    },
+    "frames_with_all_modalities": 2238,
+    "frames_validated": 2238,
+    "frames_with_errors": 0,
+    "errors": [],
+    "points_per_frame": {
+      "min": 82354,
+      "median": 98915.0,
+      "max": 107522
+    },
+    "dropped_nonfinite_points": 0,
+    "image_sizes": [
+      [
+        375,
+        1242
+      ]
+    ],
+    "pass": true
+  },
+  "calibration": {
+    "files": 2238,
+    "parsed": 2238,
+    "failed": 0,
+    "failures": {},
+    "stats": {
+      "axis_angle_deg": {
+        "min": 0.346,
+        "median": 0.887,
+        "max": 2.075
+      },
+      "baseline_m": {
+        "min": 0.4975,
+        "median": 0.499,
+        "max": 0.4999
+      },
+      "fx_px": {
+        "min": 949.2920775514,
+        "median": 955.8005828703,
+        "max": 961.8109302113
+      },
+      "translation_m": {
+        "min": 0.3901,
+        "median": 0.4188,
+        "max": 0.4636
+      }
+    },
+    "pass": true
+  },
+  "label_2d3d": {
+    "filter": "occluded == 0, truncated <= 0.1, z > 2 m",
+    "classes": {
+      "Car": {
+        "n": 8055,
+        "median_iou": 0.9931553916502169,
+        "p10_iou": 0.9888854373935607,
+        "control_P3_median_iou": 0.6970965629042021
+      },
+      "Pedestrian": {
+        "n": 1798,
+        "median_iou": 0.9914979378816347,
+        "p10_iou": 0.9864382280151553,
+        "control_P3_median_iou": 0.3409156635887013
+      },
+      "Cyclist": {
+        "n": 37,
+        "median_iou": 0.99086510142969,
+        "p10_iou": 0.9884285889506815,
+        "control_P3_median_iou": 0.37494887422214407
+      }
+    },
+    "rule": "Car median IoU >= 0.80 and control (P3) median IoU at least 0.15 lower",
+    "pass": true
+  },
+  "lidar_in_box": {
+    "filter": "Car, occluded <= 1, truncated <= 0.3, z < 40 m",
+    "n_boxes": 6949,
+    "min_points": 5,
+    "fraction_with_min_points": 1.0,
+    "median_points": 206.0,
+    "control_shifted_fraction_with_min_points": 0.6752050654770471,
+    "control_shifted_median_points": 17.0,
+    "rule": ">= 95% of boxes contain >= 5 points; shifted control has a lower median",
+    "pass": true
+  },
+  "stereo_lidar": {
+    "frames": 40,
+    "rel_tol": 0.1,
+    "depth_range_m": [
+      3.0,
+      40.0
+    ],
+    "angles_deg": [
+      -1.0,
+      -0.9,
+      -0.8,
+      -0.7,
+      -0.6,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      -0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "outlier_rate_vs_angle": {
+      "x": [
+        0.2982945580698225,
+        0.293453255145994,
+        0.2887169930306892,
+        0.2854113123535501,
+        0.2830411445072233,
+        0.2811900706584326,
+        0.27961187753114014,
+        0.2789332236138217,
+        0.27936200946307743,
+        0.27978980356084204,
+        0.2811780504593037,
+        0.28296940842142804,
+        0.2857475339846944,
+        0.2885558745484569,
+        0.2928196434543849,
+        0.29767754573241306,
+        0.3023202457508074,
+        0.30825458232927627,
+        0.3155262584808224,
+        0.32262310151278284,
+        0.3295802404775354
+      ],
+      "y": [
+        0.5119743072862291,
+        0.49502665004544366,
+        0.4772746012197545,
+        0.4576673204017324,
+        0.4327021781670419,
+        0.40256756395985027,
+        0.37719592411288,
+        0.34669345602337814,
+        0.31614355776105335,
+        0.2930703712341919,
+        0.2811780504593037,
+        0.27944890391929844,
+        0.28733048027018254,
+        0.31085264953152786,
+        0.352331251703561,
+        0.40599186109389296,
+        0.45273846372917514,
+        0.48606839914920724,
+        0.5164039600547653,
+        0.5402278602765541,
+        0.5537626093395821
+      ],
+      "z": [
+        0.328061314402329,
+        0.31842423801138775,
+        0.30979254532154,
+        0.3018921766089507,
+        0.2953361037608939,
+        0.28948323250567826,
+        0.28544779450625246,
+        0.28220825276845807,
+        0.2807542783471566,
+        0.28044329166340454,
+        0.2811780504593037,
+        0.282545962570675,
+        0.28433242765492306,
+        0.2860870300389213,
+        0.28822145376996733,
+        0.29081862545440945,
+        0.2939387079552919,
+        0.2969900487161872,
+        0.300627169421161,
+        0.30426369611957077,
+        0.3083341103183491
+      ]
+    },
+    "argmin_deg": {
+      "x": -0.3,
+      "y": 0.1,
+      "z": -0.1
+    },
+    "parabola_min_deg": {
+      "x": -0.2544343183768075,
+      "y": 0.05657087579267509,
+      "z": -0.09184542667050237
+    },
+    "outlier_rate_at_zero": {
+      "x": 0.2811780504593037,
+      "y": 0.2811780504593037,
+      "z": 0.2811780504593037
+    },
+    "outlier_rate_at_min": {
+      "x": 0.2789332236138217,
+      "y": 0.27944890391929844,
+      "z": 0.28044329166340454
+    },
+    "identity": {
+      "median_outlier_rate": 0.2691092147326361,
+      "median_rel_error": 0.04495713528353038,
+      "per_frame": [
+        {
+          "frame": "000000",
+          "outlier_rate": 0.3081371889710827,
+          "median_rel_error": 0.05227768006917318,
+          "n_points": 7435,
+          "disparity_valid_fraction": 0.8232249060654858
+        },
+        {
+          "frame": "000001",
+          "outlier_rate": 0.24553805774278215,
+          "median_rel_error": 0.04565014026594079,
+          "n_points": 7620,
+          "disparity_valid_fraction": 0.8176897477187333
+        },
+        {
+          "frame": "000002",
+          "outlier_rate": 0.24977856510186006,
+          "median_rel_error": 0.03280231819377026,
+          "n_points": 7903,
+          "disparity_valid_fraction": 0.8241932367149758
+        },
+        {
+          "frame": "000003",
+          "outlier_rate": 0.23358270989193683,
+          "median_rel_error": 0.043731380971284775,
+          "n_points": 8421,
+          "disparity_valid_fraction": 0.8270896403650027
+        },
+        {
+          "frame": "000004",
+          "outlier_rate": 0.24409820585457978,
+          "median_rel_error": 0.05328550070575999,
+          "n_points": 8472,
+          "disparity_valid_fraction": 0.8279012345679012
+        },
+        {
+          "frame": "000005",
+          "outlier_rate": 0.24185032139577595,
+          "median_rel_error": 0.05274878995709786,
+          "n_points": 8712,
+          "disparity_valid_fraction": 0.812818035426731
+        },
+        {
+          "frame": "000006",
+          "outlier_rate": 0.2711755920631534,
+          "median_rel_error": 0.0605351589496624,
+          "n_points": 9374,
+          "disparity_valid_fraction": 0.8074782608695652
+        },
+        {
+          "frame": "000007",
+          "outlier_rate": 0.2527461749705767,
+          "median_rel_error": 0.054889789944023784,
+          "n_points": 10196,
+          "disparity_valid_fraction": 0.795508319914117
+        },
+        {
+          "frame": "000008",
+          "outlier_rate": 0.2582482147699539,
+          "median_rel_error": 0.051002444948327154,
+          "n_points": 11063,
+          "disparity_valid_fraction": 0.800695652173913
+        },
+        {
+          "frame": "000009",
+          "outlier_rate": 0.2480104940970704,
+          "median_rel_error": 0.0494143836033347,
+          "n_points": 11435,
+          "disparity_valid_fraction": 0.7997444981213098
+        },
+        {
+          "frame": "000010",
+          "outlier_rate": 0.2593731814780946,
+          "median_rel_error": 0.047904986887433706,
+          "n_points": 12029,
+          "disparity_valid_fraction": 0.8157616747181965
+        },
+        {
+          "frame": "000011",
+          "outlier_rate": 0.2580541753486136,
+          "median_rel_error": 0.043895854276011476,
+          "n_points": 12478,
+          "disparity_valid_fraction": 0.8174557165861513
+        },
+        {
+          "frame": "000012",
+          "outlier_rate": 0.2408977153467345,
+          "median_rel_error": 0.04208809477559187,
+          "n_points": 12387,
+          "disparity_valid_fraction": 0.7902887815351584
+        },
+        {
+          "frame": "000013",
+          "outlier_rate": 0.26364223442040685,
+          "median_rel_error": 0.040942807779804205,
+          "n_points": 12388,
+          "disparity_valid_fraction": 0.7733719806763285
+        },
+        {
+          "frame": "000014",
+          "outlier_rate": 0.25974558883873616,
+          "median_rel_error": 0.037757347688615585,
+          "n_points": 12185,
+          "disparity_valid_fraction": 0.7575050993022008
+        },
+        {
+          "frame": "000015",
+          "outlier_rate": 0.26535521003350226,
+          "median_rel_error": 0.04294379078363925,
+          "n_points": 11641,
+          "disparity_valid_fraction": 0.7460955448201825
+        },
+        {
+          "frame": "000016",
+          "outlier_rate": 0.2938148826659688,
+          "median_rel_error": 0.05156969237001198,
+          "n_points": 11463,
+          "disparity_valid_fraction": 0.7304669887278583
+        },
+        {
+          "frame": "000017",
+          "outlier_rate": 0.29251831854994215,
+          "median_rel_error": 0.05287242211942719,
+          "n_points": 10372,
+          "disparity_valid_fraction": 0.7106301663982824
+        },
+        {
+          "frame": "000018",
+          "outlier_rate": 0.32483870967741935,
+          "median_rel_error": 0.047676137006296415,
+          "n_points": 9300,
+          "disparity_valid_fraction": 0.6810670960815889
+        },
+        {
+          "frame": "000019",
+          "outlier_rate": 0.3195436736575248,
+          "median_rel_error": 0.05509096863055607,
+          "n_points": 8678,
+          "disparity_valid_fraction": 0.7027267847557702
+        },
+        {
+          "frame": "000020",
+          "outlier_rate": 0.3921728971962617,
+          "median_rel_error": 0.06509213541892075,
+          "n_points": 8560,
+          "disparity_valid_fraction": 0.7150144927536232
+        },
+        {
+          "frame": "000021",
+          "outlier_rate": 0.3788971614704514,
+          "median_rel_error": 0.05430834272479333,
+          "n_points": 8596,
+          "disparity_valid_fraction": 0.7084895330112722
+        },
+        {
+          "frame": "000022",
+          "outlier_rate": 0.3241268268516225,
+          "median_rel_error": 0.049082784146573216,
+          "n_points": 8074,
+          "disparity_valid_fraction": 0.6939409554482018
+        },
+        {
+          "frame": "000023",
+          "outlier_rate": 0.32580997451765564,
+          "median_rel_error": 0.048377030774317,
+          "n_points": 8241,
+          "disparity_valid_fraction": 0.7189371980676329
+        },
+        {
+          "frame": "000024",
+          "outlier_rate": 0.2837871596302773,
+          "median_rel_error": 0.04718066985643772,
+          "n_points": 8006,
+          "disparity_valid_fraction": 0.7208717122920022
+        },
+        {
+          "frame": "000025",
+          "outlier_rate": 0.29732522098496156,
+          "median_rel_error": 0.04204931791690157,
+          "n_points": 8711,
+          "disparity_valid_fraction": 0.73258615136876
+        },
+        {
+          "frame": "000026",
+          "outlier_rate": 0.33566133018158373,
+          "median_rel_error": 0.048475302751079995,
+          "n_points": 9307,
+          "disparity_valid_fraction": 0.7522984433709071
+        },
+        {
+          "frame": "000027",
+          "outlier_rate": 0.29576486924323075,
+          "median_rel_error": 0.052687322447766166,
+          "n_points": 8642,
+          "disparity_valid_fraction": 0.728955448201825
+        },
+        {
+          "frame": "000028",
+          "outlier_rate": 0.2974635861376193,
+          "median_rel_error": 0.04033534092086024,
+          "n_points": 7964,
+          "disparity_valid_fraction": 0.6968824476650564
+        },
+        {
+          "frame": "000029",
+          "outlier_rate": 0.2960310004697041,
+          "median_rel_error": 0.036576308884279735,
+          "n_points": 8516,
+          "disparity_valid_fraction": 0.6939838969404187
+        },
+        {
+          "frame": "000030",
+          "outlier_rate": 0.2670428374021188,
+          "median_rel_error": 0.03710425626410254,
+          "n_points": 8684,
+          "disparity_valid_fraction": 0.7258378958668814
+        },
+        {
+          "frame": "000031",
+          "outlier_rate": 0.2644242279147714,
+          "median_rel_error": 0.03299619151193489,
+          "n_points": 8354,
+          "disparity_valid_fraction": 0.7144820182501342
+        },
+        {
+          "frame": "000032",
+          "outlier_rate": 0.2265690627625105,
+          "median_rel_error": 0.03082063821253797,
+          "n_points": 8333,
+          "disparity_valid_fraction": 0.7117874396135265
+        },
+        {
+          "frame": "000033",
+          "outlier_rate": 0.24222721361863103,
+          "median_rel_error": 0.03438096143290626,
+          "n_points": 8459,
+          "disparity_valid_fraction": 0.7247536231884057
+        },
+        {
+          "frame": "000034",
+          "outlier_rate": 0.2545351473922903,
+          "median_rel_error": 0.03793920321587621,
+          "n_points": 8820,
+          "disparity_valid_fraction": 0.733829307568438
+        },
+        {
+          "frame": "000035",
+          "outlier_rate": 0.3119568804311957,
+          "median_rel_error": 0.044264130301119975,
+          "n_points": 9091,
+          "disparity_valid_fraction": 0.7672528180354268
+        },
+        {
+          "frame": "000036",
+          "outlier_rate": 0.30685600177501665,
+          "median_rel_error": 0.04068094616749135,
+          "n_points": 9014,
+          "disparity_valid_fraction": 0.7616918947933441
+        },
+        {
+          "frame": "000037",
+          "outlier_rate": 0.29886451328409214,
+          "median_rel_error": 0.0420993511113314,
+          "n_points": 9071,
+          "disparity_valid_fraction": 0.751044551798175
+        },
+        {
+          "frame": "000038",
+          "outlier_rate": 0.28348980993817263,
+          "median_rel_error": 0.039545595258833666,
+          "n_points": 8734,
+          "disparity_valid_fraction": 0.7451701556629093
+        },
+        {
+          "frame": "000039",
+          "outlier_rate": 0.23316708229426433,
+          "median_rel_error": 0.04132966723775013,
+          "n_points": 8822,
+          "disparity_valid_fraction": 0.7441782071926999
+        }
+      ]
+    },
+    "rule": "for every axis the outlier rate is minimal within +-0.2 deg of zero perturbation",
+    "pass": false
+  },
+  "splits": {
+    "written": [],
+    "existing_differs_not_overwritten": [],
+    "seed": 42,
+    "val_fraction_requested": 0.5,
+    "n_train": 1057,
+    "n_val": 1181,
+    "drives_train": 17,
+    "drives_val": 18,
+    "drives_in_both": 0,
+    "deterministic": true,
+    "files": [],
+    "pass": true
+  },
+  "gates": {
+    "discovery": true,
+    "calibration": true,
+    "label_2d3d": true,
+    "lidar_in_box": true,
+    "stereo_lidar": false,
+    "splits": true
+  },
+  "all_passed": false,
+  "metadata": {
+    "timestamp_utc": "2026-12-04T18:08:02+00:00",
+    "git": {
+      "commit": "b2c8d962d933c804cc2c47e54b18bac8e86fda36",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.10.12",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "torch": "2.10.0+cu128",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91002,
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+      "gpu_compute_capability": "7.5",
+      "gpu_total_mb": 4095.7,
+      "gpu_free_mb_at_start": 3290.8,
+      "bf16_supported": true
+    }
+  }
+}

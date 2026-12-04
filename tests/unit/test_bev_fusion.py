@@ -14,9 +14,9 @@ from argus_bev.fusion.fixed_weight_fusion import FixedWeightFusion
 from argus_bev.geometry.bev_grid import BEVGrid
 from argus_bev.geometry.projection import project_points, resize_projection
 from argus_bev.geometry.transforms import transform_points
-from tests.kitti_fixtures import CALIB_000000
+from tests.kitti_fixtures import CALIB_SYNTH
 
-CAL = KittiCalibration.from_text(CALIB_000000)
+CAL = KittiCalibration.from_text(CALIB_SYNTH)
 DET = {"point_range": [0.0, -23.04, -3.0, 46.08, 23.04, 1.0], "pillar_size": 0.16}
 G = fusion_grids(DET, 2)
 NET_HW = (192, 624)

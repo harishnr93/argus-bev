@@ -7,10 +7,10 @@ from argus_bev.depth.stereo import (
     INVALID_LR, INVALID_NO_MATCH, INVALID_RANGE, VALID, SGBMParams, StereoConfig, compute_disparity,
     compute_right_disparity, disparity_to_depth_np, estimate_stereo_depth, left_right_residual, validate_rectification,
 )
-from tests.kitti_fixtures import CALIB_000000
+from tests.kitti_fixtures import CALIB_SYNTH
 
-CAL = KittiCalibration.from_text(CALIB_000000)
-FX, B = 707.0493, 0.5357352420363782
+CAL = KittiCalibration.from_text(CALIB_SYNTH)
+FX, B = 720.0, 0.54
 
 
 def textured_pair(d: int, hw: tuple[int, int] = (120, 320), seed: int = 0) -> tuple[np.ndarray, np.ndarray]:

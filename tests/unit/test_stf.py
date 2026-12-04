@@ -19,28 +19,28 @@ from argus_bev.datasets.stf import (StfFormatError, StfFrame, load_image_any_dep
 from argus_bev.geometry.boxes import box_corners_lidar, points_in_boxes_lidar
 from argus_bev.geometry.transforms import transform_points
 
-# real entries from the released calib_tf_tree_full.json (subset)
+# synthetic tf tree in the STF calib_tf_tree_full.json format (made-up values, no dataset content)
 TF = [
     {"header": {"frame_id": "body"}, "child_frame_id": "lidar_hdl64_s3_roof", "transform": {
-        "translation": {"x": 1.4185, "y": -0.00125, "z": 1.30225},
-        "rotation": {"x": -2.7999696667896407e-05, "y": -0.006999886834005389, "z": -0.003999891334003365, "w": 0.9999675003067072}}},
+        "translation": {"x": 1.40, "y": 0.0, "z": 1.30},
+        "rotation": {"x": 0.0, "y": -0.007, "z": -0.004, "w": 0.9999674994718578}}},
     {"header": {"frame_id": "body"}, "child_frame_id": "cam_stereo_left_optical", "transform": {
-        "translation": {"x": 2.11688, "y": 0.086961, "z": 0.89075},
-        "rotation": {"x": -0.49797334687178507, "y": 0.49859243146922594, "z": -0.5013107060281987, "w": 0.5021112517245825}}},
+        "translation": {"x": 2.10, "y": 0.10, "z": 0.90},
+        "rotation": {"x": -0.49799751001867487, "y": 0.4989975050187124, "z": -0.5009974950187873, "w": 0.5019974900188249}}},
     {"header": {"frame_id": "cam_stereo_left_optical"}, "child_frame_id": "cam_stereo_right_optical", "transform": {
         "translation": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
     {"header": {"frame_id": "base_link"}, "child_frame_id": "body", "transform": {
         "translation": {"x": 0.0, "y": 0.0, "z": 0.35}, "rotation": {"x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0}}},
     {"header": {"frame_id": "body"}, "child_frame_id": "fir_axis_roof_optical", "transform": {
-        "translation": {"x": 1.613, "y": 0.24275, "z": 1.25},
+        "translation": {"x": 1.60, "y": 0.25, "z": 1.25},
         "rotation": {"x": 0.5, "y": -0.4999999999999999, "z": 0.5, "w": -0.5000000000000001}}},
 ]
-F, CX, CY, TX = 2355.722801, 988.138054, 508.051838, -478.200589
+F, CX, CY, TX = 2350.0, 990.0, 510.0, -470.0
 
 
 def cam_info(frame: str, tx: float) -> dict:
-    return {"P": [F, 0, CX, tx, 0, F, CY, 0, 0, 0, 1, 0], "K": [2612.86, 0, 966.5, 0, 2612.86, 508.3, 0, 0, 1],
-            "D": [-0.56, 0, 0, 0, 0], "width": 1920, "height": 1024, "header": {"frame_id": frame}}
+    return {"P": [F, 0, CX, tx, 0, F, CY, 0, 0, 0, 1, 0], "K": [2600.0, 0, 965.0, 0, 2600.0, 510.0, 0, 0, 1],
+            "D": [-0.5, 0, 0, 0, 0], "width": 1920, "height": 1024, "header": {"frame_id": frame}}
 
 
 @pytest.fixture
@@ -134,7 +134,7 @@ def test_quaternion_normalisation_and_tf_chaining() -> None:
 def test_calibration_consistency(stf_root: Path) -> None:
     c = StfCalibration.from_dir(stf_root)
     assert all(ok for ok, _ in c.checks().values()), c.checks()
-    assert abs(c.baseline - 0.2030) < 1e-3
+    assert abs(c.baseline - 470.0 / 2350.0) < 1e-9
     # LiDAR forward (+x) maps to camera +z, LiDAR left (+y) to camera -x, LiDAR up (+z) to camera -y
     R = c.T_cam_from_lidar[:3, :3]
     assert R[2, 0] > 0.99 and R[0, 1] < -0.99 and R[1, 2] < -0.99
@@ -157,9 +157,10 @@ def test_missing_calibration_file_raises(stf_root: Path) -> None:
 
 
 # ------------------------------------------------------------------ labels, LiDAR, images
-CAR = ("PassengerCar 0.00 0 -1 839.90 572.29 915.73 631.37 1.50 1.76 4.01 -2.70 2.76 55.42 -1.648 0.000 0.000 "
-       "-0.077 1.00 0.0000000000 0.0000000000 -0.0383568300 0.9992641060 True True True False")
-DC = ("DontCare 0.00 -1 -1 750.87 571.43 767.95 612.69 -1.00 -1.00 -1.00 -1000.00 -1000.00 -1000.00 -1.000 "
+# synthetic label lines in the STF label format (made-up values)
+CAR = ("PassengerCar 0.00 0 -1 840.00 570.00 915.00 630.00 1.50 1.80 4.00 -2.70 2.75 55.00 -1.650 0.000 0.000 "
+       "-0.080 1.00 0.0000000000 0.0000000000 -0.0400000000 0.9991996797 True True True False")
+DC = ("DontCare 0.00 -1 -1 750.00 570.00 768.00 612.00 -1.00 -1.00 -1.00 -1000.00 -1000.00 -1000.00 -1.000 "
       "-1.000 -1.000 -1.000 1.00 -1000.0 -1000.0 -1000.0 -1000.0 False False False False")
 
 
@@ -169,7 +170,7 @@ def test_label_parsing(tmp_path: Path) -> None:
     objs = parse_stf_label_file(f)
     assert len(objs) == 2 and objs[0].is_box and not objs[1].is_box
     o = objs[0]
-    assert o.hwl == (1.50, 1.76, 4.01) and o.location == (-2.70, 2.76, 55.42) and o.orient3d == -1.648
+    assert o.hwl == (1.50, 1.80, 4.00) and o.location == (-2.70, 2.75, 55.00) and o.orient3d == -1.650
     assert o.visible == {"rgb": True, "gated": True, "lidar": True, "radar": False}
     f.write_text(CAR.rsplit(" ", 1)[0])
     with pytest.raises(StfFormatError, match="27"):
@@ -185,7 +186,7 @@ def test_label_box_to_lidar_contains_synthetic_object(stf_root: Path, tmp_path: 
     assert cls == ["PassengerCar"] and boxes.shape == (1, 7)
     # bottom centre in camera -> centre_lidar; box height up in LiDAR z
     c = fr.calib
-    bottom_l = transform_points(torch.linalg.inv(c.T_cam_from_lidar), torch.tensor([[-2.70, 2.76, 55.42]], dtype=torch.float64))
+    bottom_l = transform_points(torch.linalg.inv(c.T_cam_from_lidar), torch.tensor([[-2.70, 2.75, 55.00]], dtype=torch.float64))
     assert torch.allclose(boxes[0, :2], bottom_l[0, :2], atol=0.05)
     assert abs(float(boxes[0, 2] - bottom_l[0, 2]) - 0.75) < 0.05
     corners = box_corners_lidar(boxes)[0]

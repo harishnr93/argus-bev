@@ -10,10 +10,10 @@ from argus_bev.geometry.boxes import (
 )
 from argus_bev.geometry.frames import NOMINAL_R_CAM_FROM_LIDAR
 from argus_bev.geometry.transforms import make_transform, rotation_matrix, transform_points
-from tests.kitti_fixtures import CALIB_000000
+from tests.kitti_fixtures import CALIB_SYNTH
 
 D = torch.float64
-CAL = KittiCalibration.from_text(CALIB_000000)
+CAL = KittiCalibration.from_text(CALIB_SYNTH)
 
 
 def nominal_T(tilt: float = 0.0) -> torch.Tensor:
@@ -43,7 +43,7 @@ def test_devkit_corners_match_lidar_corners_exactly_for_ideal_rig() -> None:
 
 
 def test_devkit_corners_with_real_calibration_within_tilt_error() -> None:
-    """With KITTI's real (slightly tilted) rig, the documented yaw approximation costs < 5 cm."""
+    """With a slightly tilted rig (synthetic fixture), the documented yaw approximation costs < 5 cm."""
     cam = torch.tensor([[1.84, 1.47, 8.41, 1.89, 0.48, 1.20, 0.01], [-3.0, 1.7, 25.0, 1.5, 1.6, 4.2, 1.2]], dtype=D)
     T = CAL.T_rect_from_lidar
     a = transform_points(CAL.T_lidar_from_rect, kitti_box_corners_camera(cam).reshape(-1, 3)).reshape(-1, 8, 3)
@@ -51,15 +51,15 @@ def test_devkit_corners_with_real_calibration_within_tilt_error() -> None:
     assert (a - b).norm(dim=-1).max().item() < 0.05
 
 
-def test_known_label_frame_000000() -> None:
-    """Pedestrian in label 000000: x=1.84 y=1.47 z=8.41 h=1.89 w=0.48 l=1.20 ry=0.01."""
-    cam = torch.tensor([[1.84, 1.47, 8.41, 1.89, 0.48, 1.20, 0.01]], dtype=D)
+def test_known_label_synthetic() -> None:
+    """Pedestrian of the synthetic label: x=1.80 y=1.50 z=8.40 h=1.80 w=0.50 l=1.20 ry=0.00."""
+    cam = torch.tensor([[1.80, 1.50, 8.40, 1.80, 0.50, 1.20, 0.00]], dtype=D)
     box = kitti_camera_boxes_to_lidar(cam, CAL.T_rect_from_lidar)[0]
-    assert box[0].item() == pytest.approx(8.736, abs=0.01)      # ~8.4 m ahead of cam0 + 0.33 m offset
-    assert box[1].item() == pytest.approx(-1.868, abs=0.01)     # camera x = +1.84 (right) -> LiDAR y < 0
-    assert box[2].item() == pytest.approx(-0.655, abs=0.01)     # centre 0.945 m above its bottom
-    assert box[3:6].tolist() == pytest.approx([1.20, 0.48, 1.89])
-    assert box[6].item() == pytest.approx(-0.01 - math.pi / 2)
+    assert box[0].item() == pytest.approx(8.40 + 0.27, abs=0.08)   # z + 0.27 m offset; rig tilt < 0.5 deg
+    assert box[1].item() == pytest.approx(-1.80, abs=0.12)       # camera x = +1.80 (right) -> LiDAR y < 0; 0.4 deg yaw of the rig
+    assert box[2].item() == pytest.approx(-(1.50 - 0.90) - 0.08, abs=0.08)  # centre 0.9 m above its bottom
+    assert box[3:6].tolist() == pytest.approx([1.20, 0.50, 1.80])
+    assert box[6].item() == pytest.approx(-0.00 - math.pi / 2)
 
 
 def test_kitti_heading_convention() -> None:
@@ -96,12 +96,12 @@ def test_points_in_boxes() -> None:
 
 
 def test_projected_box_and_iou() -> None:
-    cam = torch.tensor([[1.84, 1.47, 8.41, 1.89, 0.48, 1.20, 0.01]], dtype=D)
+    cam = torch.tensor([[1.80, 1.50, 8.40, 1.80, 0.50, 1.20, 0.00]], dtype=D)
     boxes = kitti_camera_boxes_to_lidar(cam, CAL.T_rect_from_lidar)
     uv, ok = project_box_corners(box_corners_lidar(boxes), CAL.T_rect_from_lidar, CAL.P2)
     assert ok.all()
     b2 = boxes_2d_from_corners(uv, (370, 1224))
-    label = torch.tensor([[712.40, 143.00, 810.73, 307.92]], dtype=D)     # annotated 2D box of 000000
+    label = torch.tensor([[724.88, 153.50, 837.33, 312.52]], dtype=D)     # 2D box of the synthetic label
     assert iou_2d(b2, label).item() > 0.8
     assert iou_2d(label, label).item() == pytest.approx(1.0)
     assert iou_2d(label, label + 500).item() == 0.0

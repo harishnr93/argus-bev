@@ -1,0 +1,69 @@
+{
+ "frame_id": "005920",
+ "model": "p11_rd_nll_nb",
+ "condition": "clean",
+ "modalities_model": [
+  "lidar",
+  "rgb",
+  "depth"
+ ],
+ "modalities_used": [
+  "lidar",
+  "rgb",
+  "depth"
+ ],
+ "frame": "LiDAR (x forward, y left, z up); box = [x, y, z_center, l, w, h, yaw]",
+ "boxes": [
+  [
+   24.7341,
+   -0.3433,
+   -0.805,
+   3.7434,
+   1.6297,
+   1.5603,
+   0.0303
+  ],
+  [
+   33.8686,
+   0.3005,
+   -0.7645,
+   3.9767,
+   1.6406,
+   1.5482,
+   -0.1902
+  ]
+ ],
+ "scores": [
+  0.79093,
+  0.32059
+ ],
+ "latency_ms": 68.423,
+ "load_ms": 83.0,
+ "notes": [],
+ "sigma": {
+  "components": [
+   "x",
+   "y",
+   "z"
+  ],
+  "values": [
+   [
+    0.0905,
+    0.0502,
+    0.0439
+   ],
+   [
+    0.1841,
+    0.1352,
+    0.0807
+   ]
+  ],
+  "note": "predicted std (m for x/y/z/l/w/h, rad for yaw), raw network output, not post-hoc calibrated"
+ },
+ "reliability_mean_weight": {
+  "lidar": 0.5724177956581116,
+  "rgb": 0.5629182457923889,
+  "depth": 0.35103705525398254
+ },
+ "camera_gate_mean": 0.5335734486579895
+}

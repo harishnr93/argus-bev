@@ -1,0 +1,13 @@
+# Phase 12 (py123d integration): the final KITTI model (p11_rd_nll_nb: LiDAR + RGB + stereo depth, reliability-guided
+# attention, modality dropout, x/y/z NLL) fine-tuned on the Argoverse 2 subset. AV2's stereo pair is greyscale, so the
+# "RGB" branch sees three identical channels. Same protocol as lidar_only_ft.yaml.
+_base_: ../phase11/rd_nll_nb.yaml
+experiment:
+  name: av2_rd_nll_nb_ft
+train:
+  init_from: checkpoints/p11_rd_nll_nb/latest.pt
+fusion:
+  feature_cache_dir: data/av2_native/cache/features/av2_rgb_stereo_192x624
+paths:
+  split_name: av2_subset
+  output_dir: checkpoints/av2_rd_nll_nb_ft

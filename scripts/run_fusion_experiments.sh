@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 unset PYTHONPATH
 PY=.venv/bin/python
-ROOT=data/kitti_native/object
+ROOT=${ROOT:-data/kitti_native/object}
 CONFIG_DIR=${CONFIG_DIR:-configs/fusion}
 PREFIX=${PREFIX:-fusion_}
 VARIANTS=("${@:-lidar_only lidar_rgb lidar_rgb_depth lidar_rgb_depth_fixed}")

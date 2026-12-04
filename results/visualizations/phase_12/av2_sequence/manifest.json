@@ -1,0 +1,355 @@
+{
+ "command": ".venv/bin/argus-bev sequence --checkpoint checkpoints/av2_rd_nll_nb_ft/latest.pt --root data/av2_native/object --drive auto --n 20 --out results/visualizations/phase_12/av2_sequence --gif results/visualizations/phase_12/sequence_av2_finetuned.gif",
+ "args": {
+  "cmd": "sequence",
+  "checkpoint": "checkpoints/av2_rd_nll_nb_ft/latest.pt",
+  "root": "data/av2_native/object",
+  "device": "auto",
+  "precision": "fp32",
+  "out": "results/visualizations/phase_12/av2_sequence",
+  "min_score": 0.3,
+  "gif_width": 1100,
+  "ms": 900,
+  "available": null,
+  "condition": "clean",
+  "drop": null,
+  "drive": "auto",
+  "n": 20,
+  "split": "val",
+  "devkit": null,
+  "export": [],
+  "gif": "results/visualizations/phase_12/sequence_av2_finetuned.gif",
+  "save_frames": false
+ },
+ "model": {
+  "name": "av2_rd_nll_nb_ft",
+  "checkpoint": "/mnt/wsl/project_ws/argus-bev/checkpoints/av2_rd_nll_nb_ft/latest.pt",
+  "epoch": 5,
+  "dataset": "kitti",
+  "modalities": [
+   "lidar",
+   "rgb",
+   "depth"
+  ],
+  "fusion": "reliability_attention",
+  "uncertainty": [
+   "x",
+   "y",
+   "z"
+  ],
+  "parameters": 2282785,
+  "region_xy": [
+   0.0,
+   -20.48,
+   40.96,
+   20.48
+  ],
+  "bev_cells": [
+   128,
+   128
+  ],
+  "device": "cuda:0",
+  "precision": "fp32"
+ },
+ "environment": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3080.8,
+  "bf16_supported": true
+ },
+ "created": "2026-12-04 19:03:50",
+ "frames": [
+  {
+   "frame_id": "001950",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 3,
+   "latency_ms": 275.48,
+   "load_ms": 120.5,
+   "notes": []
+  },
+  {
+   "frame_id": "001951",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 4,
+   "latency_ms": 68.36,
+   "load_ms": 54.9,
+   "notes": []
+  },
+  {
+   "frame_id": "001952",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 7,
+   "latency_ms": 73.29,
+   "load_ms": 52.8,
+   "notes": []
+  },
+  {
+   "frame_id": "001953",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 6,
+   "latency_ms": 86.71,
+   "load_ms": 41.7,
+   "notes": []
+  },
+  {
+   "frame_id": "001954",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 7,
+   "latency_ms": 69.79,
+   "load_ms": 55.9,
+   "notes": []
+  },
+  {
+   "frame_id": "001955",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 7,
+   "latency_ms": 54.44,
+   "load_ms": 60.8,
+   "notes": []
+  },
+  {
+   "frame_id": "001956",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 8,
+   "latency_ms": 60.66,
+   "load_ms": 58.6,
+   "notes": []
+  },
+  {
+   "frame_id": "001957",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 11,
+   "latency_ms": 56.84,
+   "load_ms": 60.8,
+   "notes": []
+  },
+  {
+   "frame_id": "001958",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 11,
+   "latency_ms": 72.15,
+   "load_ms": 51.1,
+   "notes": []
+  },
+  {
+   "frame_id": "001959",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 10,
+   "latency_ms": 69.59,
+   "load_ms": 81.2,
+   "notes": []
+  },
+  {
+   "frame_id": "001960",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 68.99,
+   "load_ms": 63.7,
+   "notes": []
+  },
+  {
+   "frame_id": "001961",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 76.44,
+   "load_ms": 59.0,
+   "notes": []
+  },
+  {
+   "frame_id": "001962",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 59.67,
+   "load_ms": 69.5,
+   "notes": []
+  },
+  {
+   "frame_id": "001963",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 13,
+   "latency_ms": 62.92,
+   "load_ms": 65.3,
+   "notes": []
+  },
+  {
+   "frame_id": "001964",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 57.27,
+   "load_ms": 66.4,
+   "notes": []
+  },
+  {
+   "frame_id": "001965",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 61.8,
+   "load_ms": 64.2,
+   "notes": []
+  },
+  {
+   "frame_id": "001966",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 78.89,
+   "load_ms": 55.2,
+   "notes": []
+  },
+  {
+   "frame_id": "001967",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 11,
+   "latency_ms": 65.02,
+   "load_ms": 79.8,
+   "notes": []
+  },
+  {
+   "frame_id": "001968",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 11,
+   "latency_ms": 82.05,
+   "load_ms": 84.6,
+   "notes": []
+  },
+  {
+   "frame_id": "001969",
+   "condition": "clean",
+   "modalities_used": [
+    "lidar",
+    "rgb",
+    "depth"
+   ],
+   "detections": 12,
+   "latency_ms": 81.6,
+   "load_ms": 85.5,
+   "notes": []
+  }
+ ],
+ "drive": "04994d08-156c-3018-9717-ba0e29be8153",
+ "sequence": [
+  "001950",
+  "001951",
+  "001952",
+  "001953",
+  "001954",
+  "001955",
+  "001956",
+  "001957",
+  "001958",
+  "001959",
+  "001960",
+  "001961",
+  "001962",
+  "001963",
+  "001964",
+  "001965",
+  "001966",
+  "001967",
+  "001968",
+  "001969"
+ ],
+ "ordering": "KITTI object frames of one raw drive sorted by raw frame index (devkit mapping); sparse, not 10 Hz",
+ "gif": "results/visualizations/phase_12/sequence_av2_finetuned.gif"
+}

@@ -30,7 +30,8 @@ Runtime on the GTX 1650 Ti:
 5. [Memory and latency](#memory-and-latency)
 6. [Optimisation](#optimisation)
 7. [Failure cases](#failure-cases)
-8. [Reproduce](#reproduce)
+8. [Phase 12: starting configuration and Argoverse 2](#phase-12-starting-configuration-and-argoverse-2)
+9. [Reproduce](#reproduce)
 
 ## Protocol
 
@@ -384,6 +385,31 @@ Frames are selected automatically: the four worst frames by FN + FP, plus the wo
   <img src="../results/visualizations/phase_11/sequence_p11_rd_nll_nb.gif" width="100%" alt="Final model on one val drive"><br>
   <sub>Final model on val frames of one drive in temporal order (2011_09_26_drive_0104_sync): solid GT (orange = missed), dashed predictions (blue matched, red FP)</sub>
 </p>
+
+## Phase 12: starting configuration and Argoverse 2
+
+Method and commands: [Phase 12](phases/phase_12_reproducible_demo.md). Official devkit, Car, IoU 0.7, AP|R40 E / M / H.
+
+**32 m starting configuration vs existing models, same 32 m × 32 m region** (3,814 KITTI val frames):
+
+| Model | 3D | BEV | Latency FP32 | Peak allocated |
+|---|---|---|---|---|
+| `p12_start_32m` (from scratch, 30 epochs, no NLL) | 68.14 / 64.72 / 59.63 | 92.60 / 92.23 / 86.93 | 30.9 ms | 91 MB |
+| `p11_rd_nll_nb` (final) | 76.07 / 75.16 / 69.78 | 94.96 / 93.02 / 89.59 | 34.4 ms | 156 MB |
+| `p10_lidar_only` | 68.30 / 67.66 / 62.58 | 92.99 / 92.85 / 87.53 | – | – |
+
+**Argoverse 2 Sensor subset via py123d** (352 val frames, 11 logs; KITTI-style levels with an occlusion proxy,
+not official AV2 metrics):
+
+| Model | AV2 zero-shot 3D | AV2 zero-shot BEV | AV2 fine-tuned 3D | AV2 fine-tuned BEV |
+|---|---|---|---|---|
+| LiDAR-only | 7.04 / 6.46 / 6.40 | 53.71 / 52.33 / 50.74 | 40.08 / 37.32 / 37.31 | 74.91 / 73.15 / 71.02 |
+| Final fusion | 7.29 / 7.34 / 7.16 | 50.05 / 47.90 / 47.27 | 39.99 / 38.10 / 38.01 | 75.56 / 73.57 / 71.42 |
+| 32 m start config | 6.59 / 6.70 / 6.74 | 48.37 / 48.42 / 47.15 | not run | not run |
+
+AV2 robustness suite, fine-tuned fusion, 3D AP moderate retention with paired 95 % CI: cameras removed
+**1.12 [1.05, 1.18]**, RGB removed 1.06 [1.00, 1.13], depth removed 0.90 [0.83, 0.94]; fusion vs LiDAR-only clean
++0.8 [−2.7, 3.5]. Full table: [av2_report.md](../results/metrics/phase_12/av2_report.md).
 
 ## Reproduce
 

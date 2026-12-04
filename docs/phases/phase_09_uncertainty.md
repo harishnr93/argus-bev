@@ -82,7 +82,7 @@ support. Its σ is dimensionless and is approximately the relative size error.
 raise σ instead of fitting them. β-NLL scales each term by a stop-gradient factor:
 
 $$
-\mathcal{L}_\beta = \operatorname{sg}\!\left(\sigma^{2\beta}\right)\,\mathcal{L}_{\mathrm G}
+\mathcal{L}_\beta = \mathrm{sg}\!\left(\sigma^{2\beta}\right)\,\mathcal{L}_{\mathrm G}
 \;\Rightarrow\;
 \frac{\partial \mathcal{L}_\beta}{\partial \mu} = -\frac{e}{\sigma^{2(1-\beta)}}
 $$
@@ -99,7 +99,7 @@ $$
 p(\theta \mid \mu, \kappa) = \frac{\exp(\kappa \cos(\theta-\mu))}{2\pi I_0(\kappa)},
 \qquad
 \mathcal{L}_{\mathrm{vM}} = -\kappa\cos e + \log I_0(\kappa) + \log 2\pi,
-\quad e = \operatorname{wrap}(\theta-\mu)
+\quad e = \mathrm{wrap}(\theta-\mu)
 $$
 
 $$
@@ -121,7 +121,9 @@ $$
 Raw head outputs r are mapped into [lo, hi] with a smooth two-sided soft clamp:
 
 $$
-s = \mathrm{hi} - \operatorname{softplus}\!\left(\mathrm{hi} - \left(\mathrm{lo} + \operatorname{softplus}(r-\mathrm{lo})\right)\right)
+u = \mathrm{lo} + \mathrm{softplus}(r-\mathrm{lo}),
+\qquad
+s = \mathrm{hi} - \mathrm{softplus}(\mathrm{hi} - u)
 $$
 
 - It is approximately the identity in the interior, monotone, and its derivative is in (0, 1]. Unlike a hard
