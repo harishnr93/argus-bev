@@ -18,15 +18,49 @@ import torch.nn.functional as F
 from torch import Tensor
 
 from argus_bev.geometry.bev_grid import BEVGrid
-from argus_bev.geometry.rotated_iou import iou_bev
+from argus_bev.geometry.rotated_iou import _EPS, bev_intersection_area_paired, iou_bev
 from argus_bev.uncertainty.parameterization import UncertaintySpec, sigma_from_log_param
 
 
 def rotated_nms(boxes: Tensor, scores: Tensor, iou_threshold: float) -> Tensor:
-    """Greedy NMS on rotated BEV IoU. Returns kept indices sorted by descending score."""
-    if boxes.shape[0] == 0:
+    """Greedy NMS on rotated BEV IoU. Returns kept indices sorted by descending score.
+
+    Phase 11 optimisation: the dense (N, N) IoU on the GPU was ~5 ms per frame on the GTX 1650 Ti regardless of N
+    (dozens of tiny kernel launches). Boxes are now moved to the CPU once and the IoU is computed only for the pairs
+    whose circumscribed circles overlap (all other pairs have zero intersection, so for thresholds >= 0 the result is
+    the same greedy suppression). See tests/unit/test_nms_equivalence.py for the equivalence check against the dense version.
+    """
+    n = boxes.shape[0]
+    if n == 0:
         return torch.zeros(0, dtype=torch.long, device=boxes.device)
     order = scores.argsort(descending=True)
+    if iou_threshold < 0:                                       # zero-overlap pairs would also suppress: dense path
+        return _rotated_nms_dense(boxes, order, iou_threshold)
+    b = boxes[order].detach().float().cpu()
+    radius = 0.5 * torch.hypot(b[:, 3], b[:, 4])
+    near = torch.cdist(b[:, :2], b[:, :2]) <= radius[:, None] + radius[None] + 1e-3
+    i, j = torch.triu(near, diagonal=1).nonzero(as_tuple=True)  # i < j: i has the higher score
+    suppress: dict[int, list[int]] = {}
+    if i.numel():
+        inter = bev_intersection_area_paired(b[i], b[j])
+        area = b[:, 3] * b[:, 4]
+        iou = inter / (area[i] + area[j] - inter).clamp(min=_EPS)
+        hit = iou > iou_threshold
+        for a, c in zip(i[hit].tolist(), j[hit].tolist()):
+            suppress.setdefault(a, []).append(c)
+    suppressed = [False] * n
+    keep = []
+    for a in range(n):
+        if suppressed[a]:
+            continue
+        keep.append(a)
+        for c in suppress.get(a, ()):
+            suppressed[c] = True
+    return order[torch.tensor(keep, dtype=torch.long, device=order.device)]
+
+
+def _rotated_nms_dense(boxes: Tensor, order: Tensor, iou_threshold: float) -> Tensor:
+    """Reference greedy NMS on the dense IoU matrix (pre-Phase-11 implementation)."""
     iou = iou_bev(boxes[order], boxes[order]).cpu()
     n = order.numel()
     suppressed = torch.zeros(n, dtype=torch.bool)

@@ -1,0 +1,22 @@
+# Phase 11: the Phase 10 KITTI robustness suite for the final model (identical frames, seed and conditions;
+# the lidar_only and reliability_dropout raw results are shared with suite 'kitti').
+# Phase 10 KITTI robustness suite (LiDAR + RGB + stereo depth). Every model: Phase 7 protocol
+# (128 x 128 BEV, 40.96 m, online RGB features, Phase 4 init, 6 epochs, same degradation training mix).
+name: kitti_final
+dataset_root: data/kitti_native/object
+split: val
+frames: 500                 # every k-th val frame: the Phase 7 robustness subset
+seed: 2026                  # benchmark seed: corruption noise = f(seed, frame id, corruption)
+bootstrap: 1000
+reference: lidar_only       # AP differences are reported against this model
+models:
+  - {name: lidar_only,          run: p10_lidar_only,         label: "LiDAR-only"}
+  - {name: reliability_dropout, run: p7_reliability_dropout, label: "Reliability + modality dropout"}
+  - {name: final,               run: p11_rd_nll_nb,          label: "Final: rel. + dropout + 3x3 NLL"}
+conditions:
+  - clean
+  - [rgb_dark, rgb_blur, rgb_noise, rgb_occlusion, rgb_drop]
+  - [depth_invalid, depth_noise, depth_sparse, depth_drop, camera_drop]
+  - [lidar_dropout, lidar_range, lidar_jitter, lidar_fov, lidar_drop]
+  - [calib_rot, calib_trans, calib_wrong]
+  - [motion_cam_rot, motion_lidar_rot, motion_lidar_trans]

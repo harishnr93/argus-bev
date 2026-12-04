@@ -1,0 +1,16 @@
+model,condition,ap_3d_mod,ap_bev_mod,retention_3d,delta_3d_vs_ref
+lidar_only,clean,54.35,87.30,1.000,
+lidar_only,rgb_drop,54.35,87.30,1.000,
+lidar_only,depth_drop,54.35,87.30,1.000,
+lidar_only,camera_drop,54.35,87.30,1.000,
+lidar_only,lidar_drop,0.00,0.00,0.000,
+reliability_dropout,clean,59.20,87.42,1.000,4.85
+reliability_dropout,rgb_drop,58.36,85.58,0.986,4.01
+reliability_dropout,depth_drop,58.42,87.65,0.987,4.07
+reliability_dropout,camera_drop,60.51,85.55,1.022,6.16
+reliability_dropout,lidar_drop,0.00,0.00,0.000,0.00
+final,clean,62.52,85.50,1.000,8.17
+final,rgb_drop,62.81,85.10,1.005,8.46
+final,depth_drop,57.93,87.27,0.927,3.58
+final,camera_drop,62.58,85.19,1.001,8.23
+final,lidar_drop,0.00,0.00,0.000,0.00

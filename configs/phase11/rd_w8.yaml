@@ -1,0 +1,9 @@
+# Phase 11 optimisation: 8 x 8 attention windows instead of 4 x 4; otherwise p7_reliability_dropout.
+_base_: ../reliability/reliability_dropout.yaml
+experiment:
+  name: p11_rd_w8
+fusion:
+  attention:
+    window: 8
+paths:
+  output_dir: checkpoints/p11_rd_w8

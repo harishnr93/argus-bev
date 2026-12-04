@@ -1,0 +1,938 @@
+{
+ "device": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "mode": "stages",
+ "results": [
+  {
+   "run": "p10_lidar_only",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "decode_nms": 3.8633440732955933,
+    "detection_head": 1.2668160200119019,
+    "fusion": 0.9203519821166992,
+    "host_to_device_copy": 2.097856044769287,
+    "lidar_bev_backbone": 5.146208047866821,
+    "lidar_pillar_encoder": 3.7950719594955444,
+    "model_forward": 12.682271957397461
+   },
+   "end_to_end_ms": {
+    "median": 18.484047889709473,
+    "p90": 23.89193229675293,
+    "mean": 19.24376851717631
+   },
+   "peak_allocated_mb": 149.83203125,
+   "peak_reserved_mb": 340.0,
+   "parameters": {
+    "registered": 2170921,
+    "frozen_rgb_encoder": 0,
+    "total": 2170921,
+    "trainable": 2170921
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p10_lidar_only",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "decode_nms": 3.8236159086227417,
+    "detection_head": 6.077136039733887,
+    "fusion": 4.9253599643707275,
+    "host_to_device_copy": 2.095792055130005,
+    "lidar_bev_backbone": 29.1757755279541,
+    "lidar_pillar_encoder": 3.611936092376709,
+    "model_forward": 45.47595024108887
+   },
+   "end_to_end_ms": {
+    "median": 51.63840103149414,
+    "p90": 56.215018844604494,
+    "mean": 51.96809616088867
+   },
+   "peak_allocated_mb": 103.31689453125,
+   "peak_reserved_mb": 198.0,
+   "parameters": {
+    "registered": 2170921,
+    "frozen_rgb_encoder": 0,
+    "total": 2170921,
+    "trainable": 2170921
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_lidar_rgb",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 5.6021281480789185,
+    "decode_nms": 3.1102240085601807,
+    "detection_head": 1.2678719758987427,
+    "fusion": 1.5534079670906067,
+    "host_to_device_copy": 2.7097599506378174,
+    "lidar_bev_backbone": 5.40720009803772,
+    "lidar_pillar_encoder": 3.8990559577941895,
+    "model_forward": 22.008992195129395,
+    "rgb_encoder": 2.1647039651870728
+   },
+   "end_to_end_ms": {
+    "median": 28.172767639160156,
+    "p90": 40.855057144165045,
+    "mean": 30.52836815516154
+   },
+   "peak_allocated_mb": 154.07666015625,
+   "peak_reserved_mb": 334.0,
+   "parameters": {
+    "registered": 2204457,
+    "frozen_rgb_encoder": 683072,
+    "total": 2887529,
+    "trainable": 2204457
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_lidar_rgb",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 6.306671619415283,
+    "decode_nms": 4.07755184173584,
+    "detection_head": 6.074656009674072,
+    "fusion": 7.202448129653931,
+    "host_to_device_copy": 2.8542879819869995,
+    "lidar_bev_backbone": 29.058752059936523,
+    "lidar_pillar_encoder": 3.7057279348373413,
+    "model_forward": 64.177490234375,
+    "rgb_encoder": 9.196336269378662
+   },
+   "end_to_end_ms": {
+    "median": 71.82772827148438,
+    "p90": 82.34888610839845,
+    "mean": 73.27724227905273
+   },
+   "peak_allocated_mb": 107.5615234375,
+   "peak_reserved_mb": 206.0,
+   "parameters": {
+    "registered": 2204457,
+    "frozen_rgb_encoder": 683072,
+    "total": 2887529,
+    "trainable": 2204457
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p10_concat",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 6.896527908742428,
+    "decode_nms": 3.2255359888076782,
+    "depth_encoder": 0.24142400175333023,
+    "detection_head": 1.2703359723091125,
+    "fusion": 1.7368800044059753,
+    "host_to_device_copy": 2.5877599716186523,
+    "lidar_bev_backbone": 5.047856092453003,
+    "lidar_pillar_encoder": 3.8045120239257812,
+    "model_forward": 23.51868724822998,
+    "rgb_encoder": 2.1730719804763794
+   },
+   "end_to_end_ms": {
+    "median": 29.411328315734863,
+    "p90": 32.34371490478516,
+    "mean": 29.38374621073405
+   },
+   "peak_allocated_mb": 154.3037109375,
+   "peak_reserved_mb": 336.0,
+   "parameters": {
+    "registered": 2259769,
+    "frozen_rgb_encoder": 683072,
+    "total": 2942841,
+    "trainable": 2259769
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p10_concat",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 8.609439671039581,
+    "decode_nms": 3.831439971923828,
+    "depth_encoder": 0.4933280050754547,
+    "detection_head": 6.1256959438323975,
+    "fusion": 7.376271963119507,
+    "host_to_device_copy": 2.691536068916321,
+    "lidar_bev_backbone": 29.454336166381836,
+    "lidar_pillar_encoder": 3.626479983329773,
+    "model_forward": 67.68940734863281,
+    "rgb_encoder": 9.3438720703125
+   },
+   "end_to_end_ms": {
+    "median": 74.12747192382812,
+    "p90": 78.26498260498047,
+    "mean": 75.14261385599772
+   },
+   "peak_allocated_mb": 107.78857421875,
+   "peak_reserved_mb": 206.0,
+   "parameters": {
+    "registered": 2259769,
+    "frozen_rgb_encoder": 683072,
+    "total": 2942841,
+    "trainable": 2259769
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_fixed",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 7.678544111549854,
+    "decode_nms": 3.3152960538864136,
+    "depth_encoder": 0.7115199863910675,
+    "detection_head": 1.2805439829826355,
+    "fusion": 1.9384160041809082,
+    "host_to_device_copy": 2.677008032798767,
+    "lidar_bev_backbone": 5.237823963165283,
+    "lidar_pillar_encoder": 3.997920036315918,
+    "model_forward": 24.569519996643066,
+    "rgb_encoder": 2.214400053024292
+   },
+   "end_to_end_ms": {
+    "median": 30.21604824066162,
+    "p90": 50.34860534667969,
+    "mean": 33.87006559371948
+   },
+   "peak_allocated_mb": 154.15673828125,
+   "peak_reserved_mb": 336.0,
+   "parameters": {
+    "registered": 2221177,
+    "frozen_rgb_encoder": 683072,
+    "total": 2904249,
+    "trainable": 2221177
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_fixed",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 9.292560011148453,
+    "decode_nms": 3.8635040521621704,
+    "depth_encoder": 0.49113599956035614,
+    "detection_head": 6.1255199909210205,
+    "fusion": 4.745935916900635,
+    "host_to_device_copy": 2.7335680723190308,
+    "lidar_bev_backbone": 29.412960052490234,
+    "lidar_pillar_encoder": 3.982447862625122,
+    "model_forward": 65.44208145141602,
+    "rgb_encoder": 9.222111701965332
+   },
+   "end_to_end_ms": {
+    "median": 72.83281707763672,
+    "p90": 80.41990661621094,
+    "mean": 73.60692189534505
+   },
+   "peak_allocated_mb": 107.6416015625,
+   "peak_reserved_mb": 206.0,
+   "parameters": {
+    "registered": 2221177,
+    "frozen_rgb_encoder": 683072,
+    "total": 2904249,
+    "trainable": 2221177
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_attention",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 7.004512131214142,
+    "decode_nms": 3.2645760774612427,
+    "depth_encoder": 0.3033920079469681,
+    "detection_head": 1.2755039930343628,
+    "fusion": 5.128159999847412,
+    "host_to_device_copy": 2.5003039836883545,
+    "lidar_bev_backbone": 5.076240062713623,
+    "lidar_pillar_encoder": 3.577679991722107,
+    "model_forward": 26.55348777770996,
+    "rgb_encoder": 2.1750240325927734
+   },
+   "end_to_end_ms": {
+    "median": 32.51073455810547,
+    "p90": 37.60785140991211,
+    "mean": 34.05776500701904
+   },
+   "peak_allocated_mb": 155.1962890625,
+   "peak_reserved_mb": 336.0,
+   "parameters": {
+    "registered": 2229947,
+    "frozen_rgb_encoder": 683072,
+    "total": 2913019,
+    "trainable": 2229947
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_attention",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 8.502496391534805,
+    "decode_nms": 4.056063890457153,
+    "depth_encoder": 0.4756479859352112,
+    "detection_head": 6.124527931213379,
+    "fusion": 10.992800235748291,
+    "host_to_device_copy": 2.473199963569641,
+    "lidar_bev_backbone": 29.49171257019043,
+    "lidar_pillar_encoder": 3.5272159576416016,
+    "model_forward": 70.90969848632812,
+    "rgb_encoder": 9.227007865905762
+   },
+   "end_to_end_ms": {
+    "median": 77.97422409057617,
+    "p90": 81.4903678894043,
+    "mean": 78.56079305013021
+   },
+   "peak_allocated_mb": 108.68115234375,
+   "peak_reserved_mb": 208.0,
+   "parameters": {
+    "registered": 2229947,
+    "frozen_rgb_encoder": 683072,
+    "total": 2913019,
+    "trainable": 2229947
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_reliability",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 9.575535856187344,
+    "decode_nms": 3.339151978492737,
+    "depth_encoder": 0.7968640029430389,
+    "detection_head": 1.2751839756965637,
+    "fusion": 7.611311912536621,
+    "host_to_device_copy": 2.5062400102615356,
+    "lidar_bev_backbone": 5.0763840675354,
+    "lidar_pillar_encoder": 3.688591957092285,
+    "model_forward": 32.97174263000488,
+    "rgb_encoder": 2.184799909591675
+   },
+   "end_to_end_ms": {
+    "median": 39.43720054626465,
+    "p90": 46.75431747436524,
+    "mean": 41.49618441263835
+   },
+   "peak_allocated_mb": 155.3232421875,
+   "peak_reserved_mb": 336.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_reliability",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 11.026944309473038,
+    "decode_nms": 3.74889600276947,
+    "depth_encoder": 0.4834880083799362,
+    "detection_head": 6.123968124389648,
+    "fusion": 15.759247779846191,
+    "host_to_device_copy": 2.6268320083618164,
+    "lidar_bev_backbone": 29.396991729736328,
+    "lidar_pillar_encoder": 3.657104015350342,
+    "model_forward": 78.1915054321289,
+    "rgb_encoder": 9.27060842514038
+   },
+   "end_to_end_ms": {
+    "median": 85.0699348449707,
+    "p90": 91.60254821777343,
+    "mean": 86.47890803019206
+   },
+   "peak_allocated_mb": 108.80810546875,
+   "peak_reserved_mb": 210.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_reliability_dropout",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 9.311679691076279,
+    "decode_nms": 3.411280035972595,
+    "depth_encoder": 0.765392005443573,
+    "detection_head": 1.2754239439964294,
+    "fusion": 7.505919933319092,
+    "host_to_device_copy": 2.4867199659347534,
+    "lidar_bev_backbone": 5.057647943496704,
+    "lidar_pillar_encoder": 3.673792004585266,
+    "model_forward": 32.86964797973633,
+    "rgb_encoder": 2.1678080558776855
+   },
+   "end_to_end_ms": {
+    "median": 39.029327392578125,
+    "p90": 44.22635498046875,
+    "mean": 39.65572891235352
+   },
+   "peak_allocated_mb": 155.3232421875,
+   "peak_reserved_mb": 336.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p7_reliability_dropout",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 10.50727954506874,
+    "decode_nms": 3.6847360134124756,
+    "depth_encoder": 0.47811199724674225,
+    "detection_head": 6.124272108078003,
+    "fusion": 15.93507194519043,
+    "host_to_device_copy": 2.575648069381714,
+    "lidar_bev_backbone": 29.48628807067871,
+    "lidar_pillar_encoder": 3.453263998031616,
+    "model_forward": 77.84689712524414,
+    "rgb_encoder": 9.436000347137451
+   },
+   "end_to_end_ms": {
+    "median": 84.53043365478516,
+    "p90": 88.74235305786134,
+    "mean": 85.80493138631185
+   },
+   "peak_allocated_mb": 108.80810546875,
+   "peak_reserved_mb": 210.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_nll_nb",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 8.806031994521618,
+    "decode_nms": 3.4339040517807007,
+    "depth_encoder": 0.6337279975414276,
+    "detection_head": 2.269376039505005,
+    "fusion": 7.370928049087524,
+    "host_to_device_copy": 2.5351200103759766,
+    "lidar_bev_backbone": 5.063535928726196,
+    "lidar_pillar_encoder": 3.8798880577087402,
+    "model_forward": 33.63065528869629,
+    "rgb_encoder": 2.170799970626831
+   },
+   "end_to_end_ms": {
+    "median": 39.50079917907715,
+    "p90": 45.23618125915527,
+    "mean": 42.09193642934164
+   },
+   "peak_allocated_mb": 155.67529296875,
+   "peak_reserved_mb": 338.0,
+   "parameters": {
+    "registered": 2282785,
+    "frozen_rgb_encoder": 683072,
+    "total": 2965857,
+    "trainable": 2282785
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_nll_nb",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 10.740559607744217,
+    "decode_nms": 3.7121119499206543,
+    "depth_encoder": 0.47364799678325653,
+    "detection_head": 9.103248119354248,
+    "fusion": 16.009488105773926,
+    "host_to_device_copy": 2.5405280590057373,
+    "lidar_bev_backbone": 29.17515277862549,
+    "lidar_pillar_encoder": 3.6919519901275635,
+    "model_forward": 80.95278549194336,
+    "rgb_encoder": 9.404863834381104
+   },
+   "end_to_end_ms": {
+    "median": 87.73980712890625,
+    "p90": 91.6973388671875,
+    "mean": 88.64682337443034
+   },
+   "peak_allocated_mb": 109.16015625,
+   "peak_reserved_mb": 210.0,
+   "parameters": {
+    "registered": 2282785,
+    "frozen_rgb_encoder": 683072,
+    "total": 2965857,
+    "trainable": 2282785
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_e16",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 10.100543916225433,
+    "decode_nms": 3.4941279888153076,
+    "depth_encoder": 0.9560480117797852,
+    "detection_head": 1.2846239805221558,
+    "fusion": 7.756351947784424,
+    "host_to_device_copy": 2.673135995864868,
+    "lidar_bev_backbone": 5.218576192855835,
+    "lidar_pillar_encoder": 4.101616144180298,
+    "model_forward": 35.41991996765137,
+    "rgb_encoder": 2.1964800357818604
+   },
+   "end_to_end_ms": {
+    "median": 40.88400077819824,
+    "p90": 53.517018508911136,
+    "mean": 44.32699597676595
+   },
+   "peak_allocated_mb": 155.15625,
+   "peak_reserved_mb": 350.0,
+   "parameters": {
+    "registered": 2201294,
+    "frozen_rgb_encoder": 683072,
+    "total": 2884366,
+    "trainable": 2201294
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 16,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_e16",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 9.932816416025162,
+    "decode_nms": 3.6391360759735107,
+    "depth_encoder": 0.4763199985027313,
+    "detection_head": 6.1235198974609375,
+    "fusion": 13.237855911254883,
+    "host_to_device_copy": 2.753775954246521,
+    "lidar_bev_backbone": 29.21881675720215,
+    "lidar_pillar_encoder": 3.7057440280914307,
+    "model_forward": 75.2984619140625,
+    "rgb_encoder": 10.142288208007812
+   },
+   "end_to_end_ms": {
+    "median": 81.98863983154297,
+    "p90": 92.00615234375,
+    "mean": 84.87963803609212
+   },
+   "peak_allocated_mb": 108.64111328125,
+   "peak_reserved_mb": 218.0,
+   "parameters": {
+    "registered": 2201294,
+    "frozen_rgb_encoder": 683072,
+    "total": 2884366,
+    "trainable": 2201294
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 16,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_w8",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 10.431968063116074,
+    "decode_nms": 3.5009440183639526,
+    "depth_encoder": 0.8188639879226685,
+    "detection_head": 1.277616024017334,
+    "fusion": 9.099087715148926,
+    "host_to_device_copy": 2.916000008583069,
+    "lidar_bev_backbone": 5.1440160274505615,
+    "lidar_pillar_encoder": 4.081519842147827,
+    "model_forward": 36.46515083312988,
+    "rgb_encoder": 2.174976110458374
+   },
+   "end_to_end_ms": {
+    "median": 43.345327377319336,
+    "p90": 65.42965621948242,
+    "mean": 48.48832969665527
+   },
+   "peak_allocated_mb": 156.20654296875,
+   "peak_reserved_mb": 388.0,
+   "parameters": {
+    "registered": 2245950,
+    "frozen_rgb_encoder": 683072,
+    "total": 2929022,
+    "trainable": 2245950
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 8
+  },
+  {
+   "run": "p11_rd_w8",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 11.789439707994461,
+    "decode_nms": 4.117376089096069,
+    "depth_encoder": 0.47777600586414337,
+    "detection_head": 6.123167991638184,
+    "fusion": 16.683104515075684,
+    "host_to_device_copy": 2.9080640077590942,
+    "lidar_bev_backbone": 29.675984382629395,
+    "lidar_pillar_encoder": 4.229680061340332,
+    "model_forward": 81.73748779296875,
+    "rgb_encoder": 9.254559993743896
+   },
+   "end_to_end_ms": {
+    "median": 88.80595397949219,
+    "p90": 97.87052154541016,
+    "mean": 90.52555503845215
+   },
+   "peak_allocated_mb": 124.93701171875,
+   "peak_reserved_mb": 262.0,
+   "parameters": {
+    "registered": 2245950,
+    "frozen_rgb_encoder": 683072,
+    "total": 2929022,
+    "trainable": 2245950
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "embed_channels": 32,
+   "window": 8
+  },
+  {
+   "run": "p11_rd_bev64",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 10.83524775505066,
+    "decode_nms": 4.328080177307129,
+    "depth_encoder": 1.2029120326042175,
+    "detection_head": 1.0929760336875916,
+    "fusion": 7.9765918254852295,
+    "host_to_device_copy": 2.8066080808639526,
+    "lidar_bev_backbone": 5.233776092529297,
+    "lidar_pillar_encoder": 4.067744016647339,
+    "model_forward": 38.118736267089844,
+    "rgb_encoder": 3.0120960474014282
+   },
+   "end_to_end_ms": {
+    "median": 45.13987159729004,
+    "p90": 55.12475166320801,
+    "mean": 47.73958072662354
+   },
+   "peak_allocated_mb": 151.11279296875,
+   "peak_reserved_mb": 342.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    64,
+    64
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "p11_rd_bev64",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "camera_bev_projection": 9.646768152713776,
+    "decode_nms": 3.7366559505462646,
+    "depth_encoder": 0.4755199998617172,
+    "detection_head": 1.6219199895858765,
+    "fusion": 8.726399898529053,
+    "host_to_device_copy": 2.519312024116516,
+    "lidar_bev_backbone": 7.886735916137695,
+    "lidar_pillar_encoder": 3.6891839504241943,
+    "model_forward": 45.41145706176758,
+    "rgb_encoder": 9.227248191833496
+   },
+   "end_to_end_ms": {
+    "median": 51.32406234741211,
+    "p90": 63.80050544738772,
+    "mean": 55.20595671335856
+   },
+   "peak_allocated_mb": 105.48046875,
+   "peak_reserved_mb": 210.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    64,
+    64
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "stf_lidar_only",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "decode_nms": 4.672623872756958,
+    "detection_head": 1.6343040466308594,
+    "fusion": 1.1967999935150146,
+    "host_to_device_copy": 1.3729759454727173,
+    "lidar_bev_backbone": 7.051264047622681,
+    "lidar_pillar_encoder": 3.1699520349502563,
+    "model_forward": 14.766047954559326
+   },
+   "end_to_end_ms": {
+    "median": 20.048879623413086,
+    "p90": 27.983871459960938,
+    "mean": 22.00042986869812
+   },
+   "peak_allocated_mb": 75.56787109375,
+   "peak_reserved_mb": 206.0,
+   "parameters": {
+    "registered": 2170921,
+    "frozen_rgb_encoder": 0,
+    "total": 2170921,
+    "trainable": 2170921
+   },
+   "bev_hw": [
+    144,
+    144
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "stf_lidar_only",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "decode_nms": 4.770560026168823,
+    "detection_head": 7.996063947677612,
+    "fusion": 6.8734400272369385,
+    "host_to_device_copy": 1.2851840257644653,
+    "lidar_bev_backbone": 41.672847747802734,
+    "lidar_pillar_encoder": 2.5559200048446655,
+    "model_forward": 60.73259162902832
+   },
+   "end_to_end_ms": {
+    "median": 66.7360954284668,
+    "p90": 69.09255828857422,
+    "mean": 67.19838848114014
+   },
+   "peak_allocated_mb": 55.61083984375,
+   "peak_reserved_mb": 78.0,
+   "parameters": {
+    "registered": 2170921,
+    "frozen_rgb_encoder": 0,
+    "total": 2170921,
+    "trainable": 2170921
+   },
+   "bev_hw": [
+    144,
+    144
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "stf_lidar_thermal_reliability",
+   "precision": "fp32",
+   "frames": 60,
+   "stages_ms_median": {
+    "decode_nms": 4.316895961761475,
+    "detection_head": 1.6359040141105652,
+    "fusion": 6.8983681201934814,
+    "host_to_device_copy": 1.674448013305664,
+    "lidar_bev_backbone": 6.963344097137451,
+    "lidar_pillar_encoder": 2.7018719911575317,
+    "model_forward": 27.857696533203125,
+    "thermal_bev_projection": 5.522560000419617,
+    "thermal_encoder": 0.7980320155620575
+   },
+   "end_to_end_ms": {
+    "median": 34.04399871826172,
+    "p90": 40.24428901672364,
+    "mean": 36.21541191736857
+   },
+   "peak_allocated_mb": 83.2529296875,
+   "peak_reserved_mb": 206.0,
+   "parameters": {
+    "registered": 2224957,
+    "frozen_rgb_encoder": 0,
+    "total": 2224957,
+    "trainable": 2224957
+   },
+   "bev_hw": [
+    144,
+    144
+   ],
+   "embed_channels": 32,
+   "window": 4
+  },
+  {
+   "run": "stf_lidar_thermal_reliability",
+   "precision": "fp16 autocast",
+   "frames": 60,
+   "stages_ms_median": {
+    "decode_nms": 4.522559881210327,
+    "detection_head": 7.997951984405518,
+    "fusion": 17.64323139190674,
+    "host_to_device_copy": 1.6760960221290588,
+    "lidar_bev_backbone": 41.88278388977051,
+    "lidar_pillar_encoder": 2.830175995826721,
+    "model_forward": 80.50476837158203,
+    "thermal_bev_projection": 7.013392090797424,
+    "thermal_encoder": 1.2901920080184937
+   },
+   "end_to_end_ms": {
+    "median": 86.83676528930664,
+    "p90": 91.92063598632812,
+    "mean": 87.46937052408855
+   },
+   "peak_allocated_mb": 72.30859375,
+   "peak_reserved_mb": 100.0,
+   "parameters": {
+    "registered": 2224957,
+    "frozen_rgb_encoder": 0,
+    "total": 2224957,
+    "trainable": 2224957
+   },
+   "bev_hw": [
+    144,
+    144
+   ],
+   "embed_channels": 32,
+   "window": 4
+  }
+ ]
+}

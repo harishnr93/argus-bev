@@ -1,0 +1,2827 @@
+{
+ "largest_tp_loss": [
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_drop",
+   "frame": "002912",
+   "tp_clean": 6,
+   "tp": 0,
+   "lost": 6,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:3",
+   "frame": "002912",
+   "tp_clean": 6,
+   "tp": 0,
+   "lost": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.12197872298974693
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.1514790934051748
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.04663984775850922
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_fov:3",
+   "frame": "001274",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "sector_centre_deg": 1.8348363886337324,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_drop",
+   "frame": "001274",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_drop",
+   "frame": "005379",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_drop",
+   "frame": "000986",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005843",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9993911835010453,
+      0.03182094377719886,
+      0.014306987017134178,
+      0.0
+     ],
+     [
+      -0.031833014685941,
+      0.9994930109010963,
+      0.0006167137630847532,
+      0.0
+     ],
+     [
+      -0.01428010911669659,
+      -0.0010717728253986304,
+      0.9998974596360499,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:3",
+   "frame": "000986",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9993909041315007,
+      0.02074205780138716,
+      0.028063994323431977,
+      0.0
+     ],
+     [
+      -0.02075307902202396,
+      0.999784626513729,
+      0.00010147861398997606,
+      0.0
+     ],
+     [
+      -0.028055845207858865,
+      -0.0006838310956532388,
+      0.9996061233929618,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005379",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9995579716632441,
+      -0.011341295701504259,
+      0.027481562842611832,
+      0.0
+     ],
+     [
+      0.011841895522780324,
+      0.999765652342304,
+      -0.018122083406580912,
+      0.0
+     ],
+     [
+      -0.02726959469608849,
+      0.01843950672817906,
+      0.9994580300326436,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "002912",
+   "tp_clean": 6,
+   "tp": 1,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:3",
+   "frame": "002912",
+   "tp_clean": 6,
+   "tp": 1,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_fov:3",
+   "frame": "001274",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "sector_centre_deg": 1.8348363886337324,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_fov:3",
+   "frame": "002912",
+   "tp_clean": 6,
+   "tp": 1,
+   "lost": 5,
+   "info": {
+    "sector_centre_deg": 4.348194789959241,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_drop",
+   "frame": "000986",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_drop",
+   "frame": "003225",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:2",
+   "frame": "005843",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998477842836659,
+      0.015914404708024747,
+      0.007151222680992794,
+      0.0
+     ],
+     [
+      -0.015917422665035017,
+      0.9998732430724271,
+      0.0003652992332353122,
+      0.0
+     ],
+     [
+      -0.007144502694140124,
+      -0.0004790726629359735,
+      0.9999743629566895,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:2",
+   "frame": "002912",
+   "tp_clean": 6,
+   "tp": 1,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999496928961005,
+      0.009558997648176845,
+      0.003039282967494871,
+      0.0
+     ],
+     [
+      -0.009514614025907392,
+      0.9998525234641836,
+      -0.014296973184636783,
+      0.0
+     ],
+     [
+      -0.0031754994776194228,
+      0.014267336340970112,
+      0.9998931739524984,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005843",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9993911835010453,
+      0.03182094377719886,
+      0.014306987017134178,
+      0.0
+     ],
+     [
+      -0.031833014685941,
+      0.9994930109010963,
+      0.0006167137630847532,
+      0.0
+     ],
+     [
+      -0.01428010911669659,
+      -0.0010717728253986304,
+      0.9998974596360499,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:3",
+   "frame": "000986",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9993909041315007,
+      0.02074205780138716,
+      0.028063994323431977,
+      0.0
+     ],
+     [
+      -0.02075307902202396,
+      0.999784626513729,
+      0.00010147861398997606,
+      0.0
+     ],
+     [
+      -0.028055845207858865,
+      -0.0006838310956532388,
+      0.9996061233929618,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005379",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9995579716632441,
+      -0.011341295701504259,
+      0.027481562842611832,
+      0.0
+     ],
+     [
+      0.011841895522780324,
+      0.999765652342304,
+      -0.018122083406580912,
+      0.0
+     ],
+     [
+      -0.02726959469608849,
+      0.01843950672817906,
+      0.9994580300326436,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:3",
+   "frame": "005379",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.10285918843200881
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.11616080776943556
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.1262008482279765
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "lidar_fov:3",
+   "frame": "001274",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "sector_centre_deg": 1.8348363886337324,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "final",
+   "condition": "lidar_drop",
+   "frame": "000986",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "final",
+   "condition": "lidar_drop",
+   "frame": "001274",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "final",
+   "condition": "lidar_drop",
+   "frame": "005843",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:2",
+   "frame": "005843",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998477842836659,
+      0.015914404708024747,
+      0.007151222680992794,
+      0.0
+     ],
+     [
+      -0.015917422665035017,
+      0.9998732430724271,
+      0.0003652992332353122,
+      0.0
+     ],
+     [
+      -0.007144502694140124,
+      -0.0004790726629359735,
+      0.9999743629566895,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:2",
+   "frame": "002746",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998671621626164,
+      0.010851134675188044,
+      -0.012161862733029709,
+      0.0
+     ],
+     [
+      -0.010775034743856151,
+      0.9999220671409909,
+      0.006305415985991766,
+      0.0
+     ],
+     [
+      0.012229335842343113,
+      -0.006173533894670005,
+      0.9999061610091752,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:3",
+   "frame": "000986",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9993909041315007,
+      0.02074205780138716,
+      0.028063994323431977,
+      0.0
+     ],
+     [
+      -0.02075307902202396,
+      0.999784626513729,
+      0.00010147861398997606,
+      0.0
+     ],
+     [
+      -0.028055845207858865,
+      -0.0006838310956532388,
+      0.9996061233929618,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:3",
+   "frame": "002746",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9994686891141578,
+      0.021775063920968635,
+      -0.024252547735542904,
+      0.0
+     ],
+     [
+      -0.021470687376417306,
+      0.9996882923030673,
+      0.012740793372514062,
+      0.0
+     ],
+     [
+      0.02452241961983384,
+      -0.012213305179789528,
+      0.9996246726209663,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005843",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9993911835010453,
+      0.03182094377719886,
+      0.014306987017134178,
+      0.0
+     ],
+     [
+      -0.031833014685941,
+      0.9994930109010963,
+      0.0006167137630847532,
+      0.0
+     ],
+     [
+      -0.01428010911669659,
+      -0.0010717728253986304,
+      0.9998974596360499,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_trans:3",
+   "frame": "005379",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.10285918843200881
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.11616080776943556
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.1262008482279765
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_trans:3",
+   "frame": "002912",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.12197872298974693
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.1514790934051748
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.04663984775850922
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:3",
+   "frame": "004007",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:3",
+   "frame": "004558",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_fov:2",
+   "frame": "001274",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": 2.621194840905332,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_fov:2",
+   "frame": "003570",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": 6.017546828897174,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_fov:2",
+   "frame": "004558",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": 11.282496382864991,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_fov:3",
+   "frame": "001610",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": -8.713646158935713,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_fov:3",
+   "frame": "005403",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": 8.110004812517538,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:2",
+   "frame": "000631",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998725745379426,
+      -0.013335721842225468,
+      -0.008774577472053374,
+      0.0
+     ],
+     [
+      0.013397287397813994,
+      0.999885782092225,
+      0.006995388495291486,
+      0.0
+     ],
+     [
+      0.008680286703021414,
+      -0.0071120526408676625,
+      0.9999370336826149,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:2",
+   "frame": "006291",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999565924168103,
+      -0.007376637282055697,
+      -0.005691968426664713,
+      0.0
+     ],
+     [
+      0.0072918340540851015,
+      0.9998642051848496,
+      -0.014778374274479832,
+      0.0
+     ],
+     [
+      0.005800210193505651,
+      0.01473622789176078,
+      0.9998745927111226,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:2",
+   "frame": "005403",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998652235299706,
+      -0.015797191062632762,
+      -0.004470294161747383,
+      0.0
+     ],
+     [
+      0.01582338296857877,
+      0.9998574795202111,
+      0.00588567743937126,
+      0.0
+     ],
+     [
+      0.004376679882235898,
+      -0.005955619365045766,
+      0.9999726872626008,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:1",
+   "frame": "004007",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.03257149247384244
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.006290393897610844
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.03741027696555221
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:2",
+   "frame": "004007",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.06514298494768488
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.012580787795221688
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.07482055393110441
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:3",
+   "frame": "005379",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.10285918843200881
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.11616080776943556
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.1262008482279765
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:3",
+   "frame": "004007",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.13028596989536975
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.025161575590443377
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.14964110786220883
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "001721",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "003225",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {}
+  }
+ ],
+ "fusion_misses_lidar_only_finds": [
+  {
+   "model": "reliability_dropout",
+   "condition": "clean",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_dark:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_dark:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_blur:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_blur:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_noise:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_noise:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_noise:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_occlusion:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_occlusion:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "rgb_occlusion:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_invalid:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_invalid:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_invalid:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_noise:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_noise:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_sparse:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_sparse:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_sparse:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_drop",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "camera_drop",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:1",
+   "frame": "002597",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:1",
+   "frame": "001740",
+   "tp_model": 0,
+   "tp_reference": 2,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:2",
+   "frame": "001372",
+   "tp_model": 1,
+   "tp_reference": 3,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:1",
+   "frame": "004483",
+   "tp_model": 1,
+   "tp_reference": 3,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:3",
+   "frame": "001721",
+   "tp_model": 0,
+   "tp_reference": 2,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_jitter:1",
+   "frame": "001372",
+   "tp_model": 1,
+   "tp_reference": 3,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_jitter:2",
+   "frame": "005574",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_jitter:2",
+   "frame": "001838",
+   "tp_model": 1,
+   "tp_reference": 3,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_jitter:3",
+   "frame": "000631",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_rot:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_rot:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_rot:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_trans:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_trans:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_trans:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_wrong:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_wrong:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_cam_rot:1",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_cam_rot:2",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_cam_rot:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:1",
+   "frame": "000631",
+   "tp_model": 1,
+   "tp_reference": 3,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:2",
+   "frame": "004558",
+   "tp_model": 0,
+   "tp_reference": 2,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:1",
+   "frame": "004483",
+   "tp_model": 1,
+   "tp_reference": 3,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:3",
+   "frame": "006448",
+   "tp_model": 0,
+   "tp_reference": 2,
+   "lost": 2
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:3",
+   "frame": "003570",
+   "tp_model": 1,
+   "tp_reference": 3,
+   "lost": 2
+  },
+  {
+   "model": "final",
+   "condition": "rgb_occlusion:3",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  },
+  {
+   "model": "final",
+   "condition": "rgb_drop",
+   "frame": "003094",
+   "tp_model": 2,
+   "tp_reference": 4,
+   "lost": 2
+  }
+ ],
+ "largest_fp_gain": [
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:2",
+   "frame": "005403",
+   "fp_clean": 2,
+   "fp": 11,
+   "gained": 9,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998652235299706,
+      -0.015797191062632762,
+      -0.004470294161747383,
+      0.0
+     ],
+     [
+      0.01582338296857877,
+      0.9998574795202111,
+      0.00588567743937126,
+      0.0
+     ],
+     [
+      0.004376679882235898,
+      -0.005955619365045766,
+      0.9999726872626008,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:3",
+   "frame": "001908",
+   "fp_clean": 1,
+   "fp": 10,
+   "gained": 9,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9995490998516324,
+      0.023240707462968763,
+      0.019012272415785608,
+      0.0
+     ],
+     [
+      -0.02357531423081263,
+      0.9995676762093397,
+      0.017568871232356193,
+      0.0
+     ],
+     [
+      -0.01859573996134001,
+      -0.01800916972215481,
+      0.9996648779772194,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:3",
+   "frame": "006291",
+   "fp_clean": 1,
+   "fp": 10,
+   "gained": 9,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998263828896115,
+      -0.014835830796906811,
+      -0.011273961257766356,
+      0.0
+     ],
+     [
+      0.014496643716909124,
+      0.9994568621038147,
+      -0.029594393295713395,
+      0.0
+     ],
+     [
+      0.011706895353639432,
+      0.02942582060303362,
+      0.9994984090447654,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005632",
+   "fp_clean": 0,
+   "fp": 8,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9994628818363344,
+      -0.030185910842583725,
+      0.01275768858426952,
+      0.0
+     ],
+     [
+      0.030030566878468865,
+      0.99947455406231,
+      0.012197574959983906,
+      0.0
+     ],
+     [
+      -0.013119180018866387,
+      -0.011807902800675662,
+      0.9998442181395472,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:3",
+   "frame": "000146",
+   "fp_clean": 2,
+   "fp": 10,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.999769554497024,
+      -0.020749053161346624,
+      0.005505878107070644,
+      0.0
+     ],
+     [
+      0.020892720623740996,
+      0.9994044518159179,
+      -0.027463355866738613,
+      0.0
+     ],
+     [
+      -0.004932760460494291,
+      0.027572059832961883,
+      0.9996076477252498,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:2",
+   "frame": "000146",
+   "fp_clean": 2,
+   "fp": 10,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.999942384236676,
+      -0.01039406944827669,
+      0.0026817023280143607,
+      0.0
+     ],
+     [
+      0.010429989049239882,
+      0.9998511016150069,
+      -0.013747360753614421,
+      0.0
+     ],
+     [
+      -0.0025384120044651343,
+      0.013774538814845416,
+      0.9999019044610996,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:3",
+   "frame": "006291",
+   "fp_clean": 2,
+   "fp": 10,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998263828896115,
+      -0.014835830796906811,
+      -0.011273961257766356,
+      0.0
+     ],
+     [
+      0.014496643716909124,
+      0.9994568621038147,
+      -0.029594393295713395,
+      0.0
+     ],
+     [
+      0.011706895353639432,
+      0.02942582060303362,
+      0.9994984090447654,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:2",
+   "frame": "006291",
+   "fp_clean": 1,
+   "fp": 9,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999565924168103,
+      -0.007376637282055697,
+      -0.005691968426664713,
+      0.0
+     ],
+     [
+      0.0072918340540851015,
+      0.9998642051848496,
+      -0.014778374274479832,
+      0.0
+     ],
+     [
+      0.005800210193505651,
+      0.01473622789176078,
+      0.9998745927111226,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:2",
+   "frame": "003537",
+   "fp_clean": 0,
+   "fp": 8,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998590267863172,
+      0.011133993722558503,
+      0.012568243222692673,
+      0.0
+     ],
+     [
+      -0.01107403329871256,
+      0.9999270141169312,
+      -0.004830344262829563,
+      0.0
+     ],
+     [
+      -0.012621106941062572,
+      0.004690482169721248,
+      0.9999093494095341,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005632",
+   "fp_clean": 0,
+   "fp": 8,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9994628818363344,
+      -0.030185910842583725,
+      0.01275768858426952,
+      0.0
+     ],
+     [
+      0.030030566878468865,
+      0.99947455406231,
+      0.012197574959983906,
+      0.0
+     ],
+     [
+      -0.013119180018866387,
+      -0.011807902800675662,
+      0.9998442181395472,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:2",
+   "frame": "005632",
+   "fp_clean": 0,
+   "fp": 7,
+   "gained": 7,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998657102325926,
+      -0.015075832069183068,
+      0.0064250127233354765,
+      0.0
+     ],
+     [
+      0.015036993120474356,
+      0.9998686285113205,
+      0.006050996346538328,
+      0.0
+     ],
+     [
+      -0.006515392464620862,
+      -0.005953570887526631,
+      0.9999610515688695,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:2",
+   "frame": "003537",
+   "fp_clean": 1,
+   "fp": 8,
+   "gained": 7,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998590267863172,
+      0.011133993722558503,
+      0.012568243222692673,
+      0.0
+     ],
+     [
+      -0.01107403329871256,
+      0.9999270141169312,
+      -0.004830344262829563,
+      0.0
+     ],
+     [
+      -0.012621106941062572,
+      0.004690482169721248,
+      0.9999093494095341,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:3",
+   "frame": "006291",
+   "fp_clean": 2,
+   "fp": 9,
+   "gained": 7,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.10179046264005609
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.14045065263259776
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.09956061415339257
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_trans:3",
+   "frame": "006291",
+   "fp_clean": 1,
+   "fp": 8,
+   "gained": 7,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.10179046264005609
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.14045065263259776
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.09956061415339257
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:2",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 8,
+   "gained": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.06514298494768488
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.012580787795221688
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.07482055393110441
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:3",
+   "frame": "003537",
+   "fp_clean": 0,
+   "fp": 6,
+   "gained": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.08433323159794112
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.14840096443431208
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.10423559758169983
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:3",
+   "frame": "004322",
+   "fp_clean": 2,
+   "fp": 8,
+   "gained": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.05668080114350585
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.18395531511451266
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.05429299054989245
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:3",
+   "frame": "004322",
+   "fp_clean": 3,
+   "fp": 9,
+   "gained": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.05668080114350585
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.18395531511451266
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.05429299054989245
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_trans:3",
+   "frame": "000445",
+   "fp_clean": 3,
+   "fp": 9,
+   "gained": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.09501831127176899
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.17215248247329407
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.036538244365916184
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:1",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 7,
+   "gained": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.03257149247384244
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.006290393897610844
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.03741027696555221
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:1",
+   "frame": "002708",
+   "fp_clean": 3,
+   "fp": 8,
+   "gained": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999691068339921,
+      -0.007675688205986606,
+      -0.0016938678202721644,
+      0.0
+     ],
+     [
+      0.0076692124990668156,
+      0.9999633824225986,
+      -0.0037969716353975238,
+      0.0
+     ],
+     [
+      0.0017229501653364182,
+      0.003783863702663473,
+      0.9999913568717519,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:2",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 7,
+   "gained": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.06514298494768488
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.012580787795221688
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.07482055393110441
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:1",
+   "frame": "005632",
+   "fp_clean": 0,
+   "fp": 4,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999664269189681,
+      -0.007533347920377263,
+      0.00322392680167293,
+      0.0
+     ],
+     [
+      0.007523637998338049,
+      0.9999671565025403,
+      0.0030134345013864824,
+      0.0
+     ],
+     [
+      -0.0032465221671754093,
+      -0.0029890776729168695,
+      0.9999902627068342,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_rot:1",
+   "frame": "005403",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999663052409961,
+      -0.007902170472330522,
+      -0.002223529738345614,
+      0.0
+     ],
+     [
+      0.007908718573482836,
+      0.999964369201697,
+      0.002951694018310225,
+      0.0
+     ],
+     [
+      0.002200125722891153,
+      -0.00296917983263196,
+      0.9999931716856495,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "motion_lidar_trans:2",
+   "frame": "004902",
+   "fp_clean": 4,
+   "fp": 8,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.03481268394768772
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.0534401455074906
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.07702095743689921
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:2",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_rot:1",
+   "frame": "005843",
+   "fp_clean": 1,
+   "fp": 5,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999619453464141,
+      0.007957882617606717,
+      0.003574907447668705,
+      0.0
+     ],
+     [
+      -0.007958637121223877,
+      0.9999683101647808,
+      0.00019687906264580695,
+      0.0
+     ],
+     [
+      -0.0035732274189703658,
+      -0.00022532296159921987,
+      0.9999935906171475,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:1",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.03257149247384244
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.006290393897610844
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.03741027696555221
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "lidar_dropout:2",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {}
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:1",
+   "frame": "005632",
+   "fp_clean": 0,
+   "fp": 4,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999664269189681,
+      -0.007533347920377263,
+      0.00322392680167293,
+      0.0
+     ],
+     [
+      0.007523637998338049,
+      0.9999671565025403,
+      0.0030134345013864824,
+      0.0
+     ],
+     [
+      -0.0032465221671754093,
+      -0.0029890776729168695,
+      0.9999902627068342,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_rot:1",
+   "frame": "004310",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999656499063396,
+      -0.005828398962156132,
+      0.005893112329648268,
+      0.0
+     ],
+     [
+      0.005812288073892522,
+      0.9999793346360143,
+      0.0027472910767166805,
+      0.0
+     ],
+     [
+      -0.005909002854797235,
+      -0.002712944240499178,
+      0.9999788615859887,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_trans:2",
+   "frame": "000445",
+   "fp_clean": 3,
+   "fp": 7,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.047509155635884495
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.08607624123664703
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.018269122182958092
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "motion_lidar_trans:2",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.04188035467112518
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.09020086633078978
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.010480439198609942
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:1",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:2",
+   "frame": "005403",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:2",
+   "frame": "004007",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_jitter:3",
+   "frame": "005403",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "depth_noise:3",
+   "frame": "000995",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:1",
+   "frame": "001908",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "001908",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_jitter:1",
+   "frame": "001908",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_jitter:2",
+   "frame": "002708",
+   "fp_clean": 3,
+   "fp": 6,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_jitter:3",
+   "frame": "001908",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "calib_wrong:3",
+   "frame": "001638",
+   "fp_clean": 4,
+   "fp": 7,
+   "gained": 3,
+   "info": {
+    "assumed_error": {
+     "deg": 10.0,
+     "m": 1.0
+    }
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:1",
+   "frame": "000995",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.011628656500716482
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.04760337827240461
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.009934421223337661
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "motion_lidar_trans:2",
+   "frame": "000995",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.023257313001432963
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.09520675654480922
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.019868842446675323
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "final",
+   "condition": "lidar_dropout:2",
+   "frame": "004632",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  }
+ ]
+}

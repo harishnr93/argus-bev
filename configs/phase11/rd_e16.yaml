@@ -1,0 +1,8 @@
+# Phase 11 optimisation: smaller fusion embedding (E = 16 instead of 32); otherwise p7_reliability_dropout.
+_base_: ../reliability/reliability_dropout.yaml
+experiment:
+  name: p11_rd_e16
+fusion:
+  embed_channels: 16
+paths:
+  output_dir: checkpoints/p11_rd_e16

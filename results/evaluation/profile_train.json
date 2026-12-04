@@ -1,0 +1,291 @@
+{
+ "device": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "mode": "train",
+ "results": [
+  {
+   "run": "p10_lidar_only",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 42.068597016623244,
+   "step_ms_p90": 47.88893499644473,
+   "data_ms_per_sample_median": 31.480154997552745,
+   "peak_allocated_mb": 230.31591796875,
+   "peak_reserved_mb": 540.0,
+   "parameters": {
+    "registered": 2170921,
+    "frozen_rgb_encoder": 0,
+    "total": 2170921,
+    "trainable": 2170921
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p11_lidar_rgb",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 58.46635901252739,
+   "step_ms_p90": 77.02555359574035,
+   "data_ms_per_sample_median": 34.832775985705666,
+   "peak_allocated_mb": 250.5419921875,
+   "peak_reserved_mb": 556.0,
+   "parameters": {
+    "registered": 2204457,
+    "frozen_rgb_encoder": 683072,
+    "total": 2887529,
+    "trainable": 2204457
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p10_concat",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 67.08301900653169,
+   "step_ms_p90": 71.51633318862878,
+   "data_ms_per_sample_median": 27.93016450596042,
+   "peak_allocated_mb": 274.80126953125,
+   "peak_reserved_mb": 600.0,
+   "parameters": {
+    "registered": 2259769,
+    "frozen_rgb_encoder": 683072,
+    "total": 2942841,
+    "trainable": 2259769
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p7_fixed",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 66.13111699698493,
+   "step_ms_p90": 70.88341420749202,
+   "data_ms_per_sample_median": 27.14465750614181,
+   "peak_allocated_mb": 270.31396484375,
+   "peak_reserved_mb": 576.0,
+   "parameters": {
+    "registered": 2221177,
+    "frozen_rgb_encoder": 683072,
+    "total": 2904249,
+    "trainable": 2221177
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p7_attention",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 76.39063597889617,
+   "step_ms_p90": 98.64355319296011,
+   "data_ms_per_sample_median": 26.63360850419849,
+   "peak_allocated_mb": 315.84375,
+   "peak_reserved_mb": 618.0,
+   "parameters": {
+    "registered": 2229947,
+    "frozen_rgb_encoder": 683072,
+    "total": 2913019,
+    "trainable": 2229947
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p7_reliability",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 87.12670300155878,
+   "step_ms_p90": 120.48162358696572,
+   "data_ms_per_sample_median": 26.57298701524269,
+   "peak_allocated_mb": 333.771484375,
+   "peak_reserved_mb": 642.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p7_reliability_dropout",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 91.27331100171432,
+   "step_ms_p90": 136.30305100232363,
+   "data_ms_per_sample_median": 27.07514350186102,
+   "peak_allocated_mb": 333.771484375,
+   "peak_reserved_mb": 642.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p11_rd_nll_nb",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 96.53397399233654,
+   "step_ms_p90": 104.07114520203322,
+   "data_ms_per_sample_median": 27.377179489121772,
+   "peak_allocated_mb": 342.72314453125,
+   "peak_reserved_mb": 642.0,
+   "parameters": {
+    "registered": 2282785,
+    "frozen_rgb_encoder": 683072,
+    "total": 2965857,
+    "trainable": 2282785
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p11_rd_e16",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 91.99943198473193,
+   "step_ms_p90": 135.3723392006941,
+   "data_ms_per_sample_median": 27.53025048878044,
+   "peak_allocated_mb": 296.22900390625,
+   "peak_reserved_mb": 608.0,
+   "parameters": {
+    "registered": 2201294,
+    "frozen_rgb_encoder": 683072,
+    "total": 2884366,
+    "trainable": 2201294
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p11_rd_w8",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 93.61926600104198,
+   "step_ms_p90": 138.75337240169756,
+   "data_ms_per_sample_median": 27.810267012682743,
+   "peak_allocated_mb": 363.7822265625,
+   "peak_reserved_mb": 670.0,
+   "parameters": {
+    "registered": 2245950,
+    "frozen_rgb_encoder": 683072,
+    "total": 2929022,
+    "trainable": 2245950
+   },
+   "bev_hw": [
+    128,
+    128
+   ]
+  },
+  {
+   "run": "p11_rd_bev64",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 77.92147199506871,
+   "step_ms_p90": 90.31219341559336,
+   "data_ms_per_sample_median": 27.272353996522725,
+   "peak_allocated_mb": 173.13720703125,
+   "peak_reserved_mb": 462.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    64,
+    64
+   ]
+  },
+  {
+   "run": "stf_lidar_only",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 46.75888700876385,
+   "step_ms_p90": 51.829450589139014,
+   "data_ms_per_sample_median": 7.8980694961501285,
+   "peak_allocated_mb": 265.87890625,
+   "peak_reserved_mb": 366.0,
+   "parameters": {
+    "registered": 2170921,
+    "frozen_rgb_encoder": 0,
+    "total": 2170921,
+    "trainable": 2170921
+   },
+   "bev_hw": [
+    144,
+    144
+   ]
+  },
+  {
+   "run": "stf_lidar_thermal_reliability",
+   "overrides": {},
+   "status": "ok",
+   "steps": 33,
+   "step_ms_median": 76.84344600420445,
+   "step_ms_p90": 80.61198859941214,
+   "data_ms_per_sample_median": 17.551888508023694,
+   "peak_allocated_mb": 358.67822265625,
+   "peak_reserved_mb": 448.0,
+   "parameters": {
+    "registered": 2224957,
+    "frozen_rgb_encoder": 0,
+    "total": 2224957,
+    "trainable": 2224957
+   },
+   "bev_hw": [
+    144,
+    144
+   ]
+  }
+ ]
+}

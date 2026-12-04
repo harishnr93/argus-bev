@@ -29,9 +29,10 @@ from typing import Any, Mapping
 import torch
 from torch import Tensor, nn
 
-from argus_bev.bev.feature_aggregation import aggregate_points
-from argus_bev.bev.grid import fusion_grids
-from argus_bev.bev.image_to_bev import depth_statistics_bev, features_to_bev, lift_valid_pixels, sample_map_nearest
+from argus_bev.bev.feature_aggregation import aggregate_points, scatter_max, scatter_mean
+from argus_bev.bev.grid import fusion_grids, points_to_cells
+from argus_bev.bev.image_to_bev import (depth_statistics_bev, features_to_bev, lift_valid_pixels, sample_feature_map,
+                                        sample_map_nearest)
 from argus_bev.fusion.concat_fusion import ConcatFusion, conv3, projection
 from argus_bev.fusion.attention_fusion import AttentionFusion
 from argus_bev.fusion.fixed_weight_fusion import FixedWeightFusion
@@ -59,6 +60,8 @@ class FusionDetector(nn.Module):
             raise ValueError(f"unknown modalities {self.modalities}")
         E, Fo = int(fz["embed_channels"]), int(fz["out_channels"])
         self.pixel_step, self.reduce = int(fz["pixel_step"]), str(fz["reduce"])
+        # Phase 11: one scatter for all mean-reduced camera channels (same result; off = reference path)
+        self.fused_aggregation = self.reduce == "mean" and bool(fz.get("fused_aggregation", True))
         self.min_depth = float(fz.get("min_depth", 2.0))
         self.num_classes = len(det["classes"])
         self.pfn = PillarFeatureNet(self.pillar_grid, int(m["pillar_channels"]))
@@ -185,6 +188,9 @@ class FusionDetector(nn.Module):
             cam_present = bool(batch["presence"][b, MODALITY_INDEX["rgb"]] > 0) or bool(batch["presence"][b, MODALITY_INDEX["depth"]] > 0)
             pts = lift_valid_pixels(batch["depth"][b].float(), batch["valid"][b], batch["confidence"][b].float(),
                                     batch["P"][b], batch["T_lidar_from_rect"][b], self.pixel_step) if cam_present else None
+            if self.fused_aggregation and pts is not None and pts.xyz.shape[0] > 0:
+                self._camera_bev_fused(pts, b, rgb_maps, dmap if need_depth else None, cue_maps, image_hw, out)
+                continue
             if need_rgb:
                 agg = features_to_bev(pts, rgb_maps[b], image_hw, self.head_grid, self.reduce) if pts is not None else None
                 out["rgb"].append(agg.features if agg else rgb_maps.new_zeros(rgb_maps.shape[1], H, W))
@@ -209,6 +215,61 @@ class FusionDetector(nn.Module):
         if need_depth:
             res["depth"] = self.depth_bev(torch.cat([res["depth"], res["stats"]], dim=1))
         return res
+
+    def _camera_bev_fused(self, pts, b: int, rgb_maps: Tensor | None, dmap: Tensor | None,
+                          cue_maps: Mapping[str, Tensor] | None, image_hw: tuple[int, int], out: dict[str, list[Tensor]]) -> None:
+        """Phase 11 optimisation of one sample of camera_bev (reduce = mean, at least one lifted pixel).
+
+        The reference path bins the same lifted pixels into the BEV grid five times (RGB features, depth features,
+        depth statistics mean + max, counts, reliability cues). Here every mean-reduced channel is concatenated and
+        scattered once, with one extra scatter for max z: the same per-cell means / maxima / counts, ~3x fewer kernels.
+        Equivalence with the reference path: tests/unit/test_camera_bev_fused.py.
+        """
+        H, W = self.head_grid.shape_hw
+        flat, ok = points_to_cells(pts.xyz, self.head_grid)
+        flat = flat[ok]
+        cols, names = [], []
+        if rgb_maps is not None:
+            cols.append(sample_feature_map(rgb_maps[b], pts.uv, image_hw)[ok])
+            names.append(("rgb", cols[-1].shape[1]))
+        if dmap is not None:
+            cols.append(sample_feature_map(dmap[b], pts.uv, image_hw)[ok])
+            names.append(("depth", cols[-1].shape[1]))
+            cols.append(torch.stack([pts.xyz[:, 2], pts.confidence], 1)[ok])
+            names.append(("stats", 2))
+        if cue_maps is not None:
+            with torch.no_grad():
+                cv = torch.stack([sample_map_nearest(cue_maps["luminance"][b], pts.uv), sample_map_nearest(cue_maps["contrast"][b], pts.uv),
+                                  pts.confidence.float(), pts.depth.float(), pts.depth.float() ** 2,
+                                  sample_map_nearest(cue_maps["roughness"][b], pts.uv)], 1)[ok]
+            cols.append(cv)
+            names.append(("cues", 6))
+        if cols:
+            mean, count = scatter_mean(torch.cat(cols, 1), flat, H * W)
+            mean = mean.T.reshape(-1, H, W)
+        else:
+            count = pts.xyz.new_zeros(H * W).index_add(0, flat, torch.ones_like(flat, dtype=pts.xyz.dtype))
+        cnt = count.view(H, W)
+        parts, i = {}, 0
+        for k, c in names:
+            parts[k] = mean[i:i + c]
+            i += c
+        if "rgb" in parts:
+            out["rgb"].append(parts["rgb"])
+        if "depth" in parts:
+            zmax = scatter_max(pts.xyz[ok, 2:3], flat, H * W)[0].T.reshape(1, H, W)
+            out["depth"].append(parts["depth"])
+            st = parts["stats"]
+            out["stats"].append(torch.stack([torch.log1p(cnt), st[0], zmax[0], st[1]], 0))
+        if "cues" in parts:
+            a = parts["cues"]
+            logn = torch.log1p(cnt)[None] / 5.0
+            mean_z = a[3]
+            spread = (a[4] - mean_z ** 2).clamp(min=0).sqrt() / mean_z.clamp(min=1e-3)
+            out["rgb_cues"].append(torch.cat([torch.stack([a[0], a[1]]), logn]))
+            out["depth_cues"].append(torch.cat([logn, torch.stack([a[2], spread.clamp(max=1.0), a[5]])]))
+        out["count"].append(cnt[None])
+        out["mask"].append((cnt > 0).float()[None])
 
     # ------------------------------------------------------------------ Phase 7: online RGB + reliability cues
     def rgb_features(self, batch: Mapping[str, Any]) -> Tensor:

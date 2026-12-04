@@ -1,0 +1,254 @@
+{
+ "device": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "mode": "scaling",
+ "results": [
+  {
+   "run": "p7_reliability_dropout+{}",
+   "overrides": {},
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 95.38786500343122,
+   "step_ms_p90": 137.9631684103515,
+   "data_ms_per_sample_median": 30.656758506665938,
+   "peak_allocated_mb": 333.43603515625,
+   "peak_reserved_mb": 548.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "name": "default_128x128_E32_w4",
+   "reason": "Phase 7 / 11 default"
+  },
+  {
+   "run": "p7_reliability_dropout+{'fusion.embed_channels': 64}",
+   "overrides": {
+    "fusion.embed_channels": 64
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 102.62980099651031,
+   "step_ms_p90": 121.97764120064676,
+   "data_ms_per_sample_median": 28.77059849561192,
+   "peak_allocated_mb": 408.89892578125,
+   "peak_reserved_mb": 642.0,
+   "parameters": {
+    "registered": 2377214,
+    "frozen_rgb_encoder": 683072,
+    "total": 3060286,
+    "trainable": 2377214
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "name": "E64",
+   "reason": "larger fusion embedding"
+  },
+  {
+   "run": "p7_reliability_dropout+{'fusion.attention.window': 8}",
+   "overrides": {
+    "fusion.attention.window": 8
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 92.30320400092751,
+   "step_ms_p90": 106.62678820081055,
+   "data_ms_per_sample_median": 29.498012008843943,
+   "peak_allocated_mb": 363.62744140625,
+   "peak_reserved_mb": 588.0,
+   "parameters": {
+    "registered": 2245950,
+    "frozen_rgb_encoder": 683072,
+    "total": 2929022,
+    "trainable": 2245950
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "name": "window8",
+   "reason": "larger attention window"
+  },
+  {
+   "run": "p7_reliability_dropout+{'fusion.attention.window': 16}",
+   "overrides": {
+    "fusion.attention.window": 16
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 111.48137200507335,
+   "step_ms_p90": 133.2181583973579,
+   "data_ms_per_sample_median": 30.957445487729274,
+   "peak_allocated_mb": 529.52734375,
+   "peak_reserved_mb": 802.0,
+   "parameters": {
+    "registered": 2247422,
+    "frozen_rgb_encoder": 683072,
+    "total": 2930494,
+    "trainable": 2247422
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "name": "window16",
+   "reason": "much larger attention window"
+  },
+  {
+   "run": "p7_reliability_dropout+{'detection.pillar_size': 0.08, 'detection.max_pillars': 40000}",
+   "overrides": {
+    "detection.pillar_size": 0.08,
+    "detection.max_pillars": 40000
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 207.66354200895876,
+   "step_ms_p90": 251.54169899760745,
+   "data_ms_per_sample_median": 32.57084950746503,
+   "peak_allocated_mb": 1100.87060546875,
+   "peak_reserved_mb": 1554.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    256,
+    256
+   ],
+   "name": "bev256_pillar0.08",
+   "reason": "4x more BEV cells (256 x 256)"
+  },
+  {
+   "run": "p7_reliability_dropout+{'detection.pillar_size': 0.08, 'detection.max_pillars': 40000, 'fusion.embed_channels': 64, 'fusion.attention.window': 8}",
+   "overrides": {
+    "detection.pillar_size": 0.08,
+    "detection.max_pillars": 40000,
+    "fusion.embed_channels": 64,
+    "fusion.attention.window": 8
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 255.24736399529502,
+   "step_ms_p90": 260.6511446007062,
+   "data_ms_per_sample_median": 28.036385017912835,
+   "peak_allocated_mb": 1508.697265625,
+   "peak_reserved_mb": 1984.0,
+   "parameters": {
+    "registered": 2377566,
+    "frozen_rgb_encoder": 683072,
+    "total": 3060638,
+    "trainable": 2377566
+   },
+   "bev_hw": [
+    256,
+    256
+   ],
+   "name": "bev256_E64_w8",
+   "reason": "256 x 256 BEV, E 64, window 8 (largest)"
+  },
+  {
+   "run": "p7_reliability_dropout+{'detection.point_range': [0.0, -40.96, -3.0, 81.92, 40.96, 1.0], 'detection.max_pillars': 40000}",
+   "overrides": {
+    "detection.point_range": [
+     0.0,
+     -40.96,
+     -3.0,
+     81.92,
+     40.96,
+     1.0
+    ],
+    "detection.max_pillars": 40000
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 198.89710599090904,
+   "step_ms_p90": 215.18087320728227,
+   "data_ms_per_sample_median": 26.88876149477437,
+   "peak_allocated_mb": 1093.19677734375,
+   "peak_reserved_mb": 1364.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    256,
+    256
+   ],
+   "name": "range82m_bev256",
+   "reason": "long range 81.92 m x 81.92 m at 0.32 m cells (256 x 256); 80 m (250 cells) is not stride-compatible"
+  },
+  {
+   "run": "p7_reliability_dropout+{'detection.pillar_size': 0.32, 'detection.max_points_per_pillar': 200}",
+   "overrides": {
+    "detection.pillar_size": 0.32,
+    "detection.max_points_per_pillar": 200
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 77.01482798438519,
+   "step_ms_p90": 117.88491180050187,
+   "data_ms_per_sample_median": 25.79373501066584,
+   "peak_allocated_mb": 155.35595703125,
+   "peak_reserved_mb": 304.0,
+   "parameters": {
+    "registered": 2245598,
+    "frozen_rgb_encoder": 683072,
+    "total": 2928670,
+    "trainable": 2245598
+   },
+   "bev_hw": [
+    64,
+    64
+   ],
+   "name": "bev64_pillar0.32",
+   "reason": "reduced BEV (64 x 64)"
+  },
+  {
+   "run": "p7_reliability_dropout+{'fusion.embed_channels': 16}",
+   "overrides": {
+    "fusion.embed_channels": 16
+   },
+   "status": "ok",
+   "steps": 15,
+   "step_ms_median": 90.0784790283069,
+   "step_ms_p90": 120.06260040216146,
+   "data_ms_per_sample_median": 27.762408499256708,
+   "peak_allocated_mb": 296.79150390625,
+   "peak_reserved_mb": 506.0,
+   "parameters": {
+    "registered": 2201294,
+    "frozen_rgb_encoder": 683072,
+    "total": 2884366,
+    "trainable": 2201294
+   },
+   "bev_hw": [
+    128,
+    128
+   ],
+   "name": "E16",
+   "reason": "smaller fusion embedding"
+  }
+ ]
+}

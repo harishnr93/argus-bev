@@ -1,0 +1,154 @@
+{
+ "name": "p11_rd_nll_nb",
+ "region": "native",
+ "score_threshold": 0.3,
+ "frames": 3814,
+ "moderate_tp": 3950,
+ "moderate_fn": 1583,
+ "fp": 2832,
+ "fn_by_cause": {
+  "height": {
+   "count": 963,
+   "share": 0.6083385975994946,
+   "median_distance_m": 30.1220882410234
+  },
+  "heading": {
+   "count": 40,
+   "share": 0.025268477574226154,
+   "median_distance_m": 36.06467671908605
+  },
+  "bev_loc": {
+   "count": 344,
+   "share": 0.21730890713834491,
+   "median_distance_m": 34.83236280778344
+  },
+  "missed": {
+   "count": 236,
+   "share": 0.1490840176879343,
+   "median_distance_m": 36.31764171837297
+  }
+ },
+ "fp_by_cause": {
+  "near_gt": 2286,
+  "background": 546
+ },
+ "worst_frames": [
+  {
+   "frame": "001773",
+   "fn": 5,
+   "fp": 7,
+   "tp": 1,
+   "fn_kinds": {
+    "height": 4,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 7
+   }
+  },
+  {
+   "frame": "006530",
+   "fn": 5,
+   "fp": 5,
+   "tp": 1,
+   "fn_kinds": {
+    "height": 3,
+    "heading": 1,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 5
+   }
+  },
+  {
+   "frame": "007099",
+   "fn": 3,
+   "fp": 7,
+   "tp": 1,
+   "fn_kinds": {
+    "height": 2,
+    "missed": 1
+   },
+   "fp_kinds": {
+    "near_gt": 6,
+    "background": 1
+   }
+  },
+  {
+   "frame": "000113",
+   "fn": 4,
+   "fp": 5,
+   "tp": 3,
+   "fn_kinds": {
+    "height": 2,
+    "bev_loc": 2
+   },
+   "fp_kinds": {
+    "near_gt": 5
+   }
+  },
+  {
+   "frame": "000531",
+   "fn": 4,
+   "fp": 5,
+   "tp": 3,
+   "fn_kinds": {
+    "height": 3,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 5
+   }
+  },
+  {
+   "frame": "000951",
+   "fn": 4,
+   "fp": 5,
+   "tp": 2,
+   "fn_kinds": {
+    "height": 3,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 5
+   }
+  },
+  {
+   "frame": "002409",
+   "fn": 4,
+   "fp": 5,
+   "tp": 3,
+   "fn_kinds": {
+    "height": 2,
+    "bev_loc": 2
+   },
+   "fp_kinds": {
+    "near_gt": 5
+   }
+  },
+  {
+   "frame": "003444",
+   "fn": 4,
+   "fp": 5,
+   "tp": 3,
+   "fn_kinds": {
+    "height": 4
+   },
+   "fp_kinds": {
+    "near_gt": 5
+   }
+  }
+ ],
+ "gallery": [
+  "p11_rd_nll_nb_worst_001773.png",
+  "p11_rd_nll_nb_worst_006530.png",
+  "p11_rd_nll_nb_worst_007099.png",
+  "p11_rd_nll_nb_worst_000113.png",
+  "p11_rd_nll_nb_fn_height_000531.png",
+  "p11_rd_nll_nb_fn_heading_004900.png",
+  "p11_rd_nll_nb_fn_bev_loc_000951.png",
+  "p11_rd_nll_nb_fn_missed_004492.png"
+ ],
+ "gif_drive": "2011_09_26_drive_0104_sync",
+ "gif": "sequence_p11_rd_nll_nb.gif"
+}

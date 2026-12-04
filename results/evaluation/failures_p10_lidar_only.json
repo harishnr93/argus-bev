@@ -1,0 +1,155 @@
+{
+ "name": "p10_lidar_only",
+ "region": "native",
+ "score_threshold": 0.3,
+ "frames": 3814,
+ "moderate_tp": 3734,
+ "moderate_fn": 1799,
+ "fp": 3016,
+ "fn_by_cause": {
+  "height": {
+   "count": 1137,
+   "share": 0.632017787659811,
+   "median_distance_m": 28.346795233323995
+  },
+  "heading": {
+   "count": 53,
+   "share": 0.029460811561978877,
+   "median_distance_m": 36.50624604091744
+  },
+  "bev_loc": {
+   "count": 375,
+   "share": 0.2084491384102279,
+   "median_distance_m": 34.39209938343398
+  },
+  "missed": {
+   "count": 234,
+   "share": 0.13007226236798222,
+   "median_distance_m": 37.030961085569444
+  }
+ },
+ "fp_by_cause": {
+  "near_gt": 2534,
+  "background": 482
+ },
+ "worst_frames": [
+  {
+   "frame": "001773",
+   "fn": 5,
+   "fp": 8,
+   "tp": 1,
+   "fn_kinds": {
+    "height": 3,
+    "bev_loc": 2
+   },
+   "fp_kinds": {
+    "near_gt": 8
+   }
+  },
+  {
+   "frame": "001638",
+   "fn": 5,
+   "fp": 7,
+   "tp": 1,
+   "fn_kinds": {
+    "height": 4,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 7
+   }
+  },
+  {
+   "frame": "005072",
+   "fn": 5,
+   "fp": 7,
+   "tp": 0,
+   "fn_kinds": {
+    "height": 5
+   },
+   "fp_kinds": {
+    "near_gt": 6,
+    "background": 1
+   }
+  },
+  {
+   "frame": "002934",
+   "fn": 3,
+   "fp": 8,
+   "tp": 0,
+   "fn_kinds": {
+    "height": 2,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 8
+   }
+  },
+  {
+   "frame": "002831",
+   "fn": 6,
+   "fp": 4,
+   "tp": 0,
+   "fn_kinds": {
+    "height": 2,
+    "heading": 1,
+    "bev_loc": 1,
+    "missed": 2
+   },
+   "fp_kinds": {
+    "near_gt": 4
+   }
+  },
+  {
+   "frame": "004900",
+   "fn": 5,
+   "fp": 5,
+   "tp": 2,
+   "fn_kinds": {
+    "height": 4,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 5
+   }
+  },
+  {
+   "frame": "003072",
+   "fn": 4,
+   "fp": 6,
+   "tp": 2,
+   "fn_kinds": {
+    "height": 2,
+    "missed": 1,
+    "bev_loc": 1
+   },
+   "fp_kinds": {
+    "near_gt": 5,
+    "background": 1
+   }
+  },
+  {
+   "frame": "004350",
+   "fn": 3,
+   "fp": 7,
+   "tp": 1,
+   "fn_kinds": {
+    "height": 3
+   },
+   "fp_kinds": {
+    "near_gt": 4,
+    "background": 3
+   }
+  }
+ ],
+ "gallery": [
+  "p10_lidar_only_worst_001773.png",
+  "p10_lidar_only_worst_001638.png",
+  "p10_lidar_only_worst_005072.png",
+  "p10_lidar_only_worst_002934.png",
+  "p10_lidar_only_fn_height_002831.png",
+  "p10_lidar_only_fn_heading_006530.png",
+  "p10_lidar_only_fn_bev_loc_004900.png",
+  "p10_lidar_only_fn_missed_003072.png"
+ ]
+}

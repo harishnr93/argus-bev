@@ -1,0 +1,10 @@
+# Phase 11 optimisation: reduced BEV resolution. Pillars 0.32 m (128 x 128) -> 64 x 64 BEV cells of 0.64 m over the
+# same 40.96 m x 40.96 m region; otherwise p7_reliability_dropout (the Phase 4 pillar weights are resolution independent).
+_base_: ../reliability/reliability_dropout.yaml
+experiment:
+  name: p11_rd_bev64
+detection:
+  pillar_size: 0.32
+  max_points_per_pillar: 200
+paths:
+  output_dir: checkpoints/p11_rd_bev64

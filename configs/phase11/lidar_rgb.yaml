@@ -1,0 +1,13 @@
+# Phase 11 ablation: LiDAR + RGB (no depth), concatenation fusion, Phase 7 protocol (same 128 x 128 BEV,
+# split, Phase 4 init, 6 epochs, schedule and degradation mix as p10_lidar_only / p10_concat).
+_base_: ../reliability/base.yaml
+experiment:
+  name: p11_lidar_rgb
+fusion:
+  type: concat
+  modalities: [lidar, rgb]
+robustness:
+  train:
+    kinds: [rgb_dark, rgb_blur, lidar_dropout]   # depth kinds removed: the model has no depth input
+paths:
+  output_dir: checkpoints/p11_lidar_rgb

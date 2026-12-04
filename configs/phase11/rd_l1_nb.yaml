@@ -1,0 +1,9 @@
+# Phase 11 uncertainty ablation, pair A: reliability-guided attention + modality dropout (p7_reliability_dropout)
+# with 3 x 3 neighbourhood regression supervision and the plain L1 box loss.
+_base_: ../reliability/reliability_dropout.yaml
+experiment:
+  name: p11_rd_l1_nb
+detection:
+  reg_radius: 1
+paths:
+  output_dir: checkpoints/p11_rd_l1_nb

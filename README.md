@@ -5,8 +5,11 @@
 ARGUS-BEV is a lightweight, reproducible 3D object detection stack in Bird's-Eye-View (BEV). It
 fuses LiDAR, RGB, stereo-derived depth and (on Seeing Through Fog) real thermal infrared on one BEV grid and learns how much to trust each sensor
 in every cell. It is built and measured on a **4 GB GTX 1650 Ti** at batch size 1. Every number here
-was measured on that hardware with the scripts in this repository: KITTI-style AP|R40 from our own
-evaluator on a reduced range (not the official devkit), single training runs unless stated otherwise.
+was measured on that hardware with the scripts in this repository, from single training runs unless stated
+otherwise.
+- **Final benchmark (Phase 11):** the official KITTI devkit on a fixed val split
+  ([all results](docs/experiments.md)).
+- **Phases 4–10:** AP|R40 from our own evaluator.
 
 <p align="center">
   <img src="results/visualizations/phase_07/sensor_dropout.gif" width="100%" alt="Sensor dropout: detections and per-cell modality weights"><br>
@@ -27,8 +30,9 @@ evaluator on a reduced range (not the official devkit), single training runs unl
 | 8 | Real thermal IR on Seeing Through Fog: estimated FIR calibration, thermal CNN, LiDAR-anchored thermal BEV, LiDAR + thermal fusion in 6 weather splits | **No measurable thermal gain**: every paired CI vs LiDAR-only includes 0 or is negative (dense fog +0.2 to +1.4, CIs include 0); learned thermal weight ≈ 0.07; fog/snow collapse thermal contrast. STF AP is not comparable with KITTI | [phase_08](docs/phases/phase_08_thermal_stf.md) |
 | 9 | Predictive (aleatoric) localisation uncertainty: Gaussian NLL on x, y, z and log sizes, von Mises on yaw, soft-clamped log variance, 3×3 centre supervision, calibration and corruption study | NLL training **+3.0 3D AP [1.3, 3.7]** vs matched L1; σ ranks errors (ρ 0.31–0.55) but is over-confident on val (σ_x × 1.5 needed); σ barely rises under LiDAR corruption (aleatoric ≠ epistemic) | [phase_09](docs/phases/phase_09_uncertainty.md) |
 | 10 | Reproducible robustness benchmark: 25 physically parameterised corruptions (RGB, depth, LiDAR, thermal, assumed calibration, physical sensor motion), frame-keyed seeds, manifests, paired-bootstrap CIs, 5 models × 3 tracks | Only **modality-dropout** fusion never falls below LiDAR-only (above it in 35/36 camera / calibration conditions); other fusion models lose up to −8.6 AP vs LiDAR-only when one camera stream is missing; the reliability gate ignores calibration errors; a 1° physically rotated LiDAR leaves 18–24 % of AP for every model | [phase_10](docs/phases/phase_10_robustness_benchmark.md) |
+| 11 | Official KITTI devkit evaluation (I/O-only patch, Python port matches it to 10⁻⁶), ablations, stage profiling, FP32 vs FP16, scaling vs 4 GB, exact code optimisations, failure analysis | **Final model 63.48 3D / 88.20 BEV AP\|R40 moderate** (official devkit) at **39.5 ms, 156 MB**. Depth carries the camera gain (+4.3 vs +0.6 RGB); FP16 is 2× slower here; fused BEV aggregation + pre-filtered NMS cut latency by up to 18 % with bit-identical AP; 61 % of misses are height errors | [phase_11](docs/phases/phase_11_evaluation_optimisation.md) · [experiments](docs/experiments.md) |
 
-Tests: **304/304 pass on CUDA (294 unit + 10 integration); 300 + 4 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
+Tests: **323/323 pass on CUDA (313 unit + 10 integration); 316 + 7 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
 run-to-run variance could explain, unless a confidence interval says otherwise.
 
 ## Architecture
@@ -42,6 +46,44 @@ run-to-run variance could explain, unless a confidence interval says otherwise.
 Design rules: frozen 2D encoders, no global attention over the dense BEV, no custom CUDA ops,
 missing modalities are masked and never fabricated, and every phase is validated (tests, real-data
 checks, measured GPU numbers) before the next one starts.
+
+## Final model and benchmark (Phase 11)
+
+<p align="center">
+  <img src="results/visualizations/phase_11/sequence_p11_rd_nll_nb.gif" width="100%" alt="Final model on one KITTI val drive"><br>
+  <sub>Final model on one KITTI val drive in temporal order: solid GT (orange = missed, labelled with the cause), dashed predictions (blue matched, red false positive)</sub>
+</p>
+
+The final model, `p11_rd_nll_nb`, fuses LiDAR, RGB and stereo depth with reliability-guided window attention.
+It is trained with modality dropout and a Gaussian NLL on x, y and z.
+
+Official KITTI devkit, Car, IoU 0.7, AP|R40 E / M / H, fixed val split of 3,814 frames:
+
+| Model | 3D | BEV | Latency FP32 | Peak VRAM (alloc. / reserved) | Params |
+|---|---|---|---|---|---|
+| **Final** | **73.51 / 63.48 / 58.25** | 92.61 / 88.20 / 81.25 | 39.5 ms | 156 / 338 MB | 2.28 M + 0.68 M frozen |
+| LiDAR-only (same protocol) | 65.70 / 57.66 / 51.55 | 92.59 / 86.60 / 81.06 | 18.5 ms | 150 / 340 MB | 2.17 M |
+
+Full tables are in **[docs/experiments.md](docs/experiments.md)**: detection benchmark (30 models),
+ablations, robustness, memory and latency, optimisation, scaling, failure cases.
+
+**Findings**
+- **Better-trained LiDAR-only still wins on clean data.** The Phase 9 model scores 66.22 3D moderate. Fusion
+  pays off under sensor faults: the final model keeps 99–101 % of its AP under every RGB, depth and calibration
+  corruption.
+- **FP16 autocast** keeps AP (±0.03) and saves 30 % memory, but is 2× slower: this GPU has no tensor cores.
+  INT8 and TensorRT were not run.
+- **Most misses are height errors.** 61 % of missed moderate cars are correct in BEV but fail 3D IoU on height
+  or vertical position.
+
+| | |
+|:-:|:-:|
+| <img src="results/visualizations/phase_11/pareto.png" width="420"><br><sub>Accuracy vs latency (colour: VRAM)</sub> | <img src="results/visualizations/phase_11/stage_latency.png" width="420"><br><sub>Per-stage latency: FP32 before / after optimisation, FP16</sub> |
+
+<p align="center">
+  <img src="results/visualizations/phase_11/failures/gallery_p11_rd_nll_nb.png" width="100%" alt="Failure gallery"><br>
+  <sub>Automatically selected failure cases: the worst frames by FN + FP, then one frame per miss cause (height, heading, BEV location, missed)</sub>
+</p>
 
 ## Robustness benchmark (Phase 10)
 
@@ -197,6 +239,10 @@ bash scripts/run_phase10.sh                      # train 3 baselines, run 3 suit
 python scripts/run_benchmark.py --suite configs/benchmark/suite_kitti.yaml        # one suite: raw results + manifest
 python scripts/aggregate_benchmark.py --suite configs/benchmark/suite_kitti.yaml  # CSV / JSON reports with CIs
 python scripts/visualize_benchmark.py plots --suite configs/benchmark/suite_kitti.yaml   # also: failures, gif
+# Phase 11 official evaluation, profiling and reports (needs the earlier checkpoints; ~9 h):
+python scripts/build_kitti_devkit.py                   # official KITTI devkit -> third_party/ (git-ignored)
+bash scripts/run_phase11.sh                            # train 6 ablations, devkit eval, robustness, profile, report
+python scripts/evaluate_kitti.py --checkpoint checkpoints/p11_rd_nll_nb/latest.pt [--fp16] [--validate]
 ```
 
 More: [setup and data](docs/setup.md) · [coordinate conventions](docs/conventions_summary.md)
@@ -210,11 +256,12 @@ argus_bev/  bev/ (grid, lifting, aggregation)  calibration/  datasets/ (KITTI, L
             window attention, reliability)  geometry/  losses/  models/  ops/  robustness/  training/
             uncertainty/ (NLL, von Mises, calibration metrics)  utils/  visualization/
 configs/    base.yaml  detection/  fusion/ (P5)  attention/ (P6)  reliability/ (P7)  stf/ (P8)  uncertainty/ (P9)
-            benchmark/ (P10 suites)  features/  splits/
+            benchmark/ (P10 suites)  phase11/ (P11 ablations)  features/  splits/
 scripts/    data download and validation, feature caching, training runners, evaluation, profiling, plots
 tests/      unit/ + integration/ (real-data tests skip when the data is absent)
-docs/       setup, conventions, phases/phase_0N_*.md
-results/    metrics (JSON), benchmark/ (P10 reports) and visualizations/phase_NN/; data/ and checkpoints/ are git-ignored
+docs/       setup, conventions, experiments.md (all results), phases/phase_NN_*.md
+results/    metrics (JSON), evaluation/ (P11 devkit results + tables), benchmark/ (P10 reports), visualizations/phase_NN/
+            data/, checkpoints/ and third_party/ (KITTI devkit) are git-ignored
 ```
 
 ## References
@@ -223,6 +270,7 @@ results/    metrics (JSON), benchmark/ (P10 reports) and visualizations/phase_NN
 - A. H. Lang et al. *PointPillars: Fast Encoders for Object Detection from Point Clouds.* CVPR 2019. [arXiv:1812.05784](https://arxiv.org/abs/1812.05784)
 - T. Yin, X. Zhou, P. Krähenbühl. *Center-based 3D Object Detection and Tracking.* CVPR 2021. [arXiv:2006.11275](https://arxiv.org/abs/2006.11275)
 - X. Zhou, D. Wang, P. Krähenbühl. *Objects as Points.* 2019. [arXiv:1904.07850](https://arxiv.org/abs/1904.07850)
+- A. Geiger, P. Lenz, R. Urtasun. KITTI object development kit (`evaluate_object.cpp`), used unmodified apart from file I/O. [cvlibs.net/datasets/kitti/eval_object.php](https://www.cvlibs.net/datasets/kitti/eval_object.php)
 - A. Simonelli et al. *Disentangling Monocular 3D Object Detection* (AP\|R40). ICCV 2019. [arXiv:1905.12365](https://arxiv.org/abs/1905.12365)
 - H. Hirschmüller. *Stereo Processing by Semiglobal Matching and Mutual Information.* TPAMI 2008. [doi:10.1109/TPAMI.2007.1166](https://doi.org/10.1109/TPAMI.2007.1166)
 - K. He et al. *Deep Residual Learning for Image Recognition.* CVPR 2016. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385)

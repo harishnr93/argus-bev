@@ -1,0 +1,11 @@
+# Phase 11 uncertainty ablation, pair B (final-model candidate): as rd_l1_nb, plus the Phase 9 Gaussian NLL on x, y, z.
+_base_: ../reliability/reliability_dropout.yaml
+experiment:
+  name: p11_rd_nll_nb
+detection:
+  reg_radius: 1
+uncertainty:
+  enabled: true
+  components: [x, y, z]
+paths:
+  output_dir: checkpoints/p11_rd_nll_nb
