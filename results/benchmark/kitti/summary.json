@@ -1,0 +1,506 @@
+{
+ "definition": "mean over the listed conditions of AP_c / AP_clean (3D moderate IoU 0.7); conditions that cannot reach a model's inputs count as retention 1 (the model is unaffected)",
+ "models": {
+  "lidar_only": {
+   "label": "LiDAR-only",
+   "clean_3d": 54.350907261121385,
+   "clean_bev": 87.30263230549006,
+   "mean_retention_rgb": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_depth": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_lidar": {
+    "value": 0.7943855460304895,
+    "ci95": [
+     0.7587455823996899,
+     0.8283331406613964
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_assumed_calibration": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_physical_motion": {
+    "value": 0.6758611932477727,
+    "ci95": [
+     0.6512571951627356,
+     0.7002058814774141
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_all_graded": {
+    "value": 0.8944191625803101,
+    "ci95": [
+     0.8823207881839692,
+     0.9050393163733552
+    ],
+    "n_conditions": 51
+   },
+   "mean_retention_unseen_in_training": {
+    "value": 0.8655776639133401,
+    "ci95": [
+     0.8523245968562487,
+     0.8773603736411812
+    ],
+    "n_conditions": 36
+   }
+  },
+  "concat": {
+   "label": "Concat fusion",
+   "clean_3d": 57.416602206089415,
+   "clean_bev": 87.94371893699585,
+   "mean_retention_rgb": {
+    "value": 0.9814306782143595,
+    "ci95": [
+     0.9624443616724699,
+     0.9984257538835041
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_depth": {
+    "value": 0.9850348774052912,
+    "ci95": [
+     0.9554429210193833,
+     1.0219538122675182
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_lidar": {
+    "value": 0.7920901077784898,
+    "ci95": [
+     0.7617968032889475,
+     0.8228240223906398
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_assumed_calibration": {
+    "value": 0.9578642707947799,
+    "ci95": [
+     0.9261848205546919,
+     0.9905377785056492
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_physical_motion": {
+    "value": 0.6696151325854965,
+    "ci95": [
+     0.6427621315806716,
+     0.7047374552130202
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_all_graded": {
+    "value": 0.878330940372241,
+    "ci95": [
+     0.8577442258359321,
+     0.9027194537526326
+    ],
+    "n_conditions": 51
+   },
+   "mean_retention_unseen_in_training": {
+    "value": 0.8441671112816452,
+    "ci95": [
+     0.8218984849410029,
+     0.869528086677162
+    ],
+    "n_conditions": 36
+   },
+   "mean_retention_all_graded_minus_ref": {
+    "value": -0.016088222208069148,
+    "ci95": [
+     -0.03727469608111134,
+     0.009031176640674963
+    ]
+   },
+   "mean_retention_unseen_in_training_minus_ref": {
+    "value": -0.021410552631694828,
+    "ci95": [
+     -0.04359642721640805,
+     0.004058631447411201
+    ]
+   },
+   "mean_retention_rgb_minus_ref": {
+    "value": -0.01856932178564058,
+    "ci95": [
+     -0.03755563832752993,
+     -0.0015742461164959295
+    ]
+   },
+   "mean_retention_depth_minus_ref": {
+    "value": -0.014965122594708823,
+    "ci95": [
+     -0.04455707898061671,
+     0.021953812267518222
+    ]
+   },
+   "mean_retention_lidar_minus_ref": {
+    "value": -0.0022954382519995453,
+    "ci95": [
+     -0.03738763176264201,
+     0.035156616799161954
+    ]
+   },
+   "mean_retention_assumed_calibration_minus_ref": {
+    "value": -0.04213572920522007,
+    "ci95": [
+     -0.0738151794453082,
+     -0.00946222149435085
+    ]
+   },
+   "mean_retention_physical_motion_minus_ref": {
+    "value": -0.0062460606622761344,
+    "ci95": [
+     -0.03326958679553292,
+     0.028403844414354548
+    ]
+   }
+  },
+  "attention": {
+   "label": "Cross-attention",
+   "clean_3d": 58.45747677054889,
+   "clean_bev": 85.46826139077517,
+   "mean_retention_rgb": {
+    "value": 0.9878810523153101,
+    "ci95": [
+     0.9678424316465274,
+     1.0106419708081729
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_depth": {
+    "value": 0.9714959627792099,
+    "ci95": [
+     0.948743280820095,
+     1.002425702385731
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_lidar": {
+    "value": 0.7698343382924281,
+    "ci95": [
+     0.7476550799960457,
+     0.8032667436662783
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_assumed_calibration": {
+    "value": 0.9550111483740563,
+    "ci95": [
+     0.9337669316415939,
+     0.9840571289411573
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_physical_motion": {
+    "value": 0.6666685375189064,
+    "ci95": [
+     0.6416631520159786,
+     0.6965786969980516
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_all_graded": {
+    "value": 0.8711993240263218,
+    "ci95": [
+     0.8535521067528303,
+     0.8955059612030538
+    ],
+    "n_conditions": 51
+   },
+   "mean_retention_unseen_in_training": {
+    "value": 0.8409117332544672,
+    "ci95": [
+     0.8233310352984367,
+     0.8648978715883411
+    ],
+    "n_conditions": 36
+   },
+   "mean_retention_all_graded_minus_ref": {
+    "value": -0.023219838553988507,
+    "ci95": [
+     -0.04149513066442114,
+     0.0012690785150995944
+    ]
+   },
+   "mean_retention_unseen_in_training_minus_ref": {
+    "value": -0.024665930658872723,
+    "ci95": [
+     -0.043141885087696334,
+     0.0011004536658879103
+    ]
+   },
+   "mean_retention_rgb_minus_ref": {
+    "value": -0.012118947684689832,
+    "ci95": [
+     -0.0321575683534727,
+     0.010641970808172786
+    ]
+   },
+   "mean_retention_depth_minus_ref": {
+    "value": -0.02850403722078998,
+    "ci95": [
+     -0.05125671917990514,
+     0.002425702385731045
+    ]
+   },
+   "mean_retention_lidar_minus_ref": {
+    "value": -0.02455120773806131,
+    "ci95": [
+     -0.054601490964804926,
+     0.017318317767859876
+    ]
+   },
+   "mean_retention_assumed_calibration_minus_ref": {
+    "value": -0.044988851625943745,
+    "ci95": [
+     -0.06623306835840607,
+     -0.015942871058842626
+    ]
+   },
+   "mean_retention_physical_motion_minus_ref": {
+    "value": -0.009192655728866315,
+    "ci95": [
+     -0.03255482691507357,
+     0.019832359073157252
+    ]
+   }
+  },
+  "reliability": {
+   "label": "Reliability-guided",
+   "clean_3d": 59.13329810081242,
+   "clean_bev": 85.25936936709746,
+   "mean_retention_rgb": {
+    "value": 0.9898563711955392,
+    "ci95": [
+     0.9624750539973301,
+     1.0039697474080982
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_depth": {
+    "value": 0.9773573856826334,
+    "ci95": [
+     0.9398060191524391,
+     0.9951516547110041
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_lidar": {
+    "value": 0.7789160948781663,
+    "ci95": [
+     0.744804971580016,
+     0.8018797210584651
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_assumed_calibration": {
+    "value": 0.9556001688275768,
+    "ci95": [
+     0.9226567615317053,
+     0.9716431315675722
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_physical_motion": {
+    "value": 0.6775932108529563,
+    "ci95": [
+     0.6481661026002773,
+     0.7033471781359373
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_all_graded": {
+    "value": 0.87686718590496,
+    "ci95": [
+     0.8490984154621377,
+     0.8920758923914744
+    ],
+    "n_conditions": 51
+   },
+   "mean_retention_unseen_in_training": {
+    "value": 0.8452091968460439,
+    "ci95": [
+     0.8182383957680766,
+     0.8612949172633976
+    ],
+    "n_conditions": 36
+   },
+   "mean_retention_all_graded_minus_ref": {
+    "value": -0.017551976675350352,
+    "ci95": [
+     -0.04746679957053983,
+     0.00037104407830468414
+    ]
+   },
+   "mean_retention_unseen_in_training_minus_ref": {
+    "value": -0.020368467067296097,
+    "ci95": [
+     -0.04949393018451988,
+     -0.002074372187357406
+    ]
+   },
+   "mean_retention_rgb_minus_ref": {
+    "value": -0.010143628804461078,
+    "ci95": [
+     -0.037524946002669896,
+     0.00396974740809814
+    ]
+   },
+   "mean_retention_depth_minus_ref": {
+    "value": -0.022642614317366607,
+    "ci95": [
+     -0.060193980847561085,
+     -0.004848345288995946
+    ]
+   },
+   "mean_retention_lidar_minus_ref": {
+    "value": -0.015469451152323186,
+    "ci95": [
+     -0.05866340230003322,
+     0.020032957956382963
+    ]
+   },
+   "mean_retention_assumed_calibration_minus_ref": {
+    "value": -0.04439983117242333,
+    "ci95": [
+     -0.07734323846829474,
+     -0.02835686843242771
+    ]
+   },
+   "mean_retention_physical_motion_minus_ref": {
+    "value": 0.00173201760518362,
+    "ci95": [
+     -0.03239491919706027,
+     0.030154346236275522
+    ]
+   }
+  },
+  "reliability_dropout": {
+   "label": "Reliability + modality dropout",
+   "clean_3d": 59.19724722143439,
+   "clean_bev": 87.41880163607239,
+   "mean_retention_rgb": {
+    "value": 0.998169780515518,
+    "ci95": [
+     0.9693520295942498,
+     1.0075083396012319
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_depth": {
+    "value": 1.0044550461963118,
+    "ci95": [
+     0.9718693521906097,
+     1.0238565285963108
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_lidar": {
+    "value": 0.7598153843496536,
+    "ci95": [
+     0.7269400310983419,
+     0.7837800876381207
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_assumed_calibration": {
+    "value": 0.9948762955919008,
+    "ci95": [
+     0.9733396386143002,
+     1.0052784453874748
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_physical_motion": {
+    "value": 0.6523739308207476,
+    "ci95": [
+     0.6231817114568783,
+     0.6709446584359138
+    ],
+    "n_conditions": 9
+   },
+   "mean_retention_all_graded": {
+    "value": 0.8815915574875038,
+    "ci95": [
+     0.8572420408752424,
+     0.8934520458724381
+    ],
+    "n_conditions": 51
+   },
+   "mean_retention_unseen_in_training": {
+    "value": 0.8498256571388754,
+    "ci95": [
+     0.8261377590525375,
+     0.8605318253718225
+    ],
+    "n_conditions": 36
+   },
+   "mean_retention_all_graded_minus_ref": {
+    "value": -0.012827605092806435,
+    "ci95": [
+     -0.039217759634415025,
+     -0.0003113945364731061
+    ]
+   },
+   "mean_retention_unseen_in_training_minus_ref": {
+    "value": -0.01575200677446463,
+    "ci95": [
+     -0.040625936884537577,
+     -0.003343969743876406
+    ]
+   },
+   "mean_retention_rgb_minus_ref": {
+    "value": -0.001830219484482078,
+    "ci95": [
+     -0.030647970405749903,
+     0.007508339601231809
+    ]
+   },
+   "mean_retention_depth_minus_ref": {
+    "value": 0.004455046196311874,
+    "ci95": [
+     -0.02813064780939044,
+     0.02385652859631094
+    ]
+   },
+   "mean_retention_lidar_minus_ref": {
+    "value": -0.03457016168083595,
+    "ci95": [
+     -0.07301977346522474,
+     -0.00574603829711305
+    ]
+   },
+   "mean_retention_assumed_calibration_minus_ref": {
+    "value": -0.0051237044080990985,
+    "ci95": [
+     -0.026660361385699795,
+     0.005278445387474886
+    ]
+   },
+   "mean_retention_physical_motion_minus_ref": {
+    "value": -0.02348726242702521,
+    "ci95": [
+     -0.053570760613588446,
+     -0.00549930736683727
+    ]
+   }
+  }
+ }
+}

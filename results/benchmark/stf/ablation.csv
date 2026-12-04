@@ -1,0 +1,11 @@
+model,condition,ap_3d_mod,ap_bev_mod,retention_3d,delta_3d_vs_ref
+lidar_only,clean,32.98,63.89,1.000,
+lidar_only,thermal_drop,32.98,63.89,1.000,
+concat,clean,30.63,64.07,1.000,-2.36
+concat,thermal_drop,30.76,63.94,1.004,-2.22
+attention,clean,31.77,63.96,1.000,-1.21
+attention,thermal_drop,31.17,63.19,0.981,-1.81
+reliability,clean,33.18,62.68,1.000,0.20
+reliability,thermal_drop,33.62,62.31,1.013,0.64
+reliability_dropout,clean,31.97,62.76,1.000,-1.01
+reliability_dropout,thermal_drop,33.31,62.90,1.042,0.33

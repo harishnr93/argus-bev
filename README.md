@@ -26,8 +26,9 @@ evaluator on a reduced range (not the official devkit), single training runs unl
 | 7 | Reliability-guided fusion, controlled degradation, modality dropout | Modality-dropout training: **+11.1 AP [6.8, 14.3]** with depth missing and +5.5 [2.4, 7.9] with no cameras (vs plain attention); learned reliability weights track LiDAR density but **not** camera quality | [phase_07](docs/phases/phase_07_reliability.md) |
 | 8 | Real thermal IR on Seeing Through Fog: estimated FIR calibration, thermal CNN, LiDAR-anchored thermal BEV, LiDAR + thermal fusion in 6 weather splits | **No measurable thermal gain**: every paired CI vs LiDAR-only includes 0 or is negative (dense fog +0.2 to +1.4, CIs include 0); learned thermal weight ≈ 0.07; fog/snow collapse thermal contrast. STF AP is not comparable with KITTI | [phase_08](docs/phases/phase_08_thermal_stf.md) |
 | 9 | Predictive (aleatoric) localisation uncertainty: Gaussian NLL on x, y, z and log sizes, von Mises on yaw, soft-clamped log variance, 3×3 centre supervision, calibration and corruption study | NLL training **+3.0 3D AP [1.3, 3.7]** vs matched L1; σ ranks errors (ρ 0.31–0.55) but is over-confident on val (σ_x × 1.5 needed); σ barely rises under LiDAR corruption (aleatoric ≠ epistemic) | [phase_09](docs/phases/phase_09_uncertainty.md) |
+| 10 | Reproducible robustness benchmark: 25 physically parameterised corruptions (RGB, depth, LiDAR, thermal, assumed calibration, physical sensor motion), frame-keyed seeds, manifests, paired-bootstrap CIs, 5 models × 3 tracks | Only **modality-dropout** fusion never falls below LiDAR-only (above it in 35/36 camera / calibration conditions); other fusion models lose up to −8.6 AP vs LiDAR-only when one camera stream is missing; the reliability gate ignores calibration errors; a 1° physically rotated LiDAR leaves 18–24 % of AP for every model | [phase_10](docs/phases/phase_10_robustness_benchmark.md) |
 
-Tests: **294/294 pass on CUDA; 290 + 4 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
+Tests: **304/304 pass on CUDA (294 unit + 10 integration); 300 + 4 skipped (CUDA-only) on CPU**. Results are single training runs: 1–2 AP-point differences are within what
 run-to-run variance could explain, unless a confidence interval says otherwise.
 
 ## Architecture
@@ -41,6 +42,58 @@ run-to-run variance could explain, unless a confidence interval says otherwise.
 Design rules: frozen 2D encoders, no global attention over the dense BEV, no custom CUDA ops,
 missing modalities are masked and never fabricated, and every phase is validated (tests, real-data
 checks, measured GPU numbers) before the next one starts.
+
+## Robustness benchmark (Phase 10)
+
+<p align="center">
+  <img src="results/visualizations/phase_10/kitti/camera_failure.gif" width="100%" alt="Camera failing on real KITTI frames"><br>
+  <sub>Real KITTI val frames: lens occlusion 10 → 25 → 50 %, then RGB and depth lost; LiDAR-only, concat and reliability + modality dropout see identical inputs</sub>
+</p>
+
+**Protocol**
+- **Tracks:**
+  - KITTI: 500 val frames, LiDAR + RGB + stereo depth;
+  - Seeing Through Fog: 808 frames, LiDAR + real thermal;
+  - an uncertainty track.
+- **Models:** LiDAR-only, concatenation, cross-attention, reliability-guided, and reliability-guided with
+  modality-dropout training. All are trained under one protocol, with identical training data, schedule and
+  degradation mix.
+- **Corruptions:** 25, each at 3 physically interpretable severities. Examples:
+  - range loss from two-way Beer–Lambert transmission at visibility V = 400 / 200 / 100 m;
+  - stereo noise in disparity pixels;
+  - a real calibration from another recording day.
+- **Calibration:** errors in the **assumed** calibration (only the lifting transform changes) are kept separate
+  from **physical** sensor motion with a stale calibration (the image is re-rendered with the rotation
+  homography, or the LiDAR points move relative to the ground truth).
+- **Annotations are never corrupted.** A real-data test checks that the targets stay bit-identical.
+- **Reproducibility:** noise is keyed by (seed, frame id, corruption). Every run writes a manifest with
+  checkpoint hashes, git state and environment. Retention and ΔAP come with paired frame-bootstrap CIs.
+  Failure cases are selected automatically.
+
+Results (KITTI, Car, 3D AP moderate IoU 0.7, 95 % CIs; single training runs). Full tables: [phase_10](docs/phases/phase_10_robustness_benchmark.md).
+- **Modality-dropout training decides robustness, not the fusion operator.** Reliability + dropout is
+  significantly above LiDAR-only in 35 of 36 camera, depth and calibration conditions, and never below it.
+  Without dropout, a missing stream costs up to −8.6 AP [−12.6, −4.9] *vs LiDAR-only*.
+- **The learned reliability gate is blind to calibration errors.** Its weights are unchanged under a 5° + 0.5 m
+  wrong extrinsic, and non-dropout fusion loses 10–18 %.
+- **Physical LiDAR motion is the most damaging graded corruption.** At 1°, every model keeps only 18–24 % of
+  its 3D AP, against ≤ 9 % lost for the same error in the assumed camera calibration. No model recovers cars in
+  a LiDAR blind sector from the camera.
+- **Thermal corruptions do not affect the STF models** (98–104 % retention): they carry no measurable thermal
+  dependence (Phase 8).
+- **Aleatoric σ does not flag an extrinsic error.** It is constant under every corruption, and coverage collapses
+  under LiDAR motion.
+- **Latency** (GTX 1650 Ti, FP32, batch 1, median): LiDAR-only 12.9 ms; fusion 25–35 ms; peak memory ≤ 159 MB.
+
+| | |
+|:-:|:-:|
+| <img src="results/visualizations/phase_10/kitti/retention_heatmap.png" width="420"><br><sub>AP retention for every model × condition</sub> | <img src="results/visualizations/phase_10/kitti/calibration_sensitivity.png" width="420"><br><sub>Assumed calibration errors vs physical sensor motion</sub> |
+| <img src="results/visualizations/phase_10/kitti/latency_vs_accuracy.png" width="420"><br><sub>Latency vs clean AP and vs robustness</sub> | <img src="results/visualizations/phase_10/kitti/failure_cases/fusion_misses_lidar_only_finds_concat_calib_wrong_3_004007.png" width="420"><br><sub>Automatically selected failure: wrong extrinsic pushes fusion boxes up 15–36 cm</sub> |
+
+<p align="center">
+  <img src="results/visualizations/phase_10/kitti/calibration_drift.gif" width="100%" alt="Calibration drift: assumed vs physical"><br>
+  <sub>Calibration drift: errors in the assumed calibration vs physically rotated sensors</sub>
+</p>
 
 ## Predictive uncertainty (Phase 9)
 
@@ -139,6 +192,11 @@ python scripts/analyze_thermal_results.py && python scripts/visualize_thermal.py
 # Phase 9 predictive uncertainty (KITTI, LiDAR-only):
 CONFIG_DIR=configs/uncertainty PREFIX=p9_ bash scripts/run_fusion_experiments.sh l1_baseline nll_xyz nll_full l1_nb nll_xyz_nb nll_full_nb
 python scripts/evaluate_uncertainty.py && python scripts/analyze_uncertainty.py && python scripts/visualize_uncertainty.py
+# Phase 10 robustness benchmark (needs the Phase 4/7/8/9 checkpoints; resumable; ~5 h on the GTX 1650 Ti):
+bash scripts/run_phase10.sh                      # train 3 baselines, run 3 suites, profile, aggregate, figures, failures, GIFs
+python scripts/run_benchmark.py --suite configs/benchmark/suite_kitti.yaml        # one suite: raw results + manifest
+python scripts/aggregate_benchmark.py --suite configs/benchmark/suite_kitti.yaml  # CSV / JSON reports with CIs
+python scripts/visualize_benchmark.py plots --suite configs/benchmark/suite_kitti.yaml   # also: failures, gif
 ```
 
 More: [setup and data](docs/setup.md) · [coordinate conventions](docs/conventions_summary.md)
@@ -151,11 +209,12 @@ argus_bev/  bev/ (grid, lifting, aggregation)  calibration/  datasets/ (KITTI, L
             depth/ (SGBM)  evaluation/ (decode, NMS, AP|R40)  features/  fusion/ (concat, fixed weight,
             window attention, reliability)  geometry/  losses/  models/  ops/  robustness/  training/
             uncertainty/ (NLL, von Mises, calibration metrics)  utils/  visualization/
-configs/    base.yaml  detection/  fusion/ (P5)  attention/ (P6)  reliability/ (P7)  stf/ (P8)  uncertainty/ (P9)  features/  splits/
+configs/    base.yaml  detection/  fusion/ (P5)  attention/ (P6)  reliability/ (P7)  stf/ (P8)  uncertainty/ (P9)
+            benchmark/ (P10 suites)  features/  splits/
 scripts/    data download and validation, feature caching, training runners, evaluation, profiling, plots
 tests/      unit/ + integration/ (real-data tests skip when the data is absent)
 docs/       setup, conventions, phases/phase_0N_*.md
-results/    metrics (JSON) and visualizations/phase_0N/; data/ and checkpoints/ are git-ignored
+results/    metrics (JSON), benchmark/ (P10 reports) and visualizations/phase_NN/; data/ and checkpoints/ are git-ignored
 ```
 
 ## References

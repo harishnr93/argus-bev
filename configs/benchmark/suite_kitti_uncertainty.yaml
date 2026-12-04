@@ -1,0 +1,16 @@
+# Phase 10 uncertainty-calibration track: the Phase 9 LiDAR-only uncertainty model (3x3 supervision,
+# 46 m range - its AP is NOT comparable with the 40.96 m KITTI suite) on the same 500 val frames and the
+# conditions that reach a LiDAR-only model.
+name: kitti_uncertainty
+dataset_root: data/kitti_native/object
+split: val
+frames: 500
+seed: 2026
+bootstrap: 1000
+reference: nll_xyz_nb
+models:
+  - {name: nll_xyz_nb, run: p9_nll_xyz_nb, label: "Phase 9 NLL xyz (3x3)"}
+conditions:
+  - clean
+  - [lidar_dropout, lidar_range, lidar_jitter, lidar_fov]
+  - [motion_lidar_rot, motion_lidar_trans]

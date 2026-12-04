@@ -1,0 +1,201 @@
+[
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_nll_xyz_nb_motion_lidar_rot_2_005843.png",
+  "model": "nll_xyz_nb",
+  "condition": "motion_lidar_rot:2",
+  "frame": "005843",
+  "tp_clean": 6,
+  "tp": 0,
+  "lost": 6,
+  "info": {
+   "T_new_from_old": [
+    [
+     0.9998477842836659,
+     0.015914404708024747,
+     0.007151222680992794,
+     0.0
+    ],
+    [
+     -0.015917422665035017,
+     0.9998732430724271,
+     0.0003652992332353122,
+     0.0
+    ],
+    [
+     -0.007144502694140124,
+     -0.0004790726629359735,
+     0.9999743629566895,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_nll_xyz_nb_lidar_dropout_3_001721.png",
+  "model": "nll_xyz_nb",
+  "condition": "lidar_dropout:3",
+  "frame": "001721",
+  "tp_clean": 5,
+  "tp": 0,
+  "lost": 5,
+  "info": {}
+ },
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_nll_xyz_nb_lidar_fov_3_005864.png",
+  "model": "nll_xyz_nb",
+  "condition": "lidar_fov:3",
+  "frame": "005864",
+  "tp_clean": 5,
+  "tp": 0,
+  "lost": 5,
+  "info": {
+   "sector_centre_deg": -4.491441487165632,
+   "sector_width_deg": 45.0
+  }
+ },
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_nll_xyz_nb_motion_lidar_trans_3_005379.png",
+  "model": "nll_xyz_nb",
+  "condition": "motion_lidar_trans:3",
+  "frame": "005379",
+  "tp_clean": 5,
+  "tp": 0,
+  "lost": 5,
+  "info": {
+   "T_new_from_old": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.10285918843200881
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.11616080776943556
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.1262008482279765
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_nll_xyz_nb_motion_lidar_rot_2_000146.png",
+  "model": "nll_xyz_nb",
+  "condition": "motion_lidar_rot:2",
+  "frame": "000146",
+  "fp_clean": 2,
+  "fp": 11,
+  "gained": 9,
+  "info": {
+   "T_new_from_old": [
+    [
+     0.999942384236676,
+     -0.01039406944827669,
+     0.0026817023280143607,
+     0.0
+    ],
+    [
+     0.010429989049239882,
+     0.9998511016150069,
+     -0.013747360753614421,
+     0.0
+    ],
+    [
+     -0.0025384120044651343,
+     0.013774538814845416,
+     0.9999019044610996,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_nll_xyz_nb_motion_lidar_trans_3_005632.png",
+  "model": "nll_xyz_nb",
+  "condition": "motion_lidar_trans:3",
+  "frame": "005632",
+  "fp_clean": 0,
+  "fp": 8,
+  "gained": 8,
+  "info": {
+   "T_new_from_old": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.11113429428705134
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.09698021233166348
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.13507037813460263
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_nll_xyz_nb_lidar_dropout_2_005072.png",
+  "model": "nll_xyz_nb",
+  "condition": "lidar_dropout:2",
+  "frame": "005072",
+  "fp_clean": 2,
+  "fp": 5,
+  "gained": 3,
+  "info": {}
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_nll_xyz_nb_lidar_jitter_3_001838.png",
+  "model": "nll_xyz_nb",
+  "condition": "lidar_jitter:3",
+  "frame": "001838",
+  "fp_clean": 0,
+  "fp": 3,
+  "gained": 3,
+  "info": {}
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "device": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "batch_size": 1,
+ "precision": "fp32",
+ "models": {
+  "lidar_only": {
+   "run": "stf_lidar_only",
+   "label": "LiDAR-only",
+   "parameters": 2170921,
+   "pillars": 3191,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 19.399491233825685,
+    "latency_ms_min": 17.879680633544922,
+    "peak_allocated_mb": 73.85546875,
+    "peak_reserved_mb": 84.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 19.122175216674805,
+    "latency_ms_p90": 39.72624588012695
+   }
+  },
+  "concat": {
+   "run": "stf_lidar_thermal_concat",
+   "label": "Concat fusion",
+   "parameters": 2225513,
+   "pillars": 3191,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 31.233294429779054,
+    "latency_ms_min": 23.123743057250977,
+    "peak_allocated_mb": 75.25244140625,
+    "peak_reserved_mb": 94.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 25.076736450195312,
+    "latency_ms_p90": 53.96420669555664
+   }
+  },
+  "attention": {
+   "run": "stf_lidar_thermal_attention",
+   "label": "Cross-attention",
+   "parameters": 2214667,
+   "pillars": 3191,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 27.963353309631348,
+    "latency_ms_min": 26.568927764892578,
+    "peak_allocated_mb": 80.60107421875,
+    "peak_reserved_mb": 94.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 27.77462387084961,
+    "latency_ms_p90": 29.79416275024414
+   }
+  },
+  "reliability": {
+   "run": "stf_lidar_thermal_reliability_nodrop",
+   "label": "Reliability-guided",
+   "parameters": 2224957,
+   "pillars": 3191,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 37.31219089508057,
+    "latency_ms_min": 28.794879913330078,
+    "peak_allocated_mb": 81.77099609375,
+    "peak_reserved_mb": 94.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 30.971904754638672,
+    "latency_ms_p90": 69.7725601196289
+   }
+  },
+  "reliability_dropout": {
+   "run": "stf_lidar_thermal_reliability",
+   "label": "Reliability + thermal dropout",
+   "parameters": 2224957,
+   "pillars": 3191,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 34.44821966171265,
+    "latency_ms_min": 30.678815841674805,
+    "peak_allocated_mb": 81.77099609375,
+    "peak_reserved_mb": 94.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 31.241920471191406,
+    "latency_ms_p90": 67.94428253173828
+   }
+  }
+ },
+ "worst_frame": "2018-02-04_10-09-26_00300"
+}

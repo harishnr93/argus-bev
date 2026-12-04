@@ -1,0 +1,38 @@
+{
+ "device": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "batch_size": 1,
+ "precision": "fp32",
+ "models": {
+  "nll_xyz_nb": {
+   "run": "p9_nll_xyz_nb",
+   "label": "Phase 9 NLL xyz (3x3)",
+   "parameters": 2219500,
+   "pillars": 7802,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 16.54729543685913,
+    "latency_ms_min": 15.837984085083008,
+    "peak_allocated_mb": 158.14013671875,
+    "peak_reserved_mb": 264.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 16.515071868896484,
+    "latency_ms_p90": 20.26462745666504
+   }
+  }
+ },
+ "worst_frame": "000656"
+}

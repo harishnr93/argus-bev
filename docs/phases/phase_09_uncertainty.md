@@ -1,4 +1,4 @@
-[← Phase 8](./phase_08_thermal_stf.md) · [README](../../README.md)
+[← Phase 8](./phase_08_thermal_stf.md) · [README](../../README.md) · [Phase 10 →](./phase_10_robustness_benchmark.md)
 
 # Phase 9: Predictive localisation uncertainty (aleatoric)
 

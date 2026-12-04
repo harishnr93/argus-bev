@@ -1,0 +1,2 @@
+model,condition,ap_3d_mod,ap_bev_mod,retention_3d,delta_3d_vs_ref
+nll_xyz_nb,clean,62.90,85.18,1.000,

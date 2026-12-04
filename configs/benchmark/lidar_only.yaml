@@ -1,0 +1,11 @@
+# Phase 10 LiDAR-only baseline under the Phase 7 protocol: same model family (FusionDetector, LiDAR
+# branch only), 128 x 128 BEV, split, Phase 4 initialisation, 6 epochs, schedule, head and the same
+# training-time degradation mix as the Phase 7 fusion models (only lidar_dropout affects it).
+_base_: ../reliability/base.yaml
+experiment:
+  name: p10_lidar_only
+fusion:
+  type: concat
+  modalities: [lidar]
+paths:
+  output_dir: checkpoints/p10_lidar_only

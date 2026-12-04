@@ -1,0 +1,19 @@
+# Phase 10 Seeing Through Fog suite (LiDAR + real thermal). Every model: Phase 8 protocol (144 x 144 BEV,
+# 46 m, STF LiDAR initialisation, 6 epochs, clear-weather training). Evaluated on all clear-weather val frames.
+name: stf
+dataset_root: data/seeingthroughfog_native
+split: val
+frames: null                # all 808 clear val frames
+seed: 2026
+bootstrap: 1000
+reference: lidar_only
+models:
+  - {name: lidar_only,          run: stf_lidar_only,                       label: "LiDAR-only"}
+  - {name: concat,              run: stf_lidar_thermal_concat,             label: "Concat fusion"}
+  - {name: attention,           run: stf_lidar_thermal_attention,          label: "Cross-attention"}
+  - {name: reliability,         run: stf_lidar_thermal_reliability_nodrop, label: "Reliability-guided"}
+  - {name: reliability_dropout, run: stf_lidar_thermal_reliability,        label: "Reliability + thermal dropout"}
+conditions:
+  - clean
+  - [thermal_noise, thermal_contrast, thermal_missing, thermal_drop]
+  - [lidar_range, lidar_dropout]

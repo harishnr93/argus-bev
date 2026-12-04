@@ -1,0 +1,10 @@
+# Phase 10: reliability-guided LiDAR + thermal attention WITHOUT thermal dropout, the counterpart of
+# stf_lidar_thermal_reliability (thermal_dropout 0.2), so the STF track has both reliability variants.
+_base_: fusion_base.yaml
+experiment:
+  name: stf_lidar_thermal_reliability_nodrop
+fusion:
+  type: reliability_attention
+  thermal_dropout: 0.0
+paths:
+  output_dir: checkpoints/stf_lidar_thermal_reliability_nodrop

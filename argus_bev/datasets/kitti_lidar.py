@@ -158,7 +158,7 @@ def collate(samples: list[dict[str, Any]]) -> dict[str, Any]:
     for k in ("heatmap", "index", "mask", "reg", "aug_matrix") + CAMERA_KEYS:
         if k in samples[0]:
             out[k] = torch.stack([s[k] for s in samples])
-    for k in ("frame_id", "gt_boxes", "gt_labels", "pillar_stats", "corruption"):
+    for k in ("frame_id", "gt_boxes", "gt_labels", "pillar_stats", "corruption", "condition", "corruption_info"):
         if k in samples[0]:
             out[k] = [s[k] for s in samples]
     return out

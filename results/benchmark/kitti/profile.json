@@ -1,0 +1,110 @@
+{
+ "device": {
+  "python": "3.10.12",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "torch": "2.10.0+cu128",
+  "torch_cuda_build": "12.8",
+  "cudnn": 91002,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce GTX 1650 Ti",
+  "gpu_compute_capability": "7.5",
+  "gpu_total_mb": 4095.7,
+  "gpu_free_mb_at_start": 3290.8,
+  "bf16_supported": true
+ },
+ "batch_size": 1,
+ "precision": "fp32",
+ "models": {
+  "lidar_only": {
+   "run": "p10_lidar_only",
+   "label": "LiDAR-only",
+   "parameters": 2170921,
+   "pillars": 7551,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 13.320162572860717,
+    "latency_ms_min": 12.577343940734863,
+    "peak_allocated_mb": 153.517578125,
+    "peak_reserved_mb": 258.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 12.900287628173828,
+    "latency_ms_p90": 13.216361045837402
+   }
+  },
+  "concat": {
+   "run": "p10_concat",
+   "label": "Concat fusion",
+   "parameters": 2259769,
+   "pillars": 7551,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 29.141788806915283,
+    "latency_ms_min": 24.53398323059082,
+    "peak_allocated_mb": 157.9892578125,
+    "peak_reserved_mb": 190.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 25.491167068481445,
+    "latency_ms_p90": 26.43112564086914
+   }
+  },
+  "attention": {
+   "run": "p7_attention",
+   "label": "Cross-attention",
+   "parameters": 2229947,
+   "pillars": 7551,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 28.60797918319702,
+    "latency_ms_min": 27.662559509277344,
+    "peak_allocated_mb": 158.8818359375,
+    "peak_reserved_mb": 190.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 29.122751235961914,
+    "latency_ms_p90": 37.737998962402344
+   }
+  },
+  "reliability": {
+   "run": "p7_reliability",
+   "label": "Reliability-guided",
+   "parameters": 2245598,
+   "pillars": 7551,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 35.32694011688233,
+    "latency_ms_min": 32.62633514404297,
+    "peak_allocated_mb": 159.0087890625,
+    "peak_reserved_mb": 194.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 34.73225784301758,
+    "latency_ms_p90": 70.29955291748047
+   }
+  },
+  "reliability_dropout": {
+   "run": "p7_reliability_dropout",
+   "label": "Reliability + modality dropout",
+   "parameters": 2245598,
+   "pillars": 7551,
+   "inference": {
+    "device": "cuda",
+    "iterations": 100,
+    "latency_ms_mean": 40.72718830108643,
+    "latency_ms_min": 33.3930549621582,
+    "peak_allocated_mb": 159.0087890625,
+    "peak_reserved_mb": 194.0,
+    "status": "ok",
+    "error": null,
+    "latency_ms_median": 34.83302307128906,
+    "latency_ms_p90": 81.68336486816406
+   }
+  }
+ },
+ "worst_frame": "000656"
+}

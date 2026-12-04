@@ -1,0 +1,42 @@
+{
+ "definition": "mean over the listed conditions of AP_c / AP_clean (3D moderate IoU 0.7); conditions that cannot reach a model's inputs count as retention 1 (the model is unaffected)",
+ "models": {
+  "nll_xyz_nb": {
+   "label": "Phase 9 NLL xyz (3x3)",
+   "clean_3d": 62.90217839644572,
+   "clean_bev": 85.18400910415632,
+   "mean_retention_lidar": {
+    "value": 0.7415368137358863,
+    "ci95": [
+     0.7178123335298098,
+     0.7675343171228408
+    ],
+    "n_conditions": 12
+   },
+   "mean_retention_physical_motion": {
+    "value": 0.4497276020643479,
+    "ci95": [
+     0.4238948904309044,
+     0.4796398042744144
+    ],
+    "n_conditions": 6
+   },
+   "mean_retention_all_graded": {
+    "value": 0.6442670765120402,
+    "ci95": [
+     0.6242171884914985,
+     0.6671617934323485
+    ],
+    "n_conditions": 18
+   },
+   "mean_retention_unseen_in_training": {
+    "value": 0.6442670765120402,
+    "ci95": [
+     0.6242171884914985,
+     0.6671617934323485
+    ],
+    "n_conditions": 18
+   }
+  }
+ }
+}

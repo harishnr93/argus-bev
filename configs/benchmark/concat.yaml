@@ -1,0 +1,9 @@
+# Phase 10 concatenation fusion under the Phase 7 protocol (same everything as p7_attention /
+# p7_reliability*, only the fusion operator differs).
+_base_: ../reliability/base.yaml
+experiment:
+  name: p10_concat
+fusion:
+  type: concat
+paths:
+  output_dir: checkpoints/p10_concat

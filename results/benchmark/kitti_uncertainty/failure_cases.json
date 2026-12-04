@@ -1,0 +1,1591 @@
+{
+ "largest_tp_loss": [
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:2",
+   "frame": "005843",
+   "tp_clean": 6,
+   "tp": 0,
+   "lost": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998477842836659,
+      0.015914404708024747,
+      0.007151222680992794,
+      0.0
+     ],
+     [
+      -0.015917422665035017,
+      0.9998732430724271,
+      0.0003652992332353122,
+      0.0
+     ],
+     [
+      -0.007144502694140124,
+      -0.0004790726629359735,
+      0.9999743629566895,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:3",
+   "frame": "005843",
+   "tp_clean": 6,
+   "tp": 0,
+   "lost": 6,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9993911835010453,
+      0.03182094377719886,
+      0.014306987017134178,
+      0.0
+     ],
+     [
+      -0.031833014685941,
+      0.9994930109010963,
+      0.0006167137630847532,
+      0.0
+     ],
+     [
+      -0.01428010911669659,
+      -0.0010717728253986304,
+      0.9998974596360499,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:3",
+   "frame": "001721",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:3",
+   "frame": "005864",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "sector_centre_deg": -4.491441487165632,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:3",
+   "frame": "001274",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "sector_centre_deg": 1.8348363886337324,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:3",
+   "frame": "001610",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "sector_centre_deg": -8.713646158935713,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:2",
+   "frame": "001610",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999045394615957,
+      0.011230400088852057,
+      -0.00804922840640649,
+      0.0
+     ],
+     [
+      -0.011315587288841475,
+      0.999879610662333,
+      -0.010617046013366216,
+      0.0
+     ],
+     [
+      0.007929025690638084,
+      0.010707114251078013,
+      0.9999112401888538,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:2",
+   "frame": "001721",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999159188809364,
+      -0.006810687939696,
+      0.011034930823554029,
+      0.0
+     ],
+     [
+      0.006939123604903932,
+      0.9999081423109822,
+      -0.011642830574928717,
+      0.0
+     ],
+     [
+      -0.01095462149452953,
+      0.011718424381661102,
+      0.9998713291208638,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:3",
+   "frame": "003478",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9994222750130044,
+      -0.03072577233997586,
+      -0.014527323288979668,
+      0.0
+     ],
+     [
+      0.03084003336384846,
+      0.9994946140970118,
+      0.007707706090806659,
+      0.0
+     ],
+     [
+      0.014283156161971709,
+      -0.008151276291325105,
+      0.9998647649281753,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:3",
+   "frame": "003982",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9994186626503379,
+      -0.027116050991053225,
+      -0.02066534598938134,
+      0.0
+     ],
+     [
+      0.02726950803254612,
+      0.9996023280928359,
+      0.007180501587308959,
+      0.0
+     ],
+     [
+      0.02046242111464674,
+      -0.007739861111999698,
+      0.9997606632950178,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:3",
+   "frame": "005379",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.10285918843200881
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.11616080776943556
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.1262008482279765
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:3",
+   "frame": "003941",
+   "tp_clean": 5,
+   "tp": 0,
+   "lost": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0171387945802777
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.10372130918464012
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.1701415638265951
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:3",
+   "frame": "005843",
+   "tp_clean": 6,
+   "tp": 2,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:3",
+   "frame": "004819",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:3",
+   "frame": "001965",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:3",
+   "frame": "004819",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:3",
+   "frame": "002912",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:2",
+   "frame": "005864",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": -6.4163449816651905,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:2",
+   "frame": "003941",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": 10.183227134182033,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:2",
+   "frame": "003982",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {
+    "sector_centre_deg": -7.081202120714501,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:1",
+   "frame": "005843",
+   "tp_clean": 6,
+   "tp": 2,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999619453464141,
+      0.007957882617606717,
+      0.003574907447668705,
+      0.0
+     ],
+     [
+      -0.007958637121223877,
+      0.9999683101647808,
+      0.00019687906264580695,
+      0.0
+     ],
+     [
+      -0.0035732274189703658,
+      -0.00022532296159921987,
+      0.9999935906171475,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:1",
+   "frame": "001965",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.999986496713787,
+      0.0051838900524453614,
+      -0.0003656145666108498,
+      0.0
+     ],
+     [
+      -0.005186325803240727,
+      0.9999619834223398,
+      -0.0070095459712363455,
+      0.0
+     ],
+     [
+      0.00032926395156385397,
+      0.007011347515591727,
+      0.9999753659922157,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:1",
+   "frame": "001610",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999761344110347,
+      0.005626062870392677,
+      -0.004009741256327807,
+      0.0
+     ],
+     [
+      -0.005647360075856186,
+      0.9999699020925652,
+      -0.005319984319447865,
+      0.0
+     ],
+     [
+      0.003979690005255936,
+      0.005342501807574282,
+      0.9999778096247427,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:3",
+   "frame": "001908",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.061735429452082186
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.0035409272228937856
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.19020041688905193
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:2",
+   "frame": "004163",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:2",
+   "frame": "005072",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:2",
+   "frame": "002912",
+   "tp_clean": 5,
+   "tp": 2,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:2",
+   "frame": "005072",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:2",
+   "frame": "002912",
+   "tp_clean": 5,
+   "tp": 2,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:3",
+   "frame": "002912",
+   "tp_clean": 5,
+   "tp": 2,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:1",
+   "frame": "006594",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {
+    "sector_centre_deg": -5.469436998560763,
+    "sector_width_deg": 15.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:1",
+   "frame": "004163",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {
+    "sector_centre_deg": 3.122106512901489,
+    "sector_width_deg": 15.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:1",
+   "frame": "003570",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {
+    "sector_centre_deg": 7.822810877566326,
+    "sector_width_deg": 15.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:1",
+   "frame": "005072",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.02094017733556259
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.04510043316539489
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.005240219599304971
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:2",
+   "frame": "005072",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.04188035467112518
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.09020086633078978
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.010480439198609942
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:1",
+   "frame": "005864",
+   "tp_clean": 5,
+   "tp": 3,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:1",
+   "frame": "005316",
+   "tp_clean": 3,
+   "tp": 1,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:1",
+   "frame": "002912",
+   "tp_clean": 5,
+   "tp": 3,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:1",
+   "frame": "005333",
+   "tp_clean": 4,
+   "tp": 2,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:1",
+   "frame": "005072",
+   "tp_clean": 3,
+   "tp": 1,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:1",
+   "frame": "002708",
+   "tp_clean": 3,
+   "tp": 1,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:2",
+   "frame": "005864",
+   "tp_clean": 5,
+   "tp": 3,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:2",
+   "frame": "002912",
+   "tp_clean": 5,
+   "tp": 3,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:3",
+   "frame": "006462",
+   "tp_clean": 2,
+   "tp": 0,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:3",
+   "frame": "005843",
+   "tp_clean": 6,
+   "tp": 4,
+   "lost": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:1",
+   "frame": "003104",
+   "tp_clean": 3,
+   "tp": 1,
+   "lost": 2,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.010034914992382954
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.023185010770250217
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.04314806782092369
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:2",
+   "frame": "005864",
+   "tp_clean": 5,
+   "tp": 3,
+   "lost": 2,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.059207694483123546
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.060061924417694215
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.05373094219568732
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:2",
+   "frame": "005632",
+   "tp_clean": 3,
+   "tp": 1,
+   "lost": 2,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.05556714714352567
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.04849010616583174
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.06753518906730131
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  }
+ ],
+ "fusion_misses_lidar_only_finds": [],
+ "largest_fp_gain": [
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:2",
+   "frame": "000146",
+   "fp_clean": 2,
+   "fp": 11,
+   "gained": 9,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.999942384236676,
+      -0.01039406944827669,
+      0.0026817023280143607,
+      0.0
+     ],
+     [
+      0.010429989049239882,
+      0.9998511016150069,
+      -0.013747360753614421,
+      0.0
+     ],
+     [
+      -0.0025384120044651343,
+      0.013774538814845416,
+      0.9999019044610996,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:3",
+   "frame": "006291",
+   "fp_clean": 2,
+   "fp": 11,
+   "gained": 9,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998263828896115,
+      -0.014835830796906811,
+      -0.011273961257766356,
+      0.0
+     ],
+     [
+      0.014496643716909124,
+      0.9994568621038147,
+      -0.029594393295713395,
+      0.0
+     ],
+     [
+      0.011706895353639432,
+      0.02942582060303362,
+      0.9994984090447654,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:3",
+   "frame": "001908",
+   "fp_clean": 2,
+   "fp": 11,
+   "gained": 9,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9995490998516324,
+      0.023240707462968763,
+      0.019012272415785608,
+      0.0
+     ],
+     [
+      -0.02357531423081263,
+      0.9995676762093397,
+      0.017568871232356193,
+      0.0
+     ],
+     [
+      -0.01859573996134001,
+      -0.01800916972215481,
+      0.9996648779772194,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:2",
+   "frame": "005632",
+   "fp_clean": 0,
+   "fp": 8,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9998657102325926,
+      -0.015075832069183068,
+      0.0064250127233354765,
+      0.0
+     ],
+     [
+      0.015036993120474356,
+      0.9998686285113205,
+      0.006050996346538328,
+      0.0
+     ],
+     [
+      -0.006515392464620862,
+      -0.005953570887526631,
+      0.9999610515688695,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:3",
+   "frame": "005632",
+   "fp_clean": 0,
+   "fp": 8,
+   "gained": 8,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.11113429428705134
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.09698021233166348
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.13507037813460263
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:3",
+   "frame": "001908",
+   "fp_clean": 2,
+   "fp": 9,
+   "gained": 7,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -0.061735429452082186
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.0035409272228937856
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.19020041688905193
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:1",
+   "frame": "004163",
+   "fp_clean": 0,
+   "fp": 5,
+   "gained": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999619374938183,
+      0.004407925516474908,
+      0.0075295256324742705,
+      0.0
+     ],
+     [
+      -0.004409204582618259,
+      0.9999902676624408,
+      0.00015328192532534522,
+      0.0
+     ],
+     [
+      -0.007528776697279299,
+      -0.00018647530995474397,
+      0.9999716409720835,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_rot:1",
+   "frame": "001464",
+   "fp_clean": 5,
+   "fp": 10,
+   "gained": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      0.9999796622614255,
+      -0.0041405214045166314,
+      0.004850891260795149,
+      0.0
+     ],
+     [
+      0.0041693416969315455,
+      0.9999736289103122,
+      -0.005946265530193425,
+      0.0
+     ],
+     [
+      -0.004826142697801954,
+      0.005966369619800481,
+      0.9999705549566049,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:2",
+   "frame": "000445",
+   "fp_clean": 3,
+   "fp": 8,
+   "gained": 5,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.047509155635884495
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.08607624123664703
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.018269122182958092
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:2",
+   "frame": "005403",
+   "fp_clean": 3,
+   "fp": 7,
+   "gained": 4,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.06866599817576598
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.06936631684385773
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.021755339161760732
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:2",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:2",
+   "frame": "001838",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:3",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:3",
+   "frame": "001610",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:3",
+   "frame": "001838",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:1",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.02094017733556259
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.04510043316539489
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.005240219599304971
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:1",
+   "frame": "000445",
+   "fp_clean": 3,
+   "fp": 5,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_dropout:1",
+   "frame": "006604",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:1",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:1",
+   "frame": "000677",
+   "fp_clean": 1,
+   "fp": 3,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:2",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:2",
+   "frame": "000677",
+   "fp_clean": 1,
+   "fp": 3,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:3",
+   "frame": "004101",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_range:3",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:1",
+   "frame": "005333",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:1",
+   "frame": "004764",
+   "fp_clean": 1,
+   "fp": 3,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:2",
+   "frame": "005466",
+   "fp_clean": 1,
+   "fp": 3,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:2",
+   "frame": "003442",
+   "fp_clean": 1,
+   "fp": 3,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_jitter:3",
+   "frame": "006594",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:1",
+   "frame": "006594",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {
+    "sector_centre_deg": -5.469436998560763,
+    "sector_width_deg": 15.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:2",
+   "frame": "004902",
+   "fp_clean": 3,
+   "fp": 5,
+   "gained": 2,
+   "info": {
+    "sector_centre_deg": 20.66410547210269,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:2",
+   "frame": "005072",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {
+    "sector_centre_deg": -11.831288577881976,
+    "sector_width_deg": 30.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "motion_lidar_trans:1",
+   "frame": "000445",
+   "fp_clean": 3,
+   "fp": 5,
+   "gained": 2,
+   "info": {
+    "T_new_from_old": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.023754577817942248
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -0.04303812061832352
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.009134561091479046
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:1",
+   "frame": "006514",
+   "fp_clean": 1,
+   "fp": 2,
+   "gained": 1,
+   "info": {
+    "sector_centre_deg": -18.765596946868932,
+    "sector_width_deg": 15.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:3",
+   "frame": "000489",
+   "fp_clean": 0,
+   "fp": 1,
+   "gained": 1,
+   "info": {
+    "sector_centre_deg": 2.987279512514558,
+    "sector_width_deg": 45.0
+   }
+  },
+  {
+   "model": "nll_xyz_nb",
+   "condition": "lidar_fov:3",
+   "frame": "006200",
+   "fp_clean": 0,
+   "fp": 1,
+   "gained": 1,
+   "info": {
+    "sector_centre_deg": -3.679364320537026,
+    "sector_width_deg": 45.0
+   }
+  }
+ ]
+}

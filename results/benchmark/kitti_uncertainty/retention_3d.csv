@@ -1,0 +1,2 @@
+model,clean,lidar_dropout:1,lidar_dropout:2,lidar_dropout:3,lidar_range:1,lidar_range:2,lidar_range:3,lidar_jitter:1,lidar_jitter:2,lidar_jitter:3,lidar_fov:1,lidar_fov:2,lidar_fov:3,motion_lidar_rot:1,motion_lidar_rot:2,motion_lidar_rot:3,motion_lidar_trans:1,motion_lidar_trans:2,motion_lidar_trans:3
+nll_xyz_nb,1.0000,0.9632,0.8414,0.4522,0.8812,0.7711,0.6072,0.9870,1.0098,0.8948,0.7990,0.4917,0.1998,0.5119,0.1444,0.0134,0.9432,0.8063,0.2792

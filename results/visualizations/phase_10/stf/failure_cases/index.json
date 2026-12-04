@@ -1,0 +1,132 @@
+[
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_lidar_only_lidar_range_3_2018-02-03_20-50-46_00200.png",
+  "model": "lidar_only",
+  "condition": "lidar_range:3",
+  "frame": "2018-02-03_20-50-46_00200",
+  "tp_clean": 8,
+  "tp": 0,
+  "lost": 8,
+  "info": {}
+ },
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_lidar_only_lidar_dropout_3_2018-02-03_20-50-46_00200.png",
+  "model": "lidar_only",
+  "condition": "lidar_dropout:3",
+  "frame": "2018-02-03_20-50-46_00200",
+  "tp_clean": 8,
+  "tp": 1,
+  "lost": 7,
+  "info": {}
+ },
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_attention_lidar_dropout_3_2018-02-03_20-50-46_00200.png",
+  "model": "attention",
+  "condition": "lidar_dropout:3",
+  "frame": "2018-02-03_20-50-46_00200",
+  "tp_clean": 6,
+  "tp": 0,
+  "lost": 6,
+  "info": {}
+ },
+ {
+  "category": "largest_tp_loss",
+  "file": "largest_tp_loss_reliability_dropout_lidar_dropout_3_2018-02-03_20-50-46_00200.png",
+  "model": "reliability_dropout",
+  "condition": "lidar_dropout:3",
+  "frame": "2018-02-03_20-50-46_00200",
+  "tp_clean": 6,
+  "tp": 0,
+  "lost": 6,
+  "info": {}
+ },
+ {
+  "category": "fusion_misses_lidar_only_finds",
+  "file": "fusion_misses_lidar_only_finds_reliability_clean_2018-02-03_20-50-46_00200.png",
+  "model": "reliability",
+  "condition": "clean",
+  "frame": "2018-02-03_20-50-46_00200",
+  "tp_model": 4,
+  "tp_reference": 8,
+  "lost": 4
+ },
+ {
+  "category": "fusion_misses_lidar_only_finds",
+  "file": "fusion_misses_lidar_only_finds_concat_clean_2018-02-03_20-50-46_00200.png",
+  "model": "concat",
+  "condition": "clean",
+  "frame": "2018-02-03_20-50-46_00200",
+  "tp_model": 5,
+  "tp_reference": 8,
+  "lost": 3
+ },
+ {
+  "category": "fusion_misses_lidar_only_finds",
+  "file": "fusion_misses_lidar_only_finds_attention_clean_2018-02-03_20-53-15_00000.png",
+  "model": "attention",
+  "condition": "clean",
+  "frame": "2018-02-03_20-53-15_00000",
+  "tp_model": 1,
+  "tp_reference": 4,
+  "lost": 3
+ },
+ {
+  "category": "fusion_misses_lidar_only_finds",
+  "file": "fusion_misses_lidar_only_finds_attention_thermal_noise_1_2018-02-03_20-50-46_00200.png",
+  "model": "attention",
+  "condition": "thermal_noise:1",
+  "frame": "2018-02-03_20-50-46_00200",
+  "tp_model": 5,
+  "tp_reference": 8,
+  "lost": 3
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_lidar_only_lidar_dropout_1_2018-02-03_21-37-59_00400.png",
+  "model": "lidar_only",
+  "condition": "lidar_dropout:1",
+  "frame": "2018-02-03_21-37-59_00400",
+  "fp_clean": 9,
+  "fp": 13,
+  "gained": 4,
+  "info": {}
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_attention_thermal_noise_2_2018-02-03_21-56-33_00100.png",
+  "model": "attention",
+  "condition": "thermal_noise:2",
+  "frame": "2018-02-03_21-56-33_00100",
+  "fp_clean": 7,
+  "fp": 11,
+  "gained": 4,
+  "info": {
+   "grey_levels": 226
+  }
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_reliability_dropout_lidar_dropout_3_2018-02-03_21-56-33_00400.png",
+  "model": "reliability_dropout",
+  "condition": "lidar_dropout:3",
+  "frame": "2018-02-03_21-56-33_00400",
+  "fp_clean": 2,
+  "fp": 6,
+  "gained": 4,
+  "info": {}
+ },
+ {
+  "category": "largest_fp_gain",
+  "file": "largest_fp_gain_lidar_only_lidar_range_1_2018-12-13_10-56-14_01400.png",
+  "model": "lidar_only",
+  "condition": "lidar_range:1",
+  "frame": "2018-12-13_10-56-14_01400",
+  "fp_clean": 3,
+  "fp": 6,
+  "gained": 3,
+  "info": {}
+ }
+]

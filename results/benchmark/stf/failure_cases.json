@@ -1,0 +1,1282 @@
+{
+ "largest_tp_loss": [
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 8,
+   "tp": 0,
+   "lost": 8,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 8,
+   "tp": 1,
+   "lost": 7,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 8,
+   "tp": 2,
+   "lost": 6,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 0,
+   "lost": 6,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 0,
+   "lost": 6,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 1,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 1,
+   "lost": 5,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-04_10-26-16_00100",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-26-16_00100",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-00-43_00100",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-26-16_00100",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_21-56-33_00300",
+   "tp_clean": 5,
+   "tp": 1,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_22-03-39_00500",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-04_10-00-43_00100",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-00-43_00100",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 2,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_22-03-39_00500",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-00-43_00100",
+   "tp_clean": 4,
+   "tp": 0,
+   "lost": 4,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 8,
+   "tp": 5,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:1",
+   "frame": "2018-02-04_10-26-16_00100",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_22-56-09_00000",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 8,
+   "tp": 5,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-04_10-26-16_00100",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-03_22-56-09_00000",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 5,
+   "tp": 2,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_22-56-09_00000",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-04_10-10-32_00400",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-04_10-26-16_00100",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_11-03-21_00100",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 3,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-04_10-00-43_00100",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_22-12-46_00300",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 3,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-07_16-04-22_01100",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-03_20-49-38_00000",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_21-04-07_00200",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 4,
+   "tp": 1,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_21-04-07_00200",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-04_10-43-47_00000",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_22-14-27_00200",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 3,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:1",
+   "frame": "2018-12-13_11-05-12_01800",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_clean": 6,
+   "tp": 3,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:2",
+   "frame": "2018-12-13_11-05-12_01800",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_21-50-04_00300",
+   "tp_clean": 3,
+   "tp": 0,
+   "lost": 3,
+   "info": {}
+  }
+ ],
+ "fusion_misses_lidar_only_finds": [
+  {
+   "model": "reliability",
+   "condition": "clean",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_noise:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_noise:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_noise:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_contrast:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_contrast:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_contrast:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_missing:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_missing:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_missing:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_drop",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 8,
+   "lost": 4
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 1,
+   "tp_reference": 5,
+   "lost": 4
+  },
+  {
+   "model": "concat",
+   "condition": "clean",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_noise:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_contrast:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_contrast:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_contrast:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_missing:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_missing:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "clean",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:1",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:2",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:3",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_contrast:1",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_contrast:2",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_contrast:3",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 5,
+   "tp_reference": 8,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_contrast:3",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_missing:1",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_missing:2",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_missing:3",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_drop",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "clean",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_noise:1",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_noise:2",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_noise:3",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_contrast:1",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_contrast:2",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_contrast:3",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_missing:1",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_missing:2",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_missing:3",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "thermal_drop",
+   "frame": "2018-02-03_20-53-15_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:1",
+   "frame": "2018-02-04_10-00-43_00000",
+   "tp_model": 1,
+   "tp_reference": 4,
+   "lost": 3
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:1",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 4,
+   "tp_reference": 7,
+   "lost": 3
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_20-50-46_00200",
+   "tp_model": 2,
+   "tp_reference": 5,
+   "lost": 3
+  },
+  {
+   "model": "concat",
+   "condition": "clean",
+   "frame": "2018-12-10_07-07-43_02800",
+   "tp_model": 0,
+   "tp_reference": 2,
+   "lost": 2
+  }
+ ],
+ "largest_fp_gain": [
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:1",
+   "frame": "2018-02-03_21-37-59_00400",
+   "fp_clean": 9,
+   "fp": 13,
+   "gained": 4,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:2",
+   "frame": "2018-02-03_21-56-33_00100",
+   "fp_clean": 7,
+   "fp": 11,
+   "gained": 4,
+   "info": {
+    "grey_levels": 226
+   }
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_21-56-33_00400",
+   "fp_clean": 2,
+   "fp": 6,
+   "gained": 4,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:1",
+   "frame": "2018-12-13_10-56-14_01400",
+   "fp_clean": 3,
+   "fp": 6,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-04_10-13-12_00100",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_22-15-47_00000",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:1",
+   "frame": "2018-02-03_21-41-51_00400",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-37-57_00000",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-03_22-56-09_00000",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_22-15-47_00000",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:3",
+   "frame": "2018-02-03_21-56-33_00100",
+   "fp_clean": 7,
+   "fp": 10,
+   "gained": 3,
+   "info": {
+    "grey_levels": 252
+   }
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_range:1",
+   "frame": "2018-12-13_10-56-14_03600",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-04_12-27-53_00000",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-26-16_00200",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_22-09-13_00500",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-03_22-15-47_00000",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_21-04-07_00200",
+   "fp_clean": 2,
+   "fp": 5,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_21-56-33_00400",
+   "fp_clean": 3,
+   "fp": 6,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_21-04-07_00200",
+   "fp_clean": 3,
+   "fp": 6,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_22-04-43_00100",
+   "fp_clean": 1,
+   "fp": 4,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "reliability_dropout",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-05-57_00200",
+   "fp_clean": 0,
+   "fp": 3,
+   "gained": 3,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:1",
+   "frame": "2018-02-03_21-41-51_00400",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:2",
+   "frame": "2018-12-13_11-05-12_01200",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_range:3",
+   "frame": "2018-02-04_10-13-12_00100",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-04_10-13-12_00100",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-03_21-57-37_00000",
+   "fp_clean": 3,
+   "fp": 5,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "lidar_only",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-04_10-13-12_00100",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_noise:1",
+   "frame": "2018-02-03_21-37-59_00200",
+   "fp_clean": 7,
+   "fp": 9,
+   "gained": 2,
+   "info": {
+    "grey_levels": 206
+   }
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_noise:2",
+   "frame": "2018-02-03_21-37-59_00200",
+   "fp_clean": 7,
+   "fp": 9,
+   "gained": 2,
+   "info": {
+    "grey_levels": 227
+   }
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_noise:3",
+   "frame": "2018-02-03_21-37-59_00200",
+   "fp_clean": 7,
+   "fp": 9,
+   "gained": 2,
+   "info": {
+    "grey_levels": 255
+   }
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_missing:2",
+   "frame": "2018-02-03_21-38-49_00000",
+   "fp_clean": 5,
+   "fp": 7,
+   "gained": 2,
+   "info": {
+    "missing": true
+   }
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_missing:3",
+   "frame": "2018-02-03_21-38-49_00000",
+   "fp_clean": 5,
+   "fp": 7,
+   "gained": 2,
+   "info": {
+    "missing": true
+   }
+  },
+  {
+   "model": "concat",
+   "condition": "thermal_drop",
+   "frame": "2018-02-03_21-38-49_00000",
+   "fp_clean": 5,
+   "fp": 7,
+   "gained": 2,
+   "info": {
+    "missing": true
+   }
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:1",
+   "frame": "2018-02-03_21-37-02_00200",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:1",
+   "frame": "2018-02-03_22-03-39_00200",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:2",
+   "frame": "2018-02-04_10-13-12_00100",
+   "fp_clean": 1,
+   "fp": 3,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_range:3",
+   "frame": "2018-12-10_07-15-36_03300",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:1",
+   "frame": "2018-02-03_20-53-15_00200",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:1",
+   "frame": "2018-02-03_21-37-59_00200",
+   "fp_clean": 7,
+   "fp": 9,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-02-04_10-13-12_00100",
+   "fp_clean": 1,
+   "fp": 3,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:2",
+   "frame": "2018-12-13_11-05-12_01200",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-16_17-35-08_00000",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "concat",
+   "condition": "lidar_dropout:3",
+   "frame": "2018-02-03_20-53-15_00000",
+   "fp_clean": 2,
+   "fp": 4,
+   "gained": 2,
+   "info": {}
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:1",
+   "frame": "2018-02-03_21-56-33_00000",
+   "fp_clean": 7,
+   "fp": 9,
+   "gained": 2,
+   "info": {
+    "grey_levels": 213
+   }
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:1",
+   "frame": "2018-12-13_11-05-12_03500",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {
+    "grey_levels": 114
+   }
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:2",
+   "frame": "2018-02-03_21-56-33_00000",
+   "fp_clean": 7,
+   "fp": 9,
+   "gained": 2,
+   "info": {
+    "grey_levels": 233
+   }
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_noise:3",
+   "frame": "2018-12-13_11-05-12_03500",
+   "fp_clean": 0,
+   "fp": 2,
+   "gained": 2,
+   "info": {
+    "grey_levels": 173
+   }
+  },
+  {
+   "model": "attention",
+   "condition": "thermal_drop",
+   "frame": "2018-02-03_21-56-33_00100",
+   "fp_clean": 7,
+   "fp": 9,
+   "gained": 2,
+   "info": {
+    "missing": true
+   }
+  }
+ ]
+}
